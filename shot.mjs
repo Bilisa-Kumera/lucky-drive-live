@@ -4,7 +4,7 @@ const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbo
 for (const [name, w, h] of [['desktop', 1440, 1000], ['mobile', 390, 844]]) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto('http://localhost:3100/', { waitUntil: 'networkidle', timeout: 60000 });
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(8000);
   await page.screenshot({ path: `screenshot-${name}.png` });
   console.log(name, await page.title());
   if (name === 'mobile') {

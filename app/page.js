@@ -54,15 +54,16 @@ export default function Page() {
   const [lookup, setLookup] = useState('');
   const [shown, setShown] = useState(null);
   const [verified, setVerified] = useState({});
+  const [buyer, setBuyer] = useState(null);
   const t = T[lang];
   const L = LOT[cur];
   const toastRef = useRef(null);
 
   useEffect(() => {
     try {
-      setTickets(JSON.parse(localStorage.getItem('ld_tickets') || '[]'));
-      setFavs(new Set(JSON.parse(localStorage.getItem('ld_favs') || '[]')));
-      const p = JSON.parse(localStorage.getItem('ld_profile') || '{}');
+      setTickets(JSON.parse(localStorage.getItem('gce_tickets') || '[]'));
+      setFavs(new Set(JSON.parse(localStorage.getItem('gce_favs') || '[]')));
+      const p = JSON.parse(localStorage.getItem('gce_profile') || '{}');
       if (p.name) setName(p.name); if (p.phone) setPhone(p.phone);
       window.Telegram?.WebApp?.ready(); window.Telegram?.WebApp?.expand();
       const u = window.Telegram?.WebApp?.initDataUnsafe?.user;
@@ -80,7 +81,9 @@ export default function Page() {
       setViewers(v => Math.max(9000, v + Math.floor(Math.random() * 121) - 45));
       if (Math.random() < .4) setSoldLive(v => Math.min(4490, v + 1));
     }, 2800);
-    return () => { clearInterval(a); clearInterval(b); };
+    const BUYERS=[['Hanna','Bole'],['Samuel','Hawassa'],['Rahel','CMC'],['Bereket','Adama'],['Marta','Kazanchis'],['Yared','Mekelle']];
+    let bi=0; const c=setInterval(()=>{const [n,city]=BUYERS[bi++%BUYERS.length]; setBuyer(`${n} from ${city} just bought #${pad(100+Math.floor(Math.random()*4300))}`); setTimeout(()=>setBuyer(null),3400);},7000);
+    return () => { clearInterval(a); clearInterval(b); clearInterval(c); };
   }, []);
 
   function showToast(m) { setToast(m); clearTimeout(toastRef.current); toastRef.current = setTimeout(() => setToast(''), 2600); }
@@ -120,7 +123,7 @@ export default function Page() {
   }
   function share() {
     const text = `🚗 WIN THE NIGHT! ${L.name} live draw tonight 9PM. Ticket ETB ${fmt(L.price)}. Pick your lucky numbers:`;
-    if (navigator.share) navigator.share({ title: 'LUCKY DRIVE', text, url: location.href }).catch(() => {});
+    if (navigator.share) navigator.share({ title: 'GECH CAR EQUB', text, url: location.href }).catch(() => {});
     else { navigator.clipboard?.writeText(text + ' ' + location.href); showToast('🔗 Link copied — share it!'); }
   }
   function confetti(n = 90) {
@@ -136,8 +139,8 @@ export default function Page() {
     const b = selArr.map(no => ({ lot: cur, no, name, phone, pay, date }));
     const all = [...b, ...tickets];
     setTickets(all); setBought(b); setStep(4);
-    localStorage.setItem('ld_tickets', JSON.stringify(all));
-    localStorage.setItem('ld_profile', JSON.stringify({ name, phone }));
+    localStorage.setItem('gce_tickets', JSON.stringify(all));
+    localStorage.setItem('gce_profile', JSON.stringify({ name, phone }));
     setSel(new Set()); confetti(); showToast('🎉 Tickets confirmed!');
   }
   function runDraw() {
@@ -177,7 +180,7 @@ export default function Page() {
   const TicketCard = ({ x }) => (
     <div className="bg-gradient-to-br from-[#ffe89a] via-[#e6b51f] to-[#b8860b] text-[#211600] rounded-3xl p-5 mb-3 relative overflow-hidden">
       <div className="flex justify-between gap-3">
-        <div><small className="font-extrabold opacity-75">LUCKY DRIVE · {LOT[x.lot].name.toUpperCase()}</small>
+        <div><small className="font-extrabold opacity-75">GECH CAR EQUB · {LOT[x.lot].name.toUpperCase()}</small>
           <div className="text-4xl font-black tracking-wider">#{pad(x.no)}</div>
           <small className="font-bold">{x.name} · {mask(x.phone)} · {x.pay} · {x.date}</small><br />
           <small className="font-bold">Draw tonight 9:00 PM EAT · GOOD LUCK 🍀</small></div>
@@ -202,8 +205,8 @@ export default function Page() {
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-[rgba(245,197,66,.22)]">
         <div className="max-w-[1240px] mx-auto px-4 py-3 flex items-center gap-3.5 relative z-[2]">
           <button onClick={() => go('home')} className="text-left">
-            <span className="foil font-black tracking-[.14em] text-[19px]">LUCKY DRIVE</span>
-            <small className="block text-[9px] tracking-[.34em] text-[#b8ab8d] font-bold">LIVE CAR LOTTERY · ETHIOPIA</small>
+            <span className="foil font-black tracking-[.14em] text-[19px]">GECH CAR EQUB</span>
+            <small className="block text-[9px] tracking-[.34em] text-[#b8ab8d] font-bold">መኪና እቁብ · LIVE CAR EQUB · ETHIOPIA</small>
           </button>
           <nav className="hidden md:flex gap-6 ml-7 text-[#b8ab8d] font-semibold text-sm">
             {[['home', t.home], ['tickets', t.myTickets], ['winners', t.winners], ['admin', 'Admin']].map(([s, label]) => (
@@ -226,15 +229,15 @@ export default function Page() {
       <main className="max-w-[1240px] mx-auto px-4 relative z-[2]">
         {screen === 'home' && (
           <section className="anim-fade">
-            <div className="grid md:grid-cols-2 gap-6 items-center pt-9 md:pt-14 pb-3">
+            <div className="grid md:grid-cols-2 gap-6 items-center pt-9 md:pt-14 pb-3 relative"><div className="orb orb1"/><div className="orb orb2"/>
               <div>
                 <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</p>
                 <h1 className="text-[clamp(52px,11vw,118px)] leading-[.88] tracking-tight font-black uppercase my-3">{t.win}<br /><span className="foil">{t.night}</span></h1>
                 <p className="text-[#b8ab8d] text-[17px] leading-relaxed max-w-[560px]"><span className="text-[#ffdf8a] font-bold">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> {t.sub}</p>
                 <div className="flex gap-2.5 mt-5">
                   {cd.map((v, i) => (
-                    <div key={i} className="w-[72px] h-[72px] rounded-full grid place-items-center border border-[rgba(245,197,66,.25)] text-center" style={{ background: 'radial-gradient(circle at 35% 30%,#3a2f16,#14110b 70%)' }}>
-                      <div><b className="text-2xl text-[#ffdf8a] block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#b8ab8d]">{['HOURS', 'MINS', 'SECS'][i]}</span></div>
+                    <div key={i} className="cd-orb w-[72px] h-[72px] rounded-full grid place-items-center border border-[rgba(245,197,66,.25)] text-center" style={{ background: 'radial-gradient(circle at 35% 30%,#3a2f16,#14110b 70%)' }}>
+                      <div><b key={v} className="cd-num text-2xl text-[#ffdf8a] block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#b8ab8d]">{['HOURS', 'MINS', 'SECS'][i]}</span></div>
                     </div>
                   ))}
                 </div>
@@ -243,7 +246,7 @@ export default function Page() {
                   <button className={ghost} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>{t.watch}</button>
                 </div>
                 <div className="flex flex-wrap gap-2 mt-4">
-                  {['✓ Verified draw', 'telebirr · CBE Birr · COOPay', '📩 Ticket by SMS', '18+'].map(b => (
+                  {['🔴 LIVE now','✓ Verified draw', 'telebirr · CBE Birr · COOPay', '📩 Ticket by SMS', '18+'].map(b => (
                     <span key={b} className="border border-[rgba(245,197,66,.22)] bg-white/[.04] px-3 py-2 rounded-full text-xs font-bold text-[#e9dcbc]">{b}</span>
                   ))}
                 </div>
@@ -287,7 +290,7 @@ export default function Page() {
                       <img src={`${BASE}/suv-hero.jpg`} alt={x.name} className="w-full h-full object-cover" style={{ filter: x.filter }} />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                       <span className={`absolute left-3 top-3 text-[11px] font-black tracking-widest px-2.5 py-1.5 rounded-full ${i ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300]' : 'bg-red-500 text-white'}`}>● {x.tag}</span>
-                      <button aria-label="favourite" onClick={() => { const f = new Set(favs); f.has(i) ? f.delete(i) : f.add(i); setFavs(f); localStorage.setItem('ld_favs', JSON.stringify([...f])); showToast(f.has(i) ? '♥ Saved to favourites' : 'Removed from favourites'); }}
+                      <button aria-label="favourite" onClick={() => { const f = new Set(favs); f.has(i) ? f.delete(i) : f.add(i); setFavs(f); localStorage.setItem('gce_favs', JSON.stringify([...f])); showToast(f.has(i) ? '♥ Saved to favourites' : 'Removed from favourites'); }}
                         className={`absolute top-3 right-3 w-10 h-10 rounded-full bg-black/55 border border-[rgba(245,197,66,.3)] text-lg ${favs.has(i) ? 'text-[#f5c542]' : 'text-white'}`}>{favs.has(i) ? '♥' : '♡'}</button>
                     </div>
                     <div className="p-5"><h3 className="text-[23px] font-extrabold">{x.name}</h3>
@@ -498,7 +501,7 @@ export default function Page() {
                 </select>
                 <button className={`${btn} w-full mt-4`} onClick={() => {
                   if (name.trim().length < 3 || !validPhone(phone)) return showToast('Enter name + valid phone');
-                  localStorage.setItem('ld_profile', JSON.stringify({ name, phone })); showToast('✓ Profile saved');
+                  localStorage.setItem('gce_profile', JSON.stringify({ name, phone })); showToast('✓ Profile saved');
                 }}>{t.save}</button>
               </div>
               <div className={panel}>
@@ -559,7 +562,7 @@ export default function Page() {
         )}
 
         <footer className="border-t border-[rgba(245,197,66,.22)] py-8 pb-5 text-[#b8ab8d] text-[13px] leading-loose mt-8">
-          <b className="text-[#ffdf8a]">LUCKY DRIVE</b> · Bole, Addis Ababa · Draw nightly 9:00 PM EAT<br />
+          <b className="text-[#ffdf8a]">GECH CAR EQUB</b> · Bole, Addis Ababa · Draw nightly 9:00 PM EAT<br />
           18+ only. Play responsibly. Independent draw audit. Winner verified by phone + ID. Demo showcase — no real payment, no real tickets.<br />
           telebirr · CBE Birr · COOPay · መኪናውን ዛሬ ሌሊት ያሸንፉ
         </footer>
@@ -591,6 +594,7 @@ export default function Page() {
           </div>
         </div>
       )}
+      {buyer && screen==='home' && <div className="buyer-pop fixed left-4 bottom-28 md:bottom-8 z-[110] bg-[rgba(20,17,11,.94)] border border-[rgba(245,197,66,.5)] rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
       <div className={`fixed left-1/2 bottom-28 md:bottom-8 -translate-x-1/2 z-[120] bg-[#fff3cf] text-[#211600] font-black px-5 py-3.5 rounded-2xl shadow-2xl max-w-[92vw] text-center transition-all ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>{toast}</div>
     </div>
   );
