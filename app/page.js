@@ -28,6 +28,7 @@ const pad = n => String(n).padStart(4, '0');
 const mask = p => { const d = String(p).replace(/\D/g, ''); return '+251 ' + d.slice(1, 2) + '•• ••• ' + d.slice(-3); };
 const validPhone = p => /^(\+251|0)[79]\d{8}$/.test(String(p).replace(/[\s-]/g, ''));
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+function CountUp({to,suffix=''}){const[v,setV]=useState(0);useEffect(()=>{let raf;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);setV(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);return()=>cancelAnimationFrame(raf)},[to]);return <>{fmt(v)}{suffix}</>}
 
 export default function Page() {
   const [screen, setScreen] = useState('home');
@@ -164,14 +165,14 @@ export default function Page() {
     }, 850);
   }
 
-  const btn = 'bg-gradient-to-br from-[#ffe89a] via-[#f5c542] to-[#c9930a] text-[#1c1300] font-black px-6 py-4 rounded-2xl shadow-[0_12px_34px_rgba(245,197,66,.28)] transition hover:-translate-y-0.5 active:scale-[.98] disabled:opacity-40 disabled:translate-y-0';
-  const ghost = 'bg-white/5 text-[#fff8e7] border border-[rgba(245,197,66,.25)] font-bold px-5 py-4 rounded-2xl transition hover:border-[#f5c542]';
+  const btn = 'min-h-[56px] touch-manipulation bg-gradient-to-br from-[#ffe89a] via-[#f5c542] to-[#c9930a] text-[#1c1300] font-black px-6 py-4 rounded-2xl shadow-[0_12px_34px_rgba(245,197,66,.28)] transition hover:-translate-y-0.5 active:scale-[.98] disabled:opacity-40 disabled:translate-y-0';
+  const ghost = 'min-h-[52px] touch-manipulation bg-white/5 text-[#fff8e7] border border-[rgba(245,197,66,.25)] font-bold px-5 py-4 rounded-2xl transition hover:border-[#f5c542]';
   const panel = 'bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl p-5';
   const inp = 'w-full bg-[#0d0b07] border border-[rgba(245,197,66,.25)] rounded-xl px-4 py-3.5 outline-none focus:border-[#f5c542]';
-  const chip = on => `px-3.5 py-2 rounded-full text-[13px] font-extrabold border transition ${on ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300] border-transparent' : 'bg-[#1a160e] text-[#b8ab8d] border-[rgba(245,197,66,.22)]'}`;
+  const chip = on => `min-h-[44px] px-4 py-2.5 touch-manipulation rounded-full text-[13px] font-extrabold border transition ${on ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300] border-transparent' : 'bg-[#1a160e] text-[#b8ab8d] border-[rgba(245,197,66,.22)]'}`;
 
-  const Winner = ({ w }) => (
-    <div className="flex gap-3.5 items-center p-4 border border-[rgba(245,197,66,.22)] rounded-2xl bg-white/[.03] mb-2.5">
+  const Winner = ({ w, d=0 }) => (
+    <div style={{animationDelay:d+'ms'}} className="stagger flex gap-3.5 items-center p-4 border border-[rgba(245,197,66,.22)] rounded-2xl bg-white/[.03] mb-2.5">
       <div className="w-[50px] h-[50px] rounded-full grid place-items-center bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#211600] font-black text-lg shrink-0">{w.n[0]}</div>
       <div><b>{w.n}</b> · {w.c}<small className="block text-[#b8ab8d] mt-0.5">{w.car} · {w.d} · {mask(w.ph)}</small></div>
       <div className="ml-auto text-right"><b className="text-[#ffdf8a] text-lg">#{pad(w.no)}</b><small className="block text-[#b8ab8d]">WINNER 🏆</small></div>
@@ -200,12 +201,12 @@ export default function Page() {
   );
 
   return (
-    <div className="grain min-h-screen pb-24 md:pb-0" style={{ background: 'radial-gradient(1000px 600px at 80% -10%,rgba(245,197,66,.18),transparent 60%),radial-gradient(800px 500px at 0 40%,rgba(184,134,11,.12),transparent),#070604' }}>
+    <div className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(1000px 600px at 80% -10%,rgba(245,197,66,.18),transparent 60%),radial-gradient(800px 500px at 0 40%,rgba(184,134,11,.12),transparent),#070604' }}>
       <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">★ DEMO SHOWCASE — NO REAL PAYMENT · Tickets are simulated for client presentation ★</div>
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-[rgba(245,197,66,.22)]">
         <div className="max-w-[1240px] mx-auto px-4 py-3 flex items-center gap-3.5 relative z-[2]">
           <button onClick={() => go('home')} className="text-left">
-            <span className="foil font-black tracking-[.14em] text-[19px]">GECH CAR EQUB</span>
+            <span className="foil font-black tracking-[.1em] text-[16px] md:text-[19px] whitespace-nowrap">GECH CAR EQUB</span>
             <small className="block text-[9px] tracking-[.34em] text-[#b8ab8d] font-bold">መኪና እቁብ · LIVE CAR EQUB · ETHIOPIA</small>
           </button>
           <nav className="hidden md:flex gap-6 ml-7 text-[#b8ab8d] font-semibold text-sm">
@@ -226,13 +227,13 @@ export default function Page() {
         </div>
       </header>
 
-      <main className="max-w-[1240px] mx-auto px-4 relative z-[2]">
+      <main key={screen} className="page-in max-w-[1240px] mx-auto px-4 relative z-[2] pb-36 md:pb-0">
         {screen === 'home' && (
           <section className="anim-fade">
-            <div className="grid md:grid-cols-2 gap-6 items-center pt-9 md:pt-14 pb-3 relative"><div className="orb orb1"/><div className="orb orb2"/>
+            <div className="grid md:grid-cols-2 gap-5 md:gap-6 items-center pt-6 md:pt-14 pb-3 relative"><div className="orb orb1"/><div className="orb orb2"/>
               <div>
                 <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</p>
-                <h1 className="text-[clamp(52px,11vw,118px)] leading-[.88] tracking-tight font-black uppercase my-3">{t.win}<br /><span className="foil">{t.night}</span></h1>
+                <h1 className="text-[clamp(46px,13vw,118px)] leading-[.88] tracking-tight font-black uppercase my-3">{t.win}<br /><span className="foil">{t.night}</span></h1>
                 <p className="text-[#b8ab8d] text-[17px] leading-relaxed max-w-[560px]"><span className="text-[#ffdf8a] font-bold">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> {t.sub}</p>
                 <div className="flex gap-2.5 mt-5">
                   {cd.map((v, i) => (
@@ -251,9 +252,9 @@ export default function Page() {
                   ))}
                 </div>
               </div>
-              <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] shadow-[0_30px_80px_rgba(0,0,0,.6)] min-h-[340px] shine">
+              <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] shadow-[0_30px_80px_rgba(0,0,0,.6)] min-h-[300px] md:min-h-[340px] shine parallax-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${BASE}/suv-hero.jpg`} alt="Premium SUV prize" className="absolute inset-0 w-full h-full object-cover" style={{ animation: 'zoomy 14s ease-in-out infinite alternate' }} />
+                <img src={`${BASE}/suv-hero.jpg`} alt="Premium SUV prize" className="absolute inset-0 w-full h-full object-cover" style={{ animation: 'zoomy 14s ease-in-out infinite alternate', willChange:'transform' }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
                 <div className="absolute top-4 right-4 z-[2] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-4 py-3 font-black shadow-xl" style={{ animation: 'floaty 3.4s ease-in-out infinite' }}>🎟 #4821<br /><small>ETB 3,000</small></div>
                 <div className="absolute z-[2] left-5 right-5 bottom-5 flex justify-between items-end gap-3">
@@ -265,13 +266,13 @@ export default function Page() {
               </div>
             </div>
             <div className="grid grid-cols-4 gap-2.5 my-5">
-              {[[fmt(soldLive), t.sold], [fmt(4500 - soldLive), t.left], ['2,847', t.players], [Math.round(soldLive / 45) + '%', t.filled]].map(([v, k]) => (
-                <div key={k} className="bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-2xl p-4 text-center">
-                  <b className="text-[clamp(18px,4vw,30px)] text-[#ffdf8a] block">{v}</b><span className="text-[11px] tracking-[.14em] text-[#b8ab8d] font-extrabold uppercase">{k}</span></div>
+              {[[soldLive, t.sold, ''], [4500 - soldLive, t.left, ''], [2847, t.players, ''], [Math.round(soldLive / 45), t.filled, '%']].map(([v, k, suf],i) => (
+                <div key={k} className="stagger bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-2xl p-3 md:p-4 text-center" style={{animationDelay:(i*90)+"ms"}}>
+                  <b className="text-[clamp(17px,4.5vw,30px)] text-[#ffdf8a] block tabular-nums"><CountUp to={v} suffix={suf}/></b><span className="text-[11px] tracking-[.14em] text-[#b8ab8d] font-extrabold uppercase">{k}</span></div>
               ))}
             </div>
             <div className="h-[13px] bg-[#26200f] rounded-full overflow-hidden border border-[rgba(245,197,66,.22)]">
-              <i className="block h-full bg-gradient-to-r from-[#b8860b] via-[#f5c542] to-[#fff0b3] rounded-full transition-all duration-1000" style={{ width: (soldLive / 45) + '%' }} />
+              <i className="bar-anim block h-full bg-gradient-to-r from-[#b8860b] via-[#f5c542] to-[#fff0b3] rounded-full transition-all duration-1000" style={{ width: (soldLive / 45) + '%' }} />
             </div>
             <div className="overflow-hidden border-y border-[rgba(245,197,66,.22)] py-3 my-7 bg-[rgba(245,197,66,.05)]">
               <div className="flex gap-9 whitespace-nowrap w-max font-extrabold text-[#e9dcbc]" style={{ animation: 'mq 26s linear infinite' }}>
@@ -282,9 +283,9 @@ export default function Page() {
               <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">ACTIVE LOTTERIES</p>
               <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black">{t.choose}</h2>
               <p className="text-[#b8ab8d] my-2 mb-5">Every draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.</p>
-              <div className="grid md:grid-cols-3 gap-4">
+              <div className="swipe-row md:grid md:grid-cols-3 gap-4">
                 {LOT.map((x, i) => { const pct = Math.round(x.sold / x.total * 100); return (
-                  <article key={x.name} className="bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl overflow-hidden transition hover:-translate-y-1 hover:border-[rgba(245,197,66,.55)]">
+                  <article key={x.name} style={{animationDelay:(i*130)+"ms"}} className="stagger snap-card bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl overflow-hidden transition hover:-translate-y-1 hover:border-[rgba(245,197,66,.55)]">
                     <div className="h-[190px] relative overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={`${BASE}/suv-hero.jpg`} alt={x.name} className="w-full h-full object-cover" style={{ filter: x.filter }} />
@@ -308,8 +309,8 @@ export default function Page() {
               <div className="grid md:grid-cols-3 gap-3">
                 {[['01', 'Pick lucky numbers', 'Choose from the live number board, search your favourite, or let Quick Pick surprise you.'],
                   ['02', 'Pay in seconds', 'telebirr, CBE Birr or COOPay. Your ticket arrives instantly by SMS and in My Tickets.'],
-                  ['03', 'Watch it live', 'The draw happens live at 9:00 PM EAT with independent audit. Winner announced on the spot.']].map(([n, h, p]) => (
-                  <div key={n} className="p-5 border border-[rgba(245,197,66,.22)] rounded-3xl bg-white/[.03]">
+                  ['03', 'Watch it live', 'The draw happens live at 9:00 PM EAT with independent audit. Winner announced on the spot.']].map(([n, h, p],i) => (
+                  <div key={n} style={{animationDelay:(i*120)+'ms'}} className="stagger p-5 border border-[rgba(245,197,66,.22)] rounded-3xl bg-white/[.03]">
                     <b className="text-4xl block text-transparent" style={{ WebkitTextStroke: '1.5px #f5c542' }}>{n}</b>
                     <h3 className="font-extrabold mt-2">{h}</h3><p className="text-[#b8ab8d] leading-relaxed mt-1.5">{p}</p></div>
                 ))}
@@ -318,7 +319,7 @@ export default function Page() {
             <section className="py-6">
               <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🏆 RECENT WINNERS</p>
               <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black mb-4">They drive tonight</h2>
-              {WINNERS.slice(0, 3).map(w => <Winner key={w.no} w={w} />)}
+              {WINNERS.slice(0, 3).map((w,i) => <Winner key={w.no} w={w} d={i*110} />)}
               <button className={`${ghost} mt-2`} onClick={() => go('winners')}>See all winners →</button>
             </section>
           </section>
@@ -361,10 +362,10 @@ export default function Page() {
                       <button key={f} className={chip(filter === f)} onClick={() => { setFilter(f); setPage(0); }}>{label}</button>
                     ))}
                   </div>
-                  <div className="grid grid-cols-5 md:grid-cols-10 gap-[7px] mt-4">
+                  <div key={page+filter+cur} className="grid-in grid grid-cols-5 md:grid-cols-10 gap-[7px] mt-4">
                     {slice.map(n => { const st = stateOf(cur, n); const dis = ['sold', 'pending', 'mine'].includes(st); return (
                       <button key={n} disabled={dis} onClick={() => toggleNum(n)}
-                        className={`rounded-[11px] py-3 px-0.5 font-extrabold text-[13px] border transition hover:-translate-y-px ${sel.has(n) ? 'bg-gradient-to-br from-[#ffe89a] to-[#b8860b] text-[#1c1300] border-[#ffe89a] shadow-[0_6px_18px_rgba(245,197,66,.35)]' :
+                        className={`tile min-h-[48px] rounded-[11px] py-3 px-0.5 font-extrabold text-[13px] border transition active:scale-90 hover:-translate-y-px ${sel.has(n) ? 'tile-pop ' : ''}${sel.has(n) ? 'bg-gradient-to-br from-[#ffe89a] to-[#b8860b] text-[#1c1300] border-[#ffe89a] shadow-[0_6px_18px_rgba(245,197,66,.35)]' :
                           st === 'sold' ? 'bg-[#2a1414] text-[#8a5a5a] line-through border-transparent cursor-not-allowed' :
                           st === 'pending' ? 'bg-[#33270c] text-[#ffb020] border-transparent cursor-not-allowed' :
                           st === 'mine' ? 'bg-[#0f2e1e] text-[#35e08a] border-[#35e08a] cursor-not-allowed' :
@@ -395,7 +396,7 @@ export default function Page() {
               </aside>
             </div>
             {selArr.length > 0 && (
-              <div className="sticky bottom-24 md:bottom-5 z-20 bg-[rgba(20,17,11,.94)] backdrop-blur border border-[rgba(245,197,66,.5)] rounded-3xl p-4 flex gap-3 items-center justify-between shadow-2xl mt-4">
+              <div className="sheet-in fixed left-3 right-3 bottom-[calc(92px+env(safe-area-inset-bottom))] md:left-auto md:right-8 md:bottom-6 z-[55] bg-[rgba(20,17,11,.96)] backdrop-blur border border-[rgba(245,197,66,.5)] rounded-3xl p-4 flex gap-3 items-center justify-between shadow-2xl mt-4">
                 <div><b>{selArr.length}</b> tickets · <b className="text-[#ffdf8a]">ETB {fmt(L.price * selArr.length)}</b></div>
                 <button className={`${btn} !px-5 !py-3 text-sm`} onClick={() => { setStep(1); go('checkout'); }}>{t.checkout}</button>
               </div>
@@ -411,7 +412,7 @@ export default function Page() {
               <div key={s} className={`flex-1 text-center py-3 px-1 rounded-xl border text-xs font-extrabold ${step === i + 1 ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300] border-transparent' : step > i + 1 ? 'text-[#35e08a] border-[rgba(53,224,138,.5)] bg-[#17130c]' : 'bg-[#17130c] border-[rgba(245,197,66,.22)] text-[#b8ab8d]'}`}>{s}</div>
             ))}</div>
             <div className="grid md:grid-cols-[1.25fr_.75fr] gap-5 items-start">
-              <div className={panel}>
+              <div key={step} className={`${panel} step-in`}>
                 {step === 1 && (<div><h3 className="font-extrabold text-lg">Who is playing?</h3>
                   <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Full name</label>
                   <input className={inp} value={name} onChange={e => setName(e.target.value)} placeholder="Abebe Kebede" autoComplete="name" />
@@ -480,7 +481,7 @@ export default function Page() {
             <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🏆 {t.winners.toUpperCase()}</p>
             <h2 className="text-[clamp(30px,6vw,52px)] uppercase tracking-tight font-black">Hall of fame</h2>
             <p className="text-[#b8ab8d] my-2 mb-5">Phone numbers are masked for privacy. Every winner verified by phone + ID before handover.</p>
-            {WINNERS.map(w => <Winner key={w.no} w={w} />)}
+            {WINNERS.map((w,i) => <Winner key={w.no} w={w} d={i*90} />)}
             <button className={`${btn} mt-3`} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>{t.watch}</button>
           </section>
         )}
@@ -568,21 +569,24 @@ export default function Page() {
         </footer>
       </main>
 
-      <nav className="md:hidden fixed left-3 right-3 bottom-3 z-[60] bg-[rgba(18,15,9,.94)] backdrop-blur-xl border border-[rgba(245,197,66,.25)] rounded-3xl grid grid-cols-5 p-2 shadow-2xl">
+      {screen==='home' && <div className="sheet-in md:hidden fixed left-3 right-3 bottom-[calc(92px+env(safe-area-inset-bottom))] z-[55] bg-[rgba(20,17,11,.96)] backdrop-blur border border-[rgba(245,197,66,.5)] rounded-3xl p-3 flex gap-3 items-center justify-between shadow-2xl">
+        <div className="pl-2"><b className="text-[#ffdf8a]">ETB 3,000</b><small className="block text-[#b8ab8d] font-bold">BYD Qin Plus · {cd.join(':')} left</small></div>
+        <button className={`${btn} !px-5 !py-3 text-sm`} onClick={()=>openDetail(0)}>🎟 Buy Ticket</button></div>}
+      <nav className="md:hidden fixed left-3 right-3 z-[60] bg-[rgba(18,15,9,.96)] backdrop-blur-xl border border-[rgba(245,197,66,.3)] rounded-[26px] grid grid-cols-5 p-1.5 shadow-2xl" style={{bottom:"calc(10px + env(safe-area-inset-bottom))"}}>
         {[['home', '⌂', t.home], ['detail', '🎟', t.buy], ['tickets', '🎫', t.tickets], ['winners', '🏆', t.winners], ['profile', '👤', t.profile]].map(([s, ic, label]) => (
           <button key={s} onClick={() => s === 'detail' ? openDetail(cur) : go(s)}
-            className={`text-[11px] font-extrabold py-2 px-0.5 rounded-2xl ${screen === s || (s === 'detail' && screen === 'checkout') ? 'bg-[rgba(245,197,66,.22)] text-[#ffdf8a]' : 'text-[#b8ab8d]'}`}>
+            className={`nav-btn min-h-[58px] text-[11px] font-extrabold py-2 px-0.5 rounded-[20px] touch-manipulation active:scale-95 transition ${screen === s || (s === 'detail' && screen === 'checkout') ? 'bg-[rgba(245,197,66,.22)] text-[#ffdf8a]' : 'text-[#b8ab8d]'}`}>
             <span className="block text-xl mb-0.5">{ic}</span>{label}</button>
         ))}
       </nav>
 
       {draw && (
-        <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur grid place-items-center p-4">
-          <div className="max-w-[560px] w-full text-center border border-[rgba(245,197,66,.55)] rounded-[30px] px-6 py-9 relative overflow-hidden"
+        <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur grid items-end md:place-items-center p-0 md:p-4" onClick={()=>!draw.running&&setDraw(null)}>
+          <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-[rgba(245,197,66,.55)] rounded-t-[32px] md:rounded-[30px] px-6 pt-4 pb-[calc(36px+env(safe-area-inset-bottom))] md:py-9 relative overflow-hidden max-h-[92dvh] overflow-y-auto"
             style={{ background: 'radial-gradient(500px 300px at 50% 0,rgba(245,197,66,.25),transparent),#12100a' }}>
-            <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW · BYD QIN PLUS</p>
+            <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-4"/><p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW · BYD QIN PLUS</p>
             <h2 className="text-[38px] uppercase tracking-tight font-black mt-2">{draw.title}</h2>
-            <div className="w-[230px] h-[230px] mx-auto my-6 rounded-full border-2 border-[rgba(245,197,66,.4)] grid place-items-center relative" style={{ animation: 'spinSlow 14s linear infinite' }}>
+            <div className="w-[min(230px,62vw)] h-[min(230px,62vw)] mx-auto my-6 rounded-full border-2 border-[rgba(245,197,66,.4)] grid place-items-center relative" style={{ animation: 'spinSlow 14s linear infinite' }}>
               <div className="absolute inset-3 rounded-full border border-dashed border-[rgba(245,197,66,.6)]" />
               <div className="text-[58px] font-black tracking-widest text-[#ffdf8a]" style={{ animation: 'spinSlow 14s linear infinite reverse' }}>{draw.no}</div>
             </div>
@@ -594,8 +598,8 @@ export default function Page() {
           </div>
         </div>
       )}
-      {buyer && screen==='home' && <div className="buyer-pop fixed left-4 bottom-28 md:bottom-8 z-[110] bg-[rgba(20,17,11,.94)] border border-[rgba(245,197,66,.5)] rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
-      <div className={`fixed left-1/2 bottom-28 md:bottom-8 -translate-x-1/2 z-[120] bg-[#fff3cf] text-[#211600] font-black px-5 py-3.5 rounded-2xl shadow-2xl max-w-[92vw] text-center transition-all ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>{toast}</div>
+      {buyer && screen==='home' && <div className="buyer-pop fixed left-4 bottom-[calc(178px+env(safe-area-inset-bottom))] md:bottom-8 z-[110] bg-[rgba(20,17,11,.94)] border border-[rgba(245,197,66,.5)] rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
+      <div className={`fixed left-1/2 bottom-[calc(178px+env(safe-area-inset-bottom))] md:bottom-8 -translate-x-1/2 z-[120] bg-[#fff3cf] text-[#211600] font-black px-5 py-3.5 rounded-2xl shadow-2xl max-w-[92vw] text-center transition-all ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>{toast}</div>
     </div>
   );
 }

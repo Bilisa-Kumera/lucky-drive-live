@@ -34,3 +34,32 @@ button{will-change:transform}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:linear-gradient(#b8860b,#f5c542);border-radius:8px}::-webkit-scrollbar-track{background:#0d0b07}
 .buyer-pop{animation:buyerIn .55s cubic-bezier(.2,.9,.3,1.3) both}
 @keyframes buyerIn{from{opacity:0;transform:translateY(18px) scale(.94)}}
+
+/* mobile-first + animation upgrade */
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-y:none}
+img{user-select:none}
+.page-in{animation:pageIn .5s cubic-bezier(.2,.9,.25,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px) scale(.995)}}
+.stagger{animation:staggerIn .65s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes staggerIn{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.step-in{animation:stepIn .45s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes stepIn{from{opacity:0;transform:translateX(34px)}}
+.grid-in{animation:gridIn .4s ease both}
+@keyframes gridIn{from{opacity:0;transform:translateY(10px)}}
+.sheet-in{animation:sheetIn .5s cubic-bezier(.2,.9,.3,1.12) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(46px) scale(.98)}}
+.tile-pop{animation:tilePop .38s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes tilePop{40%{transform:scale(1.22) rotate(-2deg)}}
+.bar-anim{position:relative;animation:barGrow 1.3s cubic-bezier(.2,.9,.25,1) both;background-size:200% 100%}
+@keyframes barGrow{from{width:0!important}}
+.swipe-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 4px 16px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.swipe-row::-webkit-scrollbar{display:none}
+.snap-card{scroll-snap-align:center;flex:0 0 86%;max-width:86%}
+@media(min-width:768px){.swipe-row{display:grid;overflow:visible;margin:0;padding:0}.snap-card{flex:none;max-width:none}}
+.parallax-card img{animation:zoomy 14s ease-in-out infinite alternate}
+.nav-btn span{transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.nav-btn:active span{transform:scale(1.3) translateY(-2px)}
+button:active{transform:scale(.97)}
+input,select{font-size:16px} /* no iOS zoom */
+@media(prefers-reduced-motion:reduce){.page-in,.stagger,.step-in,.grid-in,.sheet-in,.tile-pop,.bar-anim{animation:none!important}html{scroll-behavior:auto}}
