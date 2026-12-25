@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+const Car3D = dynamic(() => import('./Car3D'), { ssr: false });
 
 const LOT = [
   { name: 'BYD Qin Plus', price: 3000, total: 4500, sold: 3510, part: 2847, tag: 'LIVE', spec: 'Electric · 510 km range', filter: 'none' },
@@ -54,7 +56,6 @@ export default function Page() {
   const [draw, setDraw] = useState(null); // {no,title,sub,running}
   const [lookup, setLookup] = useState('');
   const [shown, setShown] = useState(null);
-  const [verified, setVerified] = useState({});
   const [buyer, setBuyer] = useState(null);
   const t = T[lang];
   const L = LOT[cur];
@@ -70,7 +71,6 @@ export default function Page() {
       const u = window.Telegram?.WebApp?.initDataUnsafe?.user;
       if (u && !p.name) setName([u.first_name, u.last_name].filter(Boolean).join(' '));
     } catch (e) {}
-    if (location.hash === '#admin') setScreen('admin');
     const tick = () => {
       const now = new Date(), end = new Date(now); end.setHours(21, 0, 0, 0);
       if (end < now) end.setDate(end.getDate() + 1);
@@ -210,7 +210,7 @@ export default function Page() {
             <small className="block text-[9px] tracking-[.34em] text-[#b8ab8d] font-bold">መኪና እቁብ · LIVE CAR EQUB · ETHIOPIA</small>
           </button>
           <nav className="hidden md:flex gap-6 ml-7 text-[#b8ab8d] font-semibold text-sm">
-            {[['home', t.home], ['tickets', t.myTickets], ['winners', t.winners], ['admin', 'Admin']].map(([s, label]) => (
+            {[['home', t.home], ['tickets', t.myTickets], ['winners', t.winners]].map(([s, label]) => (
               <button key={s} onClick={() => go(s)} className="hover:text-[#ffdf8a]">{label}</button>
             ))}
           </nav>
@@ -252,12 +252,11 @@ export default function Page() {
                   ))}
                 </div>
               </div>
-              <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] shadow-[0_30px_80px_rgba(0,0,0,.6)] min-h-[300px] md:min-h-[340px] shine parallax-card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${BASE}/suv-hero.jpg`} alt="Premium SUV prize" className="absolute inset-0 w-full h-full object-cover" style={{ animation: 'zoomy 14s ease-in-out infinite alternate', willChange:'transform' }} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+              <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] shadow-[0_30px_80px_rgba(0,0,0,.6)] min-h-[340px] md:min-h-[430px]" style={{ background: 'radial-gradient(560px 300px at 50% 78%,rgba(245,197,66,.22),transparent 65%),linear-gradient(180deg,#171208,#070604 72%)' }}>
+                <Car3D />
+                <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none" />
                 <div className="absolute top-4 right-4 z-[2] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-4 py-3 font-black shadow-xl" style={{ animation: 'floaty 3.4s ease-in-out infinite' }}>🎟 #4821<br /><small>ETB 3,000</small></div>
-                <div className="absolute z-[2] left-5 right-5 bottom-5 flex justify-between items-end gap-3">
+                <div className="absolute z-[2] left-5 right-5 bottom-5 flex justify-between items-end gap-3 pointer-events-none [&_button]:pointer-events-auto">
                   <div><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">FEATURED PRIZE</p>
                     <h2 className="text-[clamp(26px,5vw,44px)] tracking-tight font-extrabold">BYD Qin Plus</h2>
                     <p className="text-[#b8ab8d] text-sm">Ticket <b className="text-[#ffdf8a] text-xl">ETB 3,000</b> · 4,500 tickets</p></div>
@@ -513,50 +512,6 @@ export default function Page() {
                 <h3 className="font-extrabold mt-5">🎟 Your stats</h3>
                 <div className="text-[#b8ab8d] mt-2 leading-loose">Tickets owned: <b className="text-[#ffdf8a]">{tickets.length}</b><br />
                   Total played (demo): <b className="text-[#ffdf8a]">ETB {fmt(tickets.reduce((s, x) => s + LOT[x.lot].price, 0))}</b></div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {screen === 'admin' && (
-          <section className="anim-fade py-6">
-            <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🛠 ADMIN DEMO</p>
-            <h2 className="text-[clamp(30px,6vw,52px)] uppercase tracking-tight font-black">Control room</h2>
-            <p className="text-[#b8ab8d] my-2 mb-5">Live sales, orders, verification queue and draw control — demo data, masked phones.</p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-5">
-              {[['ETB 10.5M', 'Sales today'], ['3,510', 'Tickets sold'], ['2,847', 'Players'], [fmt(viewers), 'Watching live']].map(([v, k]) => (
-                <div key={k} className="bg-[#14110b] border border-[rgba(245,197,66,.22)] rounded-2xl p-4 text-center"><b className="text-2xl text-[#ffdf8a] block">{v}</b><span className="text-[11px] tracking-widest text-[#b8ab8d] font-extrabold uppercase">{k}</span></div>
-              ))}
-            </div>
-            <div className="grid md:grid-cols-[1.25fr_.75fr] gap-5 items-start">
-              <div className={panel}><h3 className="font-extrabold">📈 Sales by hour</h3>
-                <div className="flex items-end gap-[7px] h-[130px] mt-4">
-                  {[22, 30, 26, 38, 45, 52, 48, 63, 74, 82, 95, 100].map((h, i) => <i key={i} className="flex-1 bg-gradient-to-t from-[#b8860b] to-[#ffe89a] rounded-t-lg" style={{ height: h + '%' }} />)}
-                </div>
-                <h3 className="font-extrabold mt-6">🧾 Recent orders</h3>
-                <div className="overflow-x-auto"><table className="w-full text-sm">
-                  <thead><tr>{['Ticket', 'Buyer', 'Phone', 'Pay', 'Status'].map(h => <th key={h} className="text-left py-2.5 px-1.5 border-b border-[rgba(245,197,66,.14)] text-[#b8ab8d] text-[11px] tracking-widest uppercase">{h}</th>)}</tr></thead>
-                  <tbody>{[...tickets.slice(0, 3), ...WINNERS.slice(0, 4).map(w => ({ no: w.no, name: w.n, phone: w.ph, pay: 'telebirr' }))].map((o, i) => (
-                    <tr key={i}>{['#' + pad(o.no), o.name, mask(o.phone), o.pay || 'telebirr'].map((v, j) => <td key={j} className={`py-2.5 px-1.5 border-b border-[rgba(245,197,66,.14)] ${j === 0 ? 'font-extrabold' : ''}`}>{v}</td>)}
-                      <td className="py-2.5 px-1.5 border-b border-[rgba(245,197,66,.14)] text-[#35e08a] font-extrabold">PAID ✓</td></tr>
-                  ))}</tbody></table></div>
-              </div>
-              <div>
-                <div className={panel}><h3 className="font-extrabold">✅ Verification queue</h3>
-                  {WINNERS.slice(0, 3).map((w, i) => (
-                    <div key={w.no} className="flex justify-between items-center py-3 border-b border-dashed border-[rgba(245,197,66,.18)]">
-                      <span><b>{w.n}</b> · {w.c}<br /><small className="text-[#b8ab8d]">{mask(w.ph)} · ID photo</small></span>
-                      {verified[i] ? <b className={verified[i] === 'ok' ? 'text-[#35e08a]' : 'text-[#ff5a5a]'}>{verified[i] === 'ok' ? '✓ Approved' : '✕ Rejected'}</b> : (
-                        <span className="flex gap-1.5">
-                          <button className={chip(true)} onClick={() => { setVerified(v => ({ ...v, [i]: 'ok' })); showToast('✓ Verified'); }}>Approve</button>
-                          <button className={chip(false)} onClick={() => setVerified(v => ({ ...v, [i]: 'no' }))}>Reject</button>
-                        </span>)}
-                    </div>
-                  ))}
-                </div>
-                <div className={`${panel} mt-4`}><h3 className="font-extrabold">🎲 Draw control</h3>
-                  <p className="text-[#b8ab8d] leading-relaxed my-2 mb-3.5">Run the audited live draw simulation. Winning number locks digit by digit with confetti.</p>
-                  <button className={`${btn} w-full`} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>▶ Start Live Draw</button></div>
               </div>
             </div>
           </section>
