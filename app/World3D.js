@@ -29,6 +29,11 @@ export default function World3D() {
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [beep, setBeep] = useState(0);
+  const keysRef = useRef({ left: false, right: false, gas: false, brake: false, hop: false, steer: 0, touch: 0 });
+  const speedRef = useRef(null);
+  const modeRef = useRef(null);
+  const press = (k, v) => e => { e.preventDefault(); keysRef.current[k] = v; keysRef.current.touch = performance.now(); };
+  const hopTap = e => { e.preventDefault(); keysRef.current.hop = true; keysRef.current.touch = performance.now(); };
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -63,31 +68,31 @@ export default function World3D() {
         const world = new THREE.Group(); scene.add(world);
 
         // Pastel island + sandy rim + ring road with dashes
-        const island = new THREE.Mesh(new THREE.CylinderGeometry(7.4, 6.2, 1.1, 56), mat(0x9fe3b1, .9));
+        const island = new THREE.Mesh(new THREE.CylinderGeometry(8.6, 7.2, 1.1, 56), mat(0x9fe3b1, .9));
         island.position.y = -0.56; world.add(island);
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(7.35, .22, 12, 72), mat(0xffe3ae, .8));
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(8.55, .22, 12, 72), mat(0xffe3ae, .8));
         rim.rotation.x = Math.PI / 2; rim.position.y = -0.02; world.add(rim);
-        const road = new THREE.Mesh(new THREE.RingGeometry(2.75, 4.05, 72), mat(0x4a4458, .95));
+        const road = new THREE.Mesh(new THREE.RingGeometry(3.55, 5.55, 72), mat(0x4a4458, .95));
         road.rotation.x = -Math.PI / 2; road.position.y = 0.012; world.add(road);
         const dashGeo = new THREE.BoxGeometry(.34, .02, .1);
         const dashMat = mat(0xfff6dd, .6);
         for (let i = 0; i < 36; i++) {
           const a = i / 36 * Math.PI * 2, d = new THREE.Mesh(dashGeo, dashMat);
-          d.position.set(Math.cos(a) * 3.4, 0.03, Math.sin(a) * 3.4); d.rotation.y = -a; world.add(d);
+          d.position.set(Math.cos(a) * 4.55, 0.03, Math.sin(a) * 4.55); d.rotation.y = -a; world.add(d);
         }
         // Centre podium + giant gold coin trophy
-        const podium = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.6, .5, 40), mat(0xffd166, .35, .55));
+        const podium = new THREE.Mesh(new THREE.CylinderGeometry(.95, 1.15, .42, 40), mat(0xffd166, .35, .55));
         podium.position.y = .25; world.add(podium);
-        const trophy = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .16, 44),
+        const trophy = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .14, 44),
           new THREE.MeshStandardMaterial({ color: 0xf5c542, metalness: .95, roughness: .22, emissive: 0x6b4e00, emissiveIntensity: .35 }));
-        trophy.rotation.x = Math.PI / 2; trophy.position.y = 2.0; world.add(trophy);
-        const trophyRing = new THREE.Mesh(new THREE.TorusGeometry(1.08, .07, 12, 48), mat(0xfff0b3, .3, .7));
-        trophyRing.position.y = 2.0; world.add(trophyRing);
+        trophy.rotation.x = Math.PI / 2; trophy.position.y = 1.45; world.add(trophy);
+        const trophyRing = new THREE.Mesh(new THREE.TorusGeometry(.74, .06, 12, 48), mat(0xfff0b3, .3, .7));
+        trophyRing.position.y = 1.45; world.add(trophyRing);
 
         // Trees, cones, clouds, balloons
         const trees = [];
         const trunkM = mat(0xb07a4f, .9), leafCols = [0x5ecf8a, 0xffb3d9, 0x7fd8c9, 0xffd166];
-        [[-5.6, -2.6], [5.8, -3.2], [-6, 2.4], [6.1, 2.2], [0.4, -6.2], [-3.4, 5.6], [4.2, 5.4]].forEach(([x, z], i) => {
+        [[-6.6, -3.4], [6.8, -3.8], [-7.2, .6], [7.3, .4], [0.4, -7], [-5.4, -6], [5.6, -6.2]].forEach(([x, z], i) => {
           const g = new THREE.Group();
           const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.13, .18, .8, 10), trunkM); trunk.position.y = .4; g.add(trunk);
           const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(.72, 1), mat(leafCols[i % 4], .8));
@@ -131,9 +136,9 @@ export default function World3D() {
 
         // Floating tickets + spinning coins
         const tickets = [];
-        [['#4821', '#f5c542', '#3a2a00', -4.6, 2.9, 2.6], ['#7319', '#ff8fab', '#ffffff', 4.8, 3.4, 2.2],
-         ['#2048', '#4ecdc4', '#ffffff', -3.2, 4.2, -4.6], ['#9156', '#a78bfa', '#ffffff', 3.6, 4.6, -4.2]].forEach(([txt, bg, fg, x, y, z], i) => {
-          const m = new THREE.Mesh(new THREE.PlaneGeometry(1.9, .95),
+        [['#4821', '#f5c542', '#3a2a00', -6.4, 3.1, 1.8], ['#7319', '#ff8fab', '#ffffff', 6.5, 3.6, 1.6],
+         ['#2048', '#4ecdc4', '#ffffff', -4.6, 4.5, -5.2], ['#9156', '#a78bfa', '#ffffff', 4.8, 4.8, -5]].forEach(([txt, bg, fg, x, y, z], i) => {
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(1.45, .73),
             new THREE.MeshStandardMaterial({ map: ticketTexture(THREE, txt, bg, fg), side: THREE.DoubleSide, roughness: .5, transparent: true }));
           m.position.set(x, y, z); m.userData = { y, phase: i * 1.7 }; world.add(m); tickets.push(m);
         });
@@ -143,7 +148,7 @@ export default function World3D() {
           const a = i / 14 * Math.PI * 2;
           const c = new THREE.Mesh(new THREE.CylinderGeometry(.24, .24, .06, 26), coinM);
           c.rotation.x = Math.PI / 2;
-          c.position.set(Math.cos(a) * 5.6, 1.1 + (i % 3) * .55, Math.sin(a) * 5.6);
+          c.position.set(Math.cos(a) * 6.7, 1.7 + (i % 3) * .6, Math.sin(a) * 6.7);
           c.userData = { y: c.position.y, phase: i }; world.add(c); coins.push(c);
         }
         // Confetti sparkles
@@ -166,7 +171,7 @@ export default function World3D() {
         const car = proto.clone(true);
         const box = new THREE.Box3().setFromObject(car);
         const size = box.getSize(new THREE.Vector3());
-        const s = 2.55 / Math.max(size.x, size.z);
+        const s = (mobile ? 3.55 : 4.35) / Math.max(size.x, size.z);
         car.scale.setScalar(s); car.position.y = -box.min.y * s;
         car.traverse(o => {
           if (!o.isMesh) return;
@@ -179,32 +184,44 @@ export default function World3D() {
         });
         // Model forward axis: length along Z in three.js ferrari; rotate so nose = +X travel dir handled per-frame
         carWrap.add(car);
-        const blob = new THREE.Mesh(new THREE.CircleGeometry(1.45, 32),
+        const blob = new THREE.Mesh(new THREE.CircleGeometry(2.35, 32),
           new THREE.MeshBasicMaterial({ color: 0x3a2a4a, transparent: true, opacity: .28 }));
         blob.rotation.x = -Math.PI / 2; blob.position.y = .02; blob.scale.set(1, .55, 1); world.add(blob);
         setLoaded(true);
 
-        // Interaction: pointer parallax, drag orbit, tap = hop + boost
-        let px = 0, py = 0, dragYaw = 0, vel = 0, dragging = false, lastX = 0, downAt = 0, moved = 0;
+        // Interaction: YOU drive — drag steer, buttons, WASD/arrows, hop. Idle = autopilot.
+        let px = 0, py = 0, dragging = false, lastX = 0, lastY = 0, downAt = 0, moved = 0;
         let hopV = 0, hopY = 0, boost = 0, scrollP = 0;
         const el = renderer.domElement;
-        const down = e => { dragging = true; moved = 0; downAt = performance.now(); lastX = e.clientX; el.setPointerCapture?.(e.pointerId); el.style.cursor = 'grabbing'; };
+        el.style.touchAction = 'pan-y';
+        const down = e => { dragging = true; moved = 0; downAt = performance.now(); lastX = e.clientX; lastY = e.clientY; keysRef.current.touch = performance.now(); el.setPointerCapture?.(e.pointerId); el.style.cursor = 'grabbing'; };
         const move = e => {
           const r = mount.getBoundingClientRect();
           px = ((e.clientX - r.left) / r.width - .5) * 2;
           py = ((e.clientY - r.top) / r.height - .5) * 2;
           if (!dragging) return;
-          const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
-          dragYaw += dx * .006; vel = dx * .0006;
+          const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
+          moved += Math.abs(dx) + Math.abs(dy);
+          keysRef.current.steer = Math.max(-1, Math.min(1, keysRef.current.steer + dx * .012));
+          keysRef.current.gas = dy < -2; keysRef.current.brake = dy > 3;
+          keysRef.current.touch = performance.now();
         };
         const up = () => {
           dragging = false; el.style.cursor = 'grab';
-          if (performance.now() - downAt < 260 && moved < 8 && hopY <= 0.01) {
-            hopV = 3.4; boost = 2.6; setBeep(b => b + 1); // tap the world: car hops + zooms
-          }
+          keysRef.current.gas = false; keysRef.current.brake = false;
+          if (performance.now() - downAt < 240 && moved < 8 && hopY <= 0.01) { hopV = 3.6; boost = 1.6; setBeep(b => b + 1); }
         };
         el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move);
         el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+        const keyMap = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'gas', KeyW: 'gas', ArrowDown: 'brake', KeyS: 'brake' };
+        const keyDown = e => {
+          if (e.code === 'Space') { if (hopY <= 0.01) { hopV = 3.6; setBeep(b => b + 1); } keysRef.current.touch = performance.now(); return; }
+          const k = keyMap[e.code]; if (!k) return;
+          if (mount.getBoundingClientRect().bottom > 0 && scrollY < innerHeight) e.preventDefault();
+          keysRef.current[k] = true; keysRef.current.touch = performance.now();
+        };
+        const keyUp = e => { const k = keyMap[e.code]; if (k) keysRef.current[k] = false; };
+        addEventListener('keydown', keyDown); addEventListener('keyup', keyUp);
         const onScroll = () => { scrollP = Math.min(1, Math.max(0, scrollY / (innerHeight * .85))); };
         addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -213,7 +230,7 @@ export default function World3D() {
           const w = mount.clientWidth, h = mount.clientHeight;
           if (!w || !h) return;
           renderer.setSize(w, h); camera.aspect = w / h;
-          distK = camera.aspect < .75 ? 1.95 : camera.aspect < 1.1 ? 1.35 : 1;
+          distK = camera.aspect < .75 ? 1.45 : camera.aspect < 1.1 ? 1.18 : 1;
           camera.updateProjectionMatrix();
         };
         resize();
@@ -222,29 +239,52 @@ export default function World3D() {
         const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .03 });
         io.observe(mount);
 
-        let raf, t = 0, angle = .6, camYaw = 0, last = performance.now();
+        let raf, t = 0, heading = Math.PI / 2, carX = 0, carZ = 4.55, velCar = 0, steerVis = 0, camPos = null, last = performance.now(), uiTick = 0;
         const loop = now => {
           raf = requestAnimationFrame(loop);
           if (!visible || document.hidden) { last = now; return; }
           const dt = Math.min(.05, (now - last) / 1000); last = now;
           t += dt;
-          if (!dragging) { dragYaw += vel; vel *= .94; }
+          const K = keysRef.current;
+          if (K.hop) { K.hop = false; if (hopY <= 0.01) { hopV = 3.6; setBeep(b => b + 1); } }
+          const idle = performance.now() - K.touch > 6000;
+          const manual = !idle && (K.left || K.right || K.gas || K.brake || dragging || Math.abs(K.steer) > .05);
           boost = Math.max(0, boost - dt * 1.5);
-          const speed = reduced ? 0 : .32 + boost * .55;
-          angle += speed * dt;
-          // Hop physics
+          if (idle && !reduced) {
+            // Autopilot: gentle ring-road cruise until you grab control
+            const targetA = Math.atan2(carZ, carX) + dt * .22;
+            carX = Math.cos(targetA) * 4.55; carZ = Math.sin(targetA) * 4.55;
+            heading = Math.atan2(Math.cos(targetA), -Math.sin(targetA)) + Math.PI;
+            velCar += (2.1 - velCar) * dt * 1.5; steerVis += (.35 - steerVis) * dt * 3;
+          } else {
+            const steerIn = (K.left ? 1 : 0) - (K.right ? 1 : 0) - K.steer;
+            K.steer *= Math.pow(.12, dt); // drag steer springs back
+            steerVis += (Math.max(-1, Math.min(1, steerIn)) - steerVis) * Math.min(1, dt * 10);
+            if (K.gas) velCar += 7.5 * dt;
+            if (K.brake) velCar -= (velCar > .4 ? 11 : 4.5) * dt;
+            velCar -= velCar * .55 * dt; // rolling friction
+            velCar = Math.max(-3.2, Math.min(8.5 + boost * 2, velCar));
+            heading += steerVis * dt * (0.55 + Math.min(1, Math.abs(velCar) / 4) * 1.25) * (velCar < 0 ? -1 : 1);
+            carX += Math.sin(heading) * velCar * dt;
+            carZ += Math.cos(heading) * velCar * dt;
+            const rr = Math.hypot(carX, carZ);
+            if (rr > 7.3) { carX *= 7.3 / rr; carZ *= 7.3 / rr; velCar *= .55; } // island edge soft-stop
+          }
           if (hopY > 0 || hopV > 0) { hopV -= 11 * dt; hopY = Math.max(0, hopY + hopV * dt); if (hopY === 0) hopV = 0; }
-          const R = 3.4, cx = Math.cos(angle) * R, cz = Math.sin(angle) * R;
-          const bounce = reduced ? 0 : Math.abs(Math.sin(t * 9)) * .035 * (1 + boost);
-          carWrap.position.set(cx, bounce + hopY, cz);
-          carWrap.rotation.y = -angle; // tangent heading
-          car.rotation.z = reduced ? 0 : Math.sin(t * 9) * .012 - boost * .03; // suspension + lean
-          car.rotation.x = hopY > 0 ? -hopV * .05 : Math.sin(t * 7.3) * .008;
-          blob.position.set(cx, .02, cz); blob.rotation.z = angle;
-          const bs = 1 - hopY * .28; blob.scale.set(bs, .55 * bs, 1);
-          blob.material.opacity = .28 - hopY * .1;
+          const bounce = reduced ? 0 : Math.abs(Math.sin(t * 9)) * .03 * Math.min(1, Math.abs(velCar) / 3);
+          carWrap.position.set(carX, bounce + hopY, carZ);
+          carWrap.rotation.y = heading;
+          car.rotation.z = steerVis * -.07 * Math.min(1, Math.abs(velCar) / 4);
+          car.rotation.x = hopY > 0 ? -hopV * .045 : (K.gas ? -.025 : K.brake ? .03 : Math.sin(t * 7.3) * .006);
+          blob.position.set(carX, .02, carZ); blob.rotation.z = -heading;
+          const bs = 1 - hopY * .25; blob.scale.set(bs, .55 * bs, 1);
+          blob.material.opacity = .3 - hopY * .1;
+          if ((uiTick += dt) > .12) { uiTick = 0;
+            if (speedRef.current) speedRef.current.textContent = Math.round(Math.abs(velCar) * 14) + ' km/h';
+            if (modeRef.current) modeRef.current.textContent = idle ? '🤖 AUTO · grab controls!' : '🕹 YOU DRIVE';
+          }
           // World life
-          trophy.rotation.z = t * .8; trophy.position.y = 2 + Math.sin(t * 1.6) * .12;
+          trophy.rotation.z = t * .8; trophy.position.y = 1.45 + Math.sin(t * 1.6) * .1;
           trophyRing.rotation.y = t * .6; trophyRing.position.y = trophy.position.y;
           tickets.forEach(m => {
             m.position.y = m.userData.y + Math.sin(t * 1.3 + m.userData.phase) * .22;
@@ -265,24 +305,25 @@ export default function World3D() {
             if (g.position.x > 13) g.position.x = -13;
           });
           sparkles.rotation.y = t * .03;
-          world.rotation.y = dragYaw * .35;
-          // Scroll journey camera: orbit + descend + push-in, pointer parallax on top
-          const targetYaw = .55 + scrollP * 2.5 + dragYaw;
-          camYaw += (targetYaw - camYaw) * Math.min(1, dt * 3.2);
-          const dist = (12.6 - scrollP * 3.4) * distK;
-          const height = (6.4 - scrollP * 3.1) * (distK > 1.2 ? 1.12 : 1);
-          camera.position.set(
-            Math.sin(camYaw) * dist + px * .9,
-            height - py * .8,
-            Math.cos(camYaw) * dist);
-          camera.lookAt(cx * .28, .75, cz * .28);
+          // Camera follows the car, close and low so it fills the frame
+          const dist = (10.2 - scrollP * 1.6) * distK;
+          const desired = new THREE.Vector3(
+            carX * .62 + Math.sin(scrollP * 1.4) * 2.2 + px * .7,
+            (4.6 - scrollP * 1.1) * (distK > 1.2 ? 1.15 : 1) - py * .5,
+            carZ * .45 + dist);
+          if (!camPos) camPos = desired.clone();
+          camPos.lerp(desired, Math.min(1, dt * 3.4));
+          camera.position.copy(camPos);
+          camera.fov += ((38 + Math.min(9, Math.abs(velCar) * 1.1)) - camera.fov) * dt * 3;
+          camera.updateProjectionMatrix();
+          camera.lookAt(carX * .92, .85, carZ * .92);
           renderer.render(scene, camera);
         };
         raf = requestAnimationFrame(loop);
 
         cleanup = () => {
           cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
-          removeEventListener('scroll', onScroll);
+          removeEventListener('scroll', onScroll); removeEventListener('keydown', keyDown); removeEventListener('keyup', keyUp);
           el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move);
           el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
           scene.traverse(o => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : [m]).forEach(x => { x?.map?.dispose?.(); x?.dispose?.(); }); });
@@ -317,6 +358,30 @@ export default function World3D() {
           BEEP BEEP! 🚗💨
         </span>
       )}
+
+      {/* Drive controls — touch + mouse */}
+      <div className="absolute z-[5] inset-x-0 bottom-[178px] md:bottom-[158px] px-3 flex items-end justify-between pointer-events-none select-none">
+        <div className="flex gap-2 pointer-events-auto">
+          {[['left','◀'],['right','▶']].map(([k,icon]) => (
+            <button key={k} aria-label={k} onPointerDown={press(k,true)} onPointerUp={press(k,false)} onPointerLeave={press(k,false)} onPointerCancel={press(k,false)} onContextMenu={e=>e.preventDefault()}
+              className="w-14 h-14 md:w-[72px] md:h-[72px] rounded-full bg-[#2b2118]/85 backdrop-blur text-[#ffd166] text-2xl font-black shadow-[0_6px_0_rgba(0,0,0,.45)] active:translate-y-1 active:shadow-none border-2 border-[#ffd166]/60" style={{touchAction:'none'}}>{icon}</button>
+          ))}
+        </div>
+        <div className="hidden sm:flex flex-col items-center gap-1 pointer-events-none">
+          <span ref={modeRef} className="bg-white/85 backdrop-blur text-[#5c4a2e] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full shadow">🤖 AUTO · grab controls!</span>
+          <span ref={speedRef} className="bg-[#2b2118]/85 text-[#ffd166] text-xs font-black px-3 py-1 rounded-full tabular-nums">0 km/h</span>
+          <span className="text-[#5c4a2e] text-[10px] font-black tracking-widest bg-white/60 px-2 py-0.5 rounded-full">WASD / ARROWS · SPACE = HOP · DRAG = STEER</span>
+        </div>
+        <div className="flex gap-2 items-end pointer-events-auto">
+          <button aria-label="hop" onPointerDown={hopTap} onContextMenu={e=>e.preventDefault()}
+            className="w-14 h-14 rounded-full bg-[#ff6b9d] text-white text-xl font-black shadow-[0_6px_0_rgba(150,30,80,.5)] active:translate-y-1 active:shadow-none border-2 border-white/70" style={{touchAction:'none'}}>⤒</button>
+          <button aria-label="brake" onPointerDown={press('brake',true)} onPointerUp={press('brake',false)} onPointerLeave={press('brake',false)} onPointerCancel={press('brake',false)} onContextMenu={e=>e.preventDefault()}
+            className="w-14 h-14 md:w-[72px] md:h-[72px] rounded-full bg-[#c0392b]/90 backdrop-blur text-white text-[11px] font-black tracking-wider shadow-[0_6px_0_rgba(0,0,0,.45)] active:translate-y-1 active:shadow-none border-2 border-white/60" style={{touchAction:'none'}}>BRAKE</button>
+          <button aria-label="accelerate" onPointerDown={press('gas',true)} onPointerUp={press('gas',false)} onPointerLeave={press('gas',false)} onPointerCancel={press('gas',false)} onContextMenu={e=>e.preventDefault()}
+            className="w-[68px] h-[68px] md:w-[88px] md:h-[88px] rounded-full bg-gradient-to-br from-[#7be495] to-[#1e9e57] text-white text-[12px] font-black tracking-wider shadow-[0_7px_0_rgba(10,90,45,.55)] active:translate-y-1 active:shadow-none border-2 border-white/70" style={{touchAction:'none'}}>GAS ▲</button>
+        </div>
+      </div>
+      <span className="sm:hidden absolute z-[5] top-[118px] right-3 bg-[#2b2118]/85 text-[#ffd166] text-[11px] font-black px-2.5 py-1 rounded-full pointer-events-none"><span>🕹 DRIVE</span></span>
     </div>
   );
 }

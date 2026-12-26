@@ -245,24 +245,24 @@ export default function Page() {
                 style={{background:'linear-gradient(180deg,#bdeaff 0%,#ffe9c9 52%,#ffd9ec 100%)'}}>
                 <World3D />
                 {/* Huge playful typography overlay */}
-                <div className="absolute inset-x-0 top-0 z-[2] px-4 pt-5 md:pt-9 text-center pointer-events-none">
+                <div className="absolute inset-x-0 top-0 z-[2] px-4 pt-4 md:pt-6 text-center md:text-left md:pl-10 pointer-events-none">
                   <span className="sticker inline-block bg-[#ff6b9d] text-white font-black tracking-widest text-[11px] md:text-xs px-4 py-2 rounded-full shadow-lg -rotate-2">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</span>
-                  <h1 className="playful uppercase leading-[.82] mt-3 text-[#2b2118]" style={{fontSize:'clamp(58px,15vw,168px)',textShadow:'0 4px 0 #fff,0 10px 0 rgba(245,197,66,.55),0 22px 44px rgba(122,90,0,.35)'}}>
+                  <h1 className="playful uppercase leading-[.82] mt-3 text-[#2b2118]" style={{fontSize:'clamp(42px,7.5vw,92px)',textShadow:'0 4px 0 #fff,0 10px 0 rgba(245,197,66,.55),0 22px 44px rgba(122,90,0,.35)'}}>
                     {t.win} <span className="foil-dark">{t.night}</span>
                   </h1>
-                  <p className="mx-auto mt-3 max-w-[560px] font-bold text-[#5c4a2e] text-[15px] md:text-[17px] leading-snug bg-white/55 backdrop-blur px-4 py-2.5 rounded-3xl">
+                  <p className="mx-auto md:mx-0 mt-2 max-w-[430px] font-bold text-[#5c4a2e] text-[15px] md:text-[17px] leading-snug bg-white/55 backdrop-blur px-4 py-2.5 rounded-3xl">
                     <span className="text-[#b8860b] font-black">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> <span className="hidden sm:inline">{t.sub}</span>
                   </p>
                 </div>
                 {/* Countdown + CTAs pinned bottom */}
-                <div className="absolute inset-x-0 bottom-0 z-[2] px-4 pb-24 md:pb-8 flex flex-col items-center gap-3.5">
+                <div className="absolute inset-x-0 bottom-0 z-[2] px-4 pb-[96px] md:pb-6 flex flex-col items-center gap-2.5 pointer-events-none [&_button]:pointer-events-auto">
                   <div className="flex gap-2">
                     {cd.map((v, i) => (
-                      <div key={i} className="cd-orb w-[64px] h-[64px] md:w-[74px] md:h-[74px] rounded-[22px] grid place-items-center bg-white/85 backdrop-blur border-2 border-white shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
+                      <div key={i} className="cd-orb w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] grid place-items-center bg-white/85 backdrop-blur border-2 border-white shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
                         <div><b key={v} className="cd-num playful text-[26px] text-[#2b2118] block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#8a7a5c] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
                       </div>
                     ))}
-                    <div className="hidden sm:grid w-[64px] h-[64px] md:w-[74px] md:h-[74px] rounded-[22px] place-items-center bg-[#2b2118] shadow-xl text-center rotate-3">
+                    <div className="hidden sm:grid w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] place-items-center bg-[#2b2118] shadow-xl text-center rotate-3">
                       <div><b className="playful text-[15px] text-[#ffd166] block leading-tight">BYD<br/>ATTO 1</b><span className="text-[9px] tracking-widest text-white/70 font-black">ETB 3,000</span></div>
                     </div>
                   </div>
@@ -275,7 +275,7 @@ export default function Page() {
                       <span key={b} className="sticker bg-white/85 backdrop-blur px-3.5 py-2 rounded-full text-xs font-extrabold text-[#5c4a2e] shadow" style={{transform:`rotate(${i%2?1.5:-1.5}deg)`,animationDelay:(i*140)+'ms'}}>{b}</span>
                     ))}
                   </div>
-                  <p className="scroll-hint text-[#5c4a2e] font-black text-xs tracking-[.25em]">👆 TAP THE CAR · SCROLL TO DRIVE ↓</p>
+                  <p className="scroll-hint text-[#5c4a2e] font-black text-[11px] tracking-[.22em] bg-white/60 px-3 py-1 rounded-full">🕹 DRIVE THE CAR · SCROLL ↓</p>
                 </div>
               </div>
             </div>
