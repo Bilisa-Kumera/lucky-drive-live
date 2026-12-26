@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { loadCarModel } from './model';
+import { buildHatchback } from './hatch';
 
 // Playful Bruno-Simon-style 3D car for cards + detail. Same self-hosted model as
 // the hero, tinted per lottery round. Tap = spin boost + hop. Drag = rotate
@@ -71,27 +71,12 @@ export default function MiniCar3D({ color = '#c9920e', label = '3D car', interac
         scene.add(sparkles);
 
         const group = new THREE.Group(); scene.add(group);
-        const proto = await loadCarModel();
-        if (disposed) return;
-        const car = proto.clone(true);
-        const box = new THREE.Box3().setFromObject(car);
-        const size = box.getSize(new THREE.Vector3());
-        const s = 4.6 / Math.max(size.x, size.z);
-        car.scale.setScalar(s);
-        car.position.y = -box.min.y * s;
-        car.traverse(o => {
-          if (!o.isMesh) return;
-          const mats = Array.isArray(o.material) ? o.material : [o.material];
-          const cloned = mats.map(m => {
-            if (!/body/i.test(m.name)) return m;
-            const c = m.clone(); c.color.set(color); c.metalness = 0.85; c.roughness = 0.26; return c;
-          });
-          o.material = Array.isArray(o.material) ? cloned : cloned[0];
-        });
+        const car = buildHatchback(THREE, color, label);
+        car.scale.setScalar(1.08);
         group.add(car);
         // Soft mirrored reflection
         const refl = car.clone(true);
-        refl.scale.y = -s; refl.position.y = box.min.y * s;
+        refl.scale.y = -1.08; refl.position.y = 0;
         refl.traverse(o => {
           if (!o.isMesh) return;
           o.material = (Array.isArray(o.material) ? o.material[0] : o.material).clone();
@@ -101,7 +86,7 @@ export default function MiniCar3D({ color = '#c9920e', label = '3D car', interac
         setLoaded(true);
 
         // Play: auto-spin, tap boost + hop, drag rotate (detail), hover spin-up
-        let rotY = -0.65 + Math.random() * 0.4, vel = 0, hop = 0, dragging = false, lastX = 0, moved = 0;
+        let rotY = -0.65 + Math.random() * 0.4, vel = 0, dragging = false, lastX = 0, moved = 0;
         const el = renderer.domElement;
         const down = e => { dragging = true; moved = 0; lastX = e.clientX; if (interactive) el.setPointerCapture?.(e.pointerId); };
         const move = e => {
@@ -110,7 +95,7 @@ export default function MiniCar3D({ color = '#c9920e', label = '3D car', interac
           rotY += dx * 0.01; vel = dx * 0.0012;
         };
         const up = () => {
-          if (dragging && moved < 6) { vel += 0.22; hop = 1; } // tap: spin + hop
+          if (dragging && moved < 6) { vel += 0.22; } // tap: spin only
           dragging = false;
         };
         const enter = () => { if (!reduced) vel += 0.05; };
@@ -141,16 +126,15 @@ export default function MiniCar3D({ color = '#c9920e', label = '3D car', interac
             rotY += vel; vel *= 0.955;
             if (!reduced) rotY += 0.006 * speed; // cheerful constant spin
           }
-          hop *= 0.92;
           group.rotation.y = rotY;
-          group.rotation.z = reduced ? 0 : Math.sin(t * 2.1) * 0.012 + hop * Math.sin(t * 22) * 0.03; // playful wobble
-          group.position.y = (reduced ? 0 : Math.abs(Math.sin(t * 1.7)) * 0.05) + hop * 0.16;          // bounce + hop
+          group.rotation.z = 0;
+          group.position.y = 0;
           sparkles.rotation.y = t * 0.12;
           sparkles.position.y = Math.sin(t * 0.9) * 0.08;
           ring.material.opacity = 0.6 + Math.sin(t * 2.6) * 0.3;
           ring2.scale.setScalar(1 + Math.sin(t * 2.6) * 0.03);
           camera.position.set(4.3 * distK, 1.5 * distK, 5.1 * distK);
-          camera.lookAt(0, 0.4, 0);
+          camera.lookAt(0, 0.75, 0);
           renderer.render(scene, camera);
         };
         loop();
@@ -174,9 +158,6 @@ export default function MiniCar3D({ color = '#c9920e', label = '3D car', interac
 
   return (
     <div className="absolute inset-0">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${BASE}/suv-hero.jpg`} alt={label} className="absolute inset-0 w-full h-full object-cover"
-        style={{ opacity: loaded && !failed ? 0 : 1, transition: 'opacity .8s ease' }} />
       <div ref={mountRef} className="absolute inset-0" style={{ opacity: loaded ? 1 : 0, transition: 'opacity .8s ease' }} />
       {!loaded && !failed && (
         <span className="absolute bottom-2.5 left-2.5 z-[3] bg-black/60 backdrop-blur border border-[rgba(245,197,66,.5)] text-[#ffdf8a] text-[10px] font-black tracking-widest px-2.5 py-1 rounded-full pointer-events-none">

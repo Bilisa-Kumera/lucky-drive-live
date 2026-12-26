@@ -2,11 +2,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 const CarLoading = () => (
-  <div className="absolute inset-0">
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/byd-atto1.png" alt="BYD ATTO 1 prize car" className="absolute inset-0 w-full h-full object-contain p-6 pb-24" />
-    <span className="absolute top-4 left-4 z-[3] bg-black/60 backdrop-blur border border-[rgba(245,197,66,.5)] text-[#ffdf8a] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full">
-      <span className="inline-block animate-spin mr-1.5">◐</span>3D CAR LOADING…
+  <div className="absolute inset-0 grid place-items-center">
+    <span className="bg-black/70 backdrop-blur border border-[rgba(245,197,66,.5)] text-[#ffdf8a] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full">
+      <span className="inline-block animate-spin mr-1.5">◐</span>3D LOADING…
     </span>
   </div>
 );
@@ -241,13 +239,13 @@ export default function Page() {
         {screen === 'home' && (
           <section className="anim-fade">
             <div className="relative left-1/2 -translate-x-1/2 w-screen h-[195vh] -mt-0">
-              <div className="sticky top-[68px] h-[calc(100svh-68px)] min-h-[540px] overflow-hidden rounded-b-[44px] shadow-[0_30px_70px_rgba(122,90,0,.25)]"
+              <div className="sticky top-[68px] h-[calc(100svh-122px)] md:h-[calc(100svh-68px)] min-h-[500px] overflow-hidden rounded-b-[44px] shadow-[0_30px_70px_rgba(122,90,0,.25)]"
                 style={{background:'radial-gradient(700px 420px at 50% 78%,rgba(245,197,66,.20),transparent 65%),linear-gradient(180deg,#0a0a0c 0%,#050505 55%,#0d0b07 100%)'}}>
                 <World3D />
                 {/* Huge playful typography overlay */}
-                <div className="absolute inset-x-0 top-0 z-[2] px-4 pt-4 md:pt-6 text-center md:text-left md:pl-10 pointer-events-none">
+                <div className="absolute inset-x-0 top-0 z-[6] px-4 pt-3 md:pt-6 pb-8 text-center md:text-left md:pl-10 pointer-events-none bg-gradient-to-b from-black/85 via-black/55 to-transparent">
                   <span className="sticker inline-block bg-transparent border border-white/30 text-white/80 font-mono tracking-[.3em] text-[10px] md:text-[11px] px-4 py-2 rounded-full">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</span>
-                  <h1 className="playful uppercase leading-[.82] mt-3 text-white" style={{fontSize:'clamp(48px,9vw,118px)',letterSpacing:'-.03em',textShadow:'0 0 60px rgba(245,197,66,.25)'}}>
+                  <h1 className="playful uppercase leading-[.82] mt-3 text-white" style={{fontSize:'clamp(40px,8vw,104px)',letterSpacing:'-.03em',textShadow:'0 0 60px rgba(245,197,66,.25)'}}>
                     {t.win} <span className="foil-dark">{t.night}</span>
                   </h1>
                   <p className="mx-auto md:mx-0 mt-2 max-w-[430px] font-medium text-white/70 text-[14px] md:text-[15px] leading-snug bg-black/40 backdrop-blur px-4 py-2.5 rounded-2xl border border-white/10">
@@ -255,10 +253,10 @@ export default function Page() {
                   </p>
                 </div>
                 {/* Countdown + CTAs pinned bottom */}
-                <div className="absolute inset-x-0 bottom-0 z-[2] px-4 pb-[96px] md:pb-6 flex flex-col items-center gap-2.5 pointer-events-none [&_button]:pointer-events-auto">
+                <div className="absolute inset-x-3 md:inset-x-6 bottom-[88px] md:bottom-5 z-[6] px-3 py-3 flex flex-col items-center gap-2.5 pointer-events-none [&_button]:pointer-events-auto bg-black/85 backdrop-blur-xl border border-white/15 rounded-[26px] shadow-2xl">
                   <div className="flex gap-2">
                     {cd.map((v, i) => (
-                      <div key={i} className="cd-orb w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] grid place-items-center bg-black/60 backdrop-blur border border-white/20 shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
+                      <div key={i} className="cd-orb w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] grid place-items-center bg-[#17130c] border border-[rgba(245,197,66,.55)] shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
                         <div><b key={v} className="cd-num playful text-[26px] text-white block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#8a7a5c] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
                       </div>
                     ))}
@@ -266,16 +264,15 @@ export default function Page() {
                       <div><b className="playful text-[15px] text-[#ffd166] block leading-tight">BYD<br/>ATTO 1</b><span className="text-[9px] tracking-widest text-white/70 font-black">ETB 3,000</span></div>
                     </div>
                   </div>
-                  <div className="flex gap-2.5 flex-wrap justify-center">
-                    <button className={`${btn} playful !text-[17px] !rounded-full shadow-[0_8px_0_rgba(122,90,0,.55)] active:translate-y-1.5 active:shadow-none`} onClick={() => openDetail(0)}>{t.buyBtn}</button>
-                    <button className={`${ghost} playful !rounded-full`} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>{t.watch}</button>
+                  <div className="flex gap-2 w-full justify-center">
+                    <button className={`${btn} playful flex-1 !text-[15px] md:!text-[17px] !px-3 !py-3.5 !rounded-full shadow-[0_8px_0_rgba(122,90,0,.55)] active:translate-y-1.5 active:shadow-none`} onClick={() => openDetail(0)}>{t.buyBtn}</button>
+                    <button className={`${ghost} playful !rounded-full !px-3.5 !py-3.5 text-sm whitespace-nowrap`} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>{t.watch}</button>
                   </div>
                   <div className="hidden md:flex flex-wrap gap-2 justify-center">
                     {['🔴 LIVE now','✓ Verified draw','telebirr · CBE Birr · COOPay','📩 Ticket by SMS','18+'].map((b,i) => (
                       <span key={b} className="sticker bg-black/50 backdrop-blur border border-white/15 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-widest text-white/70" style={{transform:`rotate(${i%2?1.5:-1.5}deg)`,animationDelay:(i*140)+'ms'}}>{b}</span>
                     ))}
                   </div>
-                  <p className="scroll-hint text-white/60 font-mono text-[10px] tracking-[.3em] bg-black/40 border border-white/10 px-3 py-1 rounded-full">🕹 DRIVE THE CAR · SCROLL ↓</p>
                 </div>
               </div>
             </div>
@@ -345,10 +342,9 @@ export default function Page() {
               <div>
                 <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] min-h-[340px] md:min-h-[420px] shine" style={{ background: 'radial-gradient(560px 300px at 50% 80%,rgba(245,197,66,.25),transparent 65%),linear-gradient(180deg,#1a1409,#070604 75%)' }}>
                   <MiniCar3D key={L.name} color={L.color} label={L.name} interactive speed={1} />
-                  {L.img && /* eslint-disable-next-line @next/next/no-img-element */ <img src={L.img} alt={L.name} className="absolute z-[1] left-1/2 -translate-x-1/2 top-[6%] w-[92%] max-w-[540px] pointer-events-none select-none" style={{ filter: 'drop-shadow(0 24px 26px rgba(0,0,0,.65)) drop-shadow(0 0 24px rgba(245,197,66,.25))', animation: 'floaty 4.2s ease-in-out infinite' }} />}
-                  <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
-                  <div className="absolute top-4 right-4 z-[2] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-4 py-3 font-black" style={{ animation: 'floaty 3.4s ease-in-out infinite' }}>🎟 ETB {fmt(L.price)}</div>
-                  <div className="absolute z-[2] left-5 bottom-5"><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">● LIVE · TONIGHT 9:00 PM EAT</p>
+                  <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
+                  <div className="absolute top-3 right-3 z-[4] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-3.5 py-2.5 font-black shadow-xl">🎟 ETB {fmt(L.price)}</div>
+                  <div className="absolute z-[4] inset-x-0 bottom-0 bg-black/88 backdrop-blur px-5 py-3.5 border-t border-white/10"><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">● LIVE · TONIGHT 9:00 PM EAT</p>
                     <h2 className="text-[clamp(26px,5vw,44px)] font-extrabold">{L.name}</h2>
                     <p className="text-[#b8ab8d] text-sm">{L.spec} · <b className="text-[#ffdf8a]">ETB {fmt(L.price)}</b> / ticket · {fmt(L.total)} tickets</p></div>
                 </div>
@@ -564,8 +560,8 @@ export default function Page() {
           </div>
         </div>
       )}
-      {buyer && screen==='home' && <div className="buyer-pop fixed left-4 bottom-[calc(215px+env(safe-area-inset-bottom))] md:bottom-8 z-[110] bg-black/90 border border-[rgba(245,197,66,.7)] text-white rounded-2xl px-4 py-3 text-sm font-extrabold shadow-2xl -rotate-1">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
-      <div className={`fixed left-1/2 bottom-[calc(178px+env(safe-area-inset-bottom))] md:bottom-8 -translate-x-1/2 z-[120] bg-[#fff3cf] text-[#211600] font-black px-5 py-3.5 rounded-2xl shadow-2xl max-w-[92vw] text-center transition-all ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>{toast}</div>
+      {buyer && screen==='home' && <div className="buyer-pop fixed right-3 top-[210px] md:top-[150px] z-[110] max-w-[205px] bg-black/92 border border-[rgba(245,197,66,.7)] text-white rounded-2xl px-3.5 py-2.5 text-xs font-extrabold shadow-2xl">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
+      <div className={`fixed left-1/2 top-[132px] md:top-[118px] -translate-x-1/2 z-[120] bg-[#fff3cf] text-[#211600] font-black px-5 py-3.5 rounded-2xl shadow-2xl max-w-[92vw] text-center transition-all ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>{toast}</div>
     </div>
   );
 }
