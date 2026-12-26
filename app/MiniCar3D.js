@@ -1,31 +1,16 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { loadCarModel } from './model';
 
 // Playful Bruno-Simon-style 3D car for cards + detail. Same self-hosted model as
 // the hero, tinted per lottery round. Tap = spin boost + hop. Drag = rotate
 // (detail only; cards keep touch scrolling/swiping). Photo fallback behind.
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
-let modelPromise = null; // shared across every mini car on the page
-
-async function loadModel(THREE) {
-  if (!modelPromise) {
-    modelPromise = (async () => {
-      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-      const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js');
-      const loader = new GLTFLoader();
-      const draco = new DRACOLoader();
-      draco.setDecoderPath(`${BASE}/draco/`);
-      loader.setDRACOLoader(draco);
-      return new Promise((res, rej) => loader.load(`${BASE}/models/car.glb`, g => res(g.scene), undefined, rej));
-    })();
-  }
-  return modelPromise;
-}
-
 export default function MiniCar3D({ color = '#c9920e', label = '3D car', interactive = false, speed = 1 }) {
   const mountRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -86,7 +71,7 @@ export default function MiniCar3D({ color = '#c9920e', label = '3D car', interac
         scene.add(sparkles);
 
         const group = new THREE.Group(); scene.add(group);
-        const proto = await loadModel(THREE);
+        const proto = await loadCarModel();
         if (disposed) return;
         const car = proto.clone(true);
         const box = new THREE.Box3().setFromObject(car);
@@ -180,13 +165,12 @@ export default function MiniCar3D({ color = '#c9920e', label = '3D car', interac
           floor.geometry.dispose(); ring.geometry.dispose(); ring2.geometry.dispose();
           pmrem.dispose(); renderer.dispose(); el.remove();
         };
-      } catch (e) { if (!disposed) setFailed(true); }
+      } catch (e) { console.error('[MiniCar3D] failed', e); if (!disposed) setFailed(true); }
     };
 
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { start(); io.disconnect(); } }, { rootMargin: '200px' });
-    io.observe(mount);
-    return () => { disposed = true; io.disconnect(); cleanup?.(); };
-  }, [color, interactive, label, speed]);
+    start(); // immediately, no lazy delay
+    return () => { disposed = true; cleanup?.(); };
+  }, [color, interactive, label, speed, attempt]);
 
   return (
     <div className="absolute inset-0">
@@ -194,6 +178,17 @@ export default function MiniCar3D({ color = '#c9920e', label = '3D car', interac
       <img src={`${BASE}/suv-hero.jpg`} alt={label} className="absolute inset-0 w-full h-full object-cover"
         style={{ opacity: loaded && !failed ? 0 : 1, transition: 'opacity .8s ease' }} />
       <div ref={mountRef} className="absolute inset-0" style={{ opacity: loaded ? 1 : 0, transition: 'opacity .8s ease' }} />
+      {!loaded && !failed && (
+        <span className="absolute bottom-2.5 left-2.5 z-[3] bg-black/60 backdrop-blur border border-[rgba(245,197,66,.5)] text-[#ffdf8a] text-[10px] font-black tracking-widest px-2.5 py-1 rounded-full pointer-events-none">
+          <span className="inline-block animate-spin mr-1">◐</span>3D LOADING…
+        </span>
+      )}
+      {failed && (
+        <button onClick={() => { setFailed(false); setLoaded(false); setAttempt(a => a + 1); }}
+          className="absolute bottom-2.5 left-2.5 z-[4] bg-black/70 backdrop-blur border border-[rgba(245,197,66,.6)] text-[#ffdf8a] text-[10px] font-black tracking-widest px-2.5 py-1.5 rounded-full">
+          ◉ 3D RETRY
+        </button>
+      )}
       {loaded && !failed && (
         <span className="absolute bottom-2.5 left-2.5 z-[3] bg-black/55 backdrop-blur border border-[rgba(245,197,66,.4)] text-[#ffdf8a] text-[10px] font-black tracking-widest px-2.5 py-1 rounded-full pointer-events-none">
           ◉ 3D · {interactive ? 'DRAG TO ROTATE' : 'TAP TO SPIN'}

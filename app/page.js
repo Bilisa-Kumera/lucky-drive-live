@@ -1,8 +1,17 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-const Car3D = dynamic(() => import('./Car3D'), { ssr: false });
-const MiniCar3D = dynamic(() => import('./MiniCar3D'), { ssr: false });
+const CarLoading = () => (
+  <div className="absolute inset-0">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/suv-hero.jpg" alt="Premium prize car" className="absolute inset-0 w-full h-full object-cover" />
+    <span className="absolute top-4 left-4 z-[3] bg-black/60 backdrop-blur border border-[rgba(245,197,66,.5)] text-[#ffdf8a] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full">
+      <span className="inline-block animate-spin mr-1.5">◐</span>3D CAR LOADING…
+    </span>
+  </div>
+);
+const Car3D = dynamic(() => import('./Car3D'), { ssr: false, loading: CarLoading });
+const MiniCar3D = dynamic(() => import('./MiniCar3D'), { ssr: false, loading: CarLoading });
 
 const LOT = [
   { name: 'BYD Qin Plus', price: 3000, total: 4500, sold: 3510, part: 2847, tag: 'LIVE', spec: 'Electric · 510 km range', filter: 'none', color: '#c9920e' },
@@ -231,8 +240,8 @@ export default function Page() {
       <main key={screen} className="page-in max-w-[1240px] mx-auto px-4 relative z-[2] pb-36 md:pb-0">
         {screen === 'home' && (
           <section className="anim-fade">
-            <div className="grid md:grid-cols-2 gap-5 md:gap-6 items-center pt-6 md:pt-14 pb-3 relative"><div className="orb orb1"/><div className="orb orb2"/>
-              <div>
+            <div className="grid md:grid-cols-2 gap-5 md:gap-6 items-center pt-4 md:pt-14 pb-3 relative"><div className="orb orb1"/><div className="orb orb2"/>
+              <div className="order-2 md:order-1">
                 <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</p>
                 <h1 className="text-[clamp(46px,13vw,118px)] leading-[.88] tracking-tight font-black uppercase my-3">{t.win}<br /><span className="foil">{t.night}</span></h1>
                 <p className="text-[#b8ab8d] text-[17px] leading-relaxed max-w-[560px]"><span className="text-[#ffdf8a] font-bold">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> {t.sub}</p>
@@ -253,7 +262,7 @@ export default function Page() {
                   ))}
                 </div>
               </div>
-              <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] shadow-[0_30px_80px_rgba(0,0,0,.6)] min-h-[340px] md:min-h-[430px]" style={{ background: 'radial-gradient(560px 300px at 50% 78%,rgba(245,197,66,.22),transparent 65%),linear-gradient(180deg,#171208,#070604 72%)' }}>
+              <div className="order-1 md:order-2 relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] shadow-[0_30px_80px_rgba(0,0,0,.6)] min-h-[340px] md:min-h-[430px]" style={{ background: 'radial-gradient(560px 300px at 50% 78%,rgba(245,197,66,.22),transparent 65%),linear-gradient(180deg,#171208,#070604 72%)' }}>
                 <Car3D />
                 <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none" />
                 <div className="absolute top-4 right-4 z-[2] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-4 py-3 font-black shadow-xl" style={{ animation: 'floaty 3.4s ease-in-out infinite' }}>🎟 #4821<br /><small>ETB 3,000</small></div>

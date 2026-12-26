@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { loadCarModel } from './model';
 
-// Real 3D car hero (Three.js, lazy-loaded). Model: three.js examples ferrari.glb
+// Real 3D car hero (Three.js, starts immediately on mount). Model: three.js examples ferrari.glb
 // (MIT-licensed three.js repo), self-hosted at /models/car.glb for reliability.
 // Photo fallback stays visible until the model loads, and forever if WebGL fails.
 const COLORS = [
@@ -16,6 +17,7 @@ export default function Car3D() {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [color, setColor] = useState(COLORS[0][1]);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -68,44 +70,43 @@ export default function Car3D() {
 
         const group = new THREE.Group(); scene.add(group);
         let bodyMats = [];
-        const loader = new GLTFLoader();
-        const draco = new DRACOLoader();
-        draco.setDecoderPath(`${BASE}/draco/`);
-        loader.setDRACOLoader(draco);
-        loader.load(`${BASE}/models/car.glb`, gltf => {
-          if (disposed) return;
-          const car = gltf.scene;
-          const box = new THREE.Box3().setFromObject(car);
-          const size = box.getSize(new THREE.Vector3());
-          const s = 4.9 / Math.max(size.x, size.z);
-          car.scale.setScalar(s);
-          car.position.y = -box.min.y * s;
-          car.traverse(o => {
-            if (o.isMesh) {
-              o.castShadow = false;
-              const mats = Array.isArray(o.material) ? o.material : [o.material];
-              mats.forEach(m => { if (/body/i.test(m.name)) bodyMats.push(m); });
-            }
-          });
-          bodyMats.forEach(m => { m.color.set(COLORS[0][1]); m.metalness = 0.85; m.roughness = 0.28; });
-          group.add(car);
-          // Mirrored reflection clone
-          const refl = car.clone(true);
-          refl.scale.y = -s; refl.position.y = box.min.y * s;
-          refl.traverse(o => {
-            if (o.isMesh) {
-              o.material = (Array.isArray(o.material) ? o.material[0] : o.material).clone();
-              o.material.transparent = true; o.material.opacity = 0.16; o.material.depthWrite = false;
-              if (/body/i.test(o.material.name)) bodyMats.push(o.material);
-            }
-          });
-          group.add(refl);
-          apiRef.current = { setColor: hex => bodyMats.forEach(m => m.color.set(hex)) };
-          setLoaded(true);
-        }, undefined, () => { if (!disposed) setFailed(true); });
+        const proto = await loadCarModel();
+        if (disposed) return;
+        const car = proto.clone(true);
+        const box = new THREE.Box3().setFromObject(car);
+        const size = box.getSize(new THREE.Vector3());
+        const s = 4.9 / Math.max(size.x, size.z);
+        car.scale.setScalar(s);
+        car.position.y = -box.min.y * s;
+        car.traverse(o => {
+          if (o.isMesh) {
+            o.castShadow = false;
+            const mats = Array.isArray(o.material) ? o.material : [o.material];
+            const cloned = mats.map(m => {
+              if (!/body/i.test(m.name)) return m;
+              const c = m.clone(); bodyMats.push(c); return c;
+            });
+            o.material = Array.isArray(o.material) ? cloned : cloned[0];
+          }
+        });
+        bodyMats.forEach(m => { m.color.set(COLORS[0][1]); m.metalness = 0.85; m.roughness = 0.28; });
+        group.add(car);
+        // Mirrored reflection clone
+        const refl = car.clone(true);
+        refl.scale.y = -s; refl.position.y = box.min.y * s;
+        refl.traverse(o => {
+          if (o.isMesh) {
+            o.material = (Array.isArray(o.material) ? o.material[0] : o.material).clone();
+            o.material.transparent = true; o.material.opacity = 0.16; o.material.depthWrite = false;
+            if (/body/i.test(o.material.name)) bodyMats.push(o.material);
+          }
+        });
+        group.add(refl);
+        apiRef.current = { setColor: hex => bodyMats.forEach(m => m.color.set(hex)) };
+        setLoaded(true);
 
         // Drag rotate with inertia + auto-rotate + scroll parallax
-        let rotY = -0.65, vel = 0, dragging = false, lastX = 0, idle = 0, parallax = 0;
+        let rotY = -0.65, vel = 0, dragging = false, lastX = 0, idle = 999, parallax = 0;
         const el = renderer.domElement;
         const down = e => { dragging = true; idle = 0; lastX = e.clientX; el.setPointerCapture?.(e.pointerId); el.style.cursor = 'grabbing'; };
         const move = e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; rotY += dx * 0.009; vel = dx * 0.0009; };
@@ -115,6 +116,7 @@ export default function Car3D() {
         const onScroll = () => { parallax = Math.min(1, scrollY / 700); };
         addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+        let distK = 1;
         const resize = () => {
           const w = mount.clientWidth, h = mount.clientHeight;
           if (!w || !h) return;
@@ -123,7 +125,7 @@ export default function Car3D() {
         resize();
         const ro = new ResizeObserver(resize); ro.observe(mount);
 
-        let visible = true, distK = 1;
+        let visible = true;
         const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.05 });
         io.observe(mount);
 
@@ -154,16 +156,14 @@ export default function Car3D() {
           el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move);
           el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
           scene.traverse(o => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : [m]).forEach(x => x?.dispose?.()); });
-          draco.dispose(); pmrem.dispose(); renderer.dispose(); el.remove();
+          pmrem.dispose(); renderer.dispose(); el.remove();
         };
-      } catch (e) { if (!disposed) setFailed(true); }
+      } catch (e) { console.error('[Car3D] failed', e); if (!disposed) setFailed(true); }
     };
 
-    // Lazy: only load Three.js + model when hero is near viewport
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { start(); io.disconnect(); } }, { rootMargin: '240px' });
-    io.observe(mount);
-    return () => { disposed = true; io.disconnect(); cleanup?.(); };
-  }, []);
+    start(); // immediately — 3D must be visible on page load, no lazy delay
+    return () => { disposed = true; cleanup?.(); };
+  }, [attempt]);
 
   return (
     <div className="absolute inset-0">
@@ -172,6 +172,17 @@ export default function Car3D() {
       <img src={`${BASE}/suv-hero.jpg`} alt="Premium prize car" className="absolute inset-0 w-full h-full object-cover"
         style={{ opacity: loaded && !failed ? 0 : 1, transition: 'opacity .9s ease' }} />
       <div ref={mountRef} className="absolute inset-0" style={{ opacity: loaded ? 1 : 0, transition: 'opacity .9s ease' }} />
+      {!loaded && !failed && (
+        <span className="absolute top-4 left-4 z-[3] bg-black/60 backdrop-blur border border-[rgba(245,197,66,.5)] text-[#ffdf8a] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full pointer-events-none">
+          <span className="inline-block animate-spin mr-1.5">◐</span>3D CAR LOADING…
+        </span>
+      )}
+      {failed && (
+        <button onClick={() => { setFailed(false); setLoaded(false); setAttempt(a => a + 1); }}
+          className="absolute top-4 left-4 z-[4] bg-black/70 backdrop-blur border border-[rgba(245,197,66,.6)] text-[#ffdf8a] text-[11px] font-black tracking-widest px-3 py-2 rounded-full">
+          ◉ 3D UNAVAILABLE · TAP TO RETRY
+        </button>
+      )}
       {loaded && !failed && (
         <>
           <span className="absolute top-4 left-4 z-[3] bg-black/55 backdrop-blur border border-[rgba(245,197,66,.4)] text-[#ffdf8a] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full pointer-events-none">◉ 3D · DRAG TO ROTATE</span>
