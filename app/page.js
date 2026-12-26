@@ -2,11 +2,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 const Car3D = dynamic(() => import('./Car3D'), { ssr: false });
+const MiniCar3D = dynamic(() => import('./MiniCar3D'), { ssr: false });
 
 const LOT = [
-  { name: 'BYD Qin Plus', price: 3000, total: 4500, sold: 3510, part: 2847, tag: 'LIVE', spec: 'Electric · 510 km range', filter: 'none' },
-  { name: 'Dongfeng M-Hero', price: 7000, total: 3000, sold: 1740, part: 1312, tag: 'PREMIUM', spec: 'Luxury 4×4 · 1,000+ hp', filter: 'hue-rotate(18deg) saturate(1.15)' },
-  { name: 'BYD Sealion 06', price: 3500, total: 4000, sold: 2360, part: 1904, tag: 'NEW', spec: 'Electric SUV · Family size', filter: 'hue-rotate(-14deg) brightness(1.06)' },
+  { name: 'BYD Qin Plus', price: 3000, total: 4500, sold: 3510, part: 2847, tag: 'LIVE', spec: 'Electric · 510 km range', filter: 'none', color: '#c9920e' },
+  { name: 'Dongfeng M-Hero', price: 7000, total: 3000, sold: 1740, part: 1312, tag: 'PREMIUM', spec: 'Luxury 4×4 · 1,000+ hp', filter: 'hue-rotate(18deg) saturate(1.15)', color: '#0c5c46' },
+  { name: 'BYD Sealion 06', price: 3500, total: 4000, sold: 2360, part: 1904, tag: 'NEW', spec: 'Electric SUV · Family size', filter: 'hue-rotate(-14deg) brightness(1.06)', color: '#14467c' },
 ];
 const WINNERS = [
   { n: 'Selam T.', c: 'Hawassa', car: 'BYD Qin Plus', no: 7319, ph: '0911482731', d: 'Yesterday' },
@@ -285,13 +286,12 @@ export default function Page() {
               <div className="swipe-row md:grid md:grid-cols-3 gap-4">
                 {LOT.map((x, i) => { const pct = Math.round(x.sold / x.total * 100); return (
                   <article key={x.name} style={{animationDelay:(i*130)+"ms"}} className="stagger snap-card bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl overflow-hidden transition hover:-translate-y-1 hover:border-[rgba(245,197,66,.55)]">
-                    <div className="h-[190px] relative overflow-hidden">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`${BASE}/suv-hero.jpg`} alt={x.name} className="w-full h-full object-cover" style={{ filter: x.filter }} />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                      <span className={`absolute left-3 top-3 text-[11px] font-black tracking-widest px-2.5 py-1.5 rounded-full ${i ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300]' : 'bg-red-500 text-white'}`}>● {x.tag}</span>
+                    <div className="h-[210px] relative overflow-hidden" style={{ background: 'radial-gradient(340px 180px at 50% 82%,rgba(245,197,66,.25),transparent 65%),linear-gradient(180deg,#1a1409,#070604 75%)' }}>
+                      <MiniCar3D color={x.color} label={x.name} speed={0.8 + i * 0.35} />
+                      <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
+                      <span className={`absolute z-[4] left-3 top-3 text-[11px] font-black tracking-widest px-2.5 py-1.5 rounded-full ${i ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300]' : 'bg-red-500 text-white'}`}>● {x.tag}</span>
                       <button aria-label="favourite" onClick={() => { const f = new Set(favs); f.has(i) ? f.delete(i) : f.add(i); setFavs(f); localStorage.setItem('gce_favs', JSON.stringify([...f])); showToast(f.has(i) ? '♥ Saved to favourites' : 'Removed from favourites'); }}
-                        className={`absolute top-3 right-3 w-10 h-10 rounded-full bg-black/55 border border-[rgba(245,197,66,.3)] text-lg ${favs.has(i) ? 'text-[#f5c542]' : 'text-white'}`}>{favs.has(i) ? '♥' : '♡'}</button>
+                        className={`absolute z-[4] top-3 right-3 w-10 h-10 rounded-full bg-black/55 border border-[rgba(245,197,66,.3)] text-lg ${favs.has(i) ? 'text-[#f5c542]' : 'text-white'}`}>{favs.has(i) ? '♥' : '♡'}</button>
                     </div>
                     <div className="p-5"><h3 className="text-[23px] font-extrabold">{x.name}</h3>
                       <p className="text-[#b8ab8d] text-[13px] mt-0.5">{x.spec}</p>
@@ -329,10 +329,9 @@ export default function Page() {
             <div className="py-5"><button className={`${ghost} !px-4 !py-2.5 text-sm`} onClick={() => go('home')}>← {t.back}</button></div>
             <div className="grid md:grid-cols-[1.25fr_.75fr] gap-5 items-start">
               <div>
-                <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] min-h-[300px] shine">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${BASE}/suv-hero.jpg`} alt={L.name} className="absolute inset-0 w-full h-full object-cover" style={{ filter: L.filter }} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+                <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] min-h-[340px] md:min-h-[420px] shine" style={{ background: 'radial-gradient(560px 300px at 50% 80%,rgba(245,197,66,.25),transparent 65%),linear-gradient(180deg,#1a1409,#070604 75%)' }}>
+                  <MiniCar3D key={L.name} color={L.color} label={L.name} interactive speed={1} />
+                  <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
                   <div className="absolute top-4 right-4 z-[2] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-4 py-3 font-black" style={{ animation: 'floaty 3.4s ease-in-out infinite' }}>🎟 ETB {fmt(L.price)}</div>
                   <div className="absolute z-[2] left-5 bottom-5"><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">● LIVE · TONIGHT 9:00 PM EAT</p>
                     <h2 className="text-[clamp(26px,5vw,44px)] font-extrabold">{L.name}</h2>
