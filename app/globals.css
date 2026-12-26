@@ -63,3 +63,21 @@ img{user-select:none}
 button:active{transform:scale(.97)}
 input,select{font-size:16px} /* no iOS zoom */
 @media(prefers-reduced-motion:reduce){.page-in,.stagger,.step-in,.grid-in,.sheet-in,.tile-pop,.bar-anim{animation:none!important}html{scroll-behavior:auto}}
+
+/* Bruno-Simon playful pastel redesign */
+body{background:#fff7e8;color:#2b2118;font-family:Nunito,ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.playful,h1,h2{font-family:Fredoka,Nunito,ui-rounded,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
+.text-\[\#b8ab8d\]{color:#8a7a5c!important}
+input,select{color:#fff8e7}
+footer{color:#8a7a5c}
+.sticker{animation:stickerIn .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stickerIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}}
+.beep-pop{animation:beepPop 1.6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes beepPop{0%{opacity:0;transform:translate(-50%,16px) scale(.6) rotate(-6deg)}18%{opacity:1;transform:translate(-50%,0) scale(1.12) rotate(2deg)}30%{transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-22px) scale(.95)}}
+.scroll-hint{animation:scrollHint 1.8s ease-in-out infinite}
+@keyframes scrollHint{50%{transform:translateY(6px);opacity:.65}}
+article{border-radius:32px!important}
+@media(prefers-reduced-motion:reduce){.sticker,.beep-pop,.scroll-hint{animation:none!important}}
+.foil-dark{background:linear-gradient(100deg,#8a5a00,#d9a514 30%,#f5c542 52%,#b8860b 78%,#8a5a00);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 4s linear infinite}
+.cd-num{animation-duration:.28s}
+.cd-num{animation:none}

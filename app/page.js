@@ -10,7 +10,7 @@ const CarLoading = () => (
     </span>
   </div>
 );
-const Car3D = dynamic(() => import('./Car3D'), { ssr: false, loading: CarLoading });
+const World3D = dynamic(() => import('./World3D'), { ssr: false, loading: CarLoading });
 const MiniCar3D = dynamic(() => import('./MiniCar3D'), { ssr: false, loading: CarLoading });
 
 const LOT = [
@@ -176,7 +176,7 @@ export default function Page() {
   }
 
   const btn = 'min-h-[56px] touch-manipulation bg-gradient-to-br from-[#ffe89a] via-[#f5c542] to-[#c9930a] text-[#1c1300] font-black px-6 py-4 rounded-2xl shadow-[0_12px_34px_rgba(245,197,66,.28)] transition hover:-translate-y-0.5 active:scale-[.98] disabled:opacity-40 disabled:translate-y-0';
-  const ghost = 'min-h-[52px] touch-manipulation bg-white/5 text-[#fff8e7] border border-[rgba(245,197,66,.25)] font-bold px-5 py-4 rounded-2xl transition hover:border-[#f5c542]';
+  const ghost = 'min-h-[52px] touch-manipulation bg-white text-[#2b2118] border-2 border-[rgba(245,197,66,.55)] shadow-[0_6px_0_rgba(184,134,11,.35)] font-extrabold px-5 py-4 rounded-2xl transition hover:border-[#f5c542] active:translate-y-1 active:shadow-none';
   const panel = 'bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl p-5';
   const inp = 'w-full bg-[#0d0b07] border border-[rgba(245,197,66,.25)] rounded-xl px-4 py-3.5 outline-none focus:border-[#f5c542]';
   const chip = on => `min-h-[44px] px-4 py-2.5 touch-manipulation rounded-full text-[13px] font-extrabold border transition ${on ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300] border-transparent' : 'bg-[#1a160e] text-[#b8ab8d] border-[rgba(245,197,66,.22)]'}`;
@@ -211,7 +211,7 @@ export default function Page() {
   );
 
   return (
-    <div className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(1000px 600px at 80% -10%,rgba(245,197,66,.18),transparent 60%),radial-gradient(800px 500px at 0 40%,rgba(184,134,11,.12),transparent),#070604' }}>
+    <div className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(255,182,217,.5),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(189,234,255,.55),transparent 60%),radial-gradient(700px 500px at 60% 70%,rgba(255,209,102,.35),transparent 60%),#fff7e8' }}>
       <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">★ DEMO SHOWCASE — NO REAL PAYMENT · Tickets are simulated for client presentation ★</div>
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-[rgba(245,197,66,.22)]">
         <div className="max-w-[1240px] mx-auto px-4 py-3 flex items-center gap-3.5 relative z-[2]">
@@ -240,39 +240,42 @@ export default function Page() {
       <main key={screen} className="page-in max-w-[1240px] mx-auto px-4 relative z-[2] pb-36 md:pb-0">
         {screen === 'home' && (
           <section className="anim-fade">
-            <div className="grid md:grid-cols-2 gap-5 md:gap-6 items-center pt-4 md:pt-14 pb-3 relative"><div className="orb orb1"/><div className="orb orb2"/>
-              <div className="order-2 md:order-1">
-                <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</p>
-                <h1 className="text-[clamp(46px,13vw,118px)] leading-[.88] tracking-tight font-black uppercase my-3">{t.win}<br /><span className="foil">{t.night}</span></h1>
-                <p className="text-[#b8ab8d] text-[17px] leading-relaxed max-w-[560px]"><span className="text-[#ffdf8a] font-bold">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> {t.sub}</p>
-                <div className="flex gap-2.5 mt-5">
-                  {cd.map((v, i) => (
-                    <div key={i} className="cd-orb w-[72px] h-[72px] rounded-full grid place-items-center border border-[rgba(245,197,66,.25)] text-center" style={{ background: 'radial-gradient(circle at 35% 30%,#3a2f16,#14110b 70%)' }}>
-                      <div><b key={v} className="cd-num text-2xl text-[#ffdf8a] block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#b8ab8d]">{['HOURS', 'MINS', 'SECS'][i]}</span></div>
+            <div className="relative left-1/2 -translate-x-1/2 w-screen h-[195vh] -mt-0">
+              <div className="sticky top-[68px] h-[calc(100svh-68px)] min-h-[540px] overflow-hidden rounded-b-[44px] shadow-[0_30px_70px_rgba(122,90,0,.25)]"
+                style={{background:'linear-gradient(180deg,#bdeaff 0%,#ffe9c9 52%,#ffd9ec 100%)'}}>
+                <World3D />
+                {/* Huge playful typography overlay */}
+                <div className="absolute inset-x-0 top-0 z-[2] px-4 pt-5 md:pt-9 text-center pointer-events-none">
+                  <span className="sticker inline-block bg-[#ff6b9d] text-white font-black tracking-widest text-[11px] md:text-xs px-4 py-2 rounded-full shadow-lg -rotate-2">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</span>
+                  <h1 className="playful uppercase leading-[.82] mt-3 text-[#2b2118]" style={{fontSize:'clamp(58px,15vw,168px)',textShadow:'0 4px 0 #fff,0 10px 0 rgba(245,197,66,.55),0 22px 44px rgba(122,90,0,.35)'}}>
+                    {t.win} <span className="foil-dark">{t.night}</span>
+                  </h1>
+                  <p className="mx-auto mt-3 max-w-[560px] font-bold text-[#5c4a2e] text-[15px] md:text-[17px] leading-snug bg-white/55 backdrop-blur px-4 py-2.5 rounded-3xl">
+                    <span className="text-[#b8860b] font-black">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> <span className="hidden sm:inline">{t.sub}</span>
+                  </p>
+                </div>
+                {/* Countdown + CTAs pinned bottom */}
+                <div className="absolute inset-x-0 bottom-0 z-[2] px-4 pb-24 md:pb-8 flex flex-col items-center gap-3.5">
+                  <div className="flex gap-2">
+                    {cd.map((v, i) => (
+                      <div key={i} className="cd-orb w-[64px] h-[64px] md:w-[74px] md:h-[74px] rounded-[22px] grid place-items-center bg-white/85 backdrop-blur border-2 border-white shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
+                        <div><b key={v} className="cd-num playful text-[26px] text-[#2b2118] block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#8a7a5c] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
+                      </div>
+                    ))}
+                    <div className="hidden sm:grid w-[64px] h-[64px] md:w-[74px] md:h-[74px] rounded-[22px] place-items-center bg-[#2b2118] shadow-xl text-center rotate-3">
+                      <div><b className="playful text-[15px] text-[#ffd166] block leading-tight">BYD<br/>ATTO 1</b><span className="text-[9px] tracking-widest text-white/70 font-black">ETB 3,000</span></div>
                     </div>
-                  ))}
-                </div>
-                <div className="flex gap-2.5 flex-wrap mt-5">
-                  <button className={btn} onClick={() => openDetail(0)}>{t.buyBtn}</button>
-                  <button className={ghost} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>{t.watch}</button>
-                </div>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {['🔴 LIVE now','✓ Verified draw', 'telebirr · CBE Birr · COOPay', '📩 Ticket by SMS', '18+'].map(b => (
-                    <span key={b} className="border border-[rgba(245,197,66,.22)] bg-white/[.04] px-3 py-2 rounded-full text-xs font-bold text-[#e9dcbc]">{b}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="order-1 md:order-2 relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] shadow-[0_30px_80px_rgba(0,0,0,.6)] min-h-[340px] md:min-h-[430px]" style={{ background: 'radial-gradient(560px 300px at 50% 78%,rgba(245,197,66,.22),transparent 65%),linear-gradient(180deg,#171208,#070604 72%)' }}>
-                <Car3D />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/byd-atto1.png" alt="BYD ATTO 1 — featured prize" className="absolute z-[1] left-1/2 -translate-x-1/2 top-[7%] w-[94%] max-w-[560px] pointer-events-none select-none" style={{ filter: 'drop-shadow(0 26px 28px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(245,197,66,.28))', animation: 'floaty 4.2s ease-in-out infinite' }} />
-                <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none" />
-                <div className="absolute top-4 right-4 z-[2] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-4 py-3 font-black shadow-xl" style={{ animation: 'floaty 3.4s ease-in-out infinite' }}>🎟 #4821<br /><small>ETB 3,000</small></div>
-                <div className="absolute z-[2] left-5 right-5 bottom-5 flex justify-between items-end gap-3 pointer-events-none [&_button]:pointer-events-auto">
-                  <div><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">FEATURED PRIZE</p>
-                    <h2 className="text-[clamp(26px,5vw,44px)] tracking-tight font-extrabold">BYD ATTO 1</h2>
-                    <p className="text-[#b8ab8d] text-sm">Ticket <b className="text-[#ffdf8a] text-xl">ETB 3,000</b> · 4,500 tickets</p></div>
-                  <button className={`${btn} !px-4 !py-3 text-sm`} onClick={() => openDetail(0)}>{t.pick}</button>
+                  </div>
+                  <div className="flex gap-2.5 flex-wrap justify-center">
+                    <button className={`${btn} playful !text-[17px] !rounded-full shadow-[0_8px_0_rgba(122,90,0,.55)] active:translate-y-1.5 active:shadow-none`} onClick={() => openDetail(0)}>{t.buyBtn}</button>
+                    <button className={`${ghost} playful !rounded-full`} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>{t.watch}</button>
+                  </div>
+                  <div className="hidden md:flex flex-wrap gap-2 justify-center">
+                    {['🔴 LIVE now','✓ Verified draw','telebirr · CBE Birr · COOPay','📩 Ticket by SMS','18+'].map((b,i) => (
+                      <span key={b} className="sticker bg-white/85 backdrop-blur px-3.5 py-2 rounded-full text-xs font-extrabold text-[#5c4a2e] shadow" style={{transform:`rotate(${i%2?1.5:-1.5}deg)`,animationDelay:(i*140)+'ms'}}>{b}</span>
+                    ))}
+                  </div>
+                  <p className="scroll-hint text-[#5c4a2e] font-black text-xs tracking-[.25em]">👆 TAP THE CAR · SCROLL TO DRIVE ↓</p>
                 </div>
               </div>
             </div>
@@ -535,9 +538,6 @@ export default function Page() {
         </footer>
       </main>
 
-      {screen==='home' && <div className="sheet-in md:hidden fixed left-3 right-3 bottom-[calc(92px+env(safe-area-inset-bottom))] z-[55] bg-[rgba(20,17,11,.96)] backdrop-blur border border-[rgba(245,197,66,.5)] rounded-3xl p-3 flex gap-3 items-center justify-between shadow-2xl">
-        <div className="pl-2"><b className="text-[#ffdf8a]">ETB 3,000</b><small className="block text-[#b8ab8d] font-bold">BYD ATTO 1 · {cd.join(':')} left</small></div>
-        <button className={`${btn} !px-5 !py-3 text-sm`} onClick={()=>openDetail(0)}>🎟 Buy Ticket</button></div>}
       <nav className="md:hidden fixed left-3 right-3 z-[60] bg-[rgba(18,15,9,.96)] backdrop-blur-xl border border-[rgba(245,197,66,.3)] rounded-[26px] grid grid-cols-5 p-1.5 shadow-2xl" style={{bottom:"calc(10px + env(safe-area-inset-bottom))"}}>
         {[['home', '⌂', t.home], ['detail', '🎟', t.buy], ['tickets', '🎫', t.tickets], ['winners', '🏆', t.winners], ['profile', '👤', t.profile]].map(([s, ic, label]) => (
           <button key={s} onClick={() => s === 'detail' ? openDetail(cur) : go(s)}
@@ -564,7 +564,7 @@ export default function Page() {
           </div>
         </div>
       )}
-      {buyer && screen==='home' && <div className="buyer-pop fixed left-4 bottom-[calc(178px+env(safe-area-inset-bottom))] md:bottom-8 z-[110] bg-[rgba(20,17,11,.94)] border border-[rgba(245,197,66,.5)] rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
+      {buyer && screen==='home' && <div className="buyer-pop fixed left-4 bottom-[calc(215px+env(safe-area-inset-bottom))] md:bottom-8 z-[110] bg-white border-2 border-[rgba(245,197,66,.7)] text-[#2b2118] rounded-3xl px-4 py-3 text-sm font-extrabold shadow-2xl -rotate-1">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
       <div className={`fixed left-1/2 bottom-[calc(178px+env(safe-area-inset-bottom))] md:bottom-8 -translate-x-1/2 z-[120] bg-[#fff3cf] text-[#211600] font-black px-5 py-3.5 rounded-2xl shadow-2xl max-w-[92vw] text-center transition-all ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>{toast}</div>
     </div>
   );
