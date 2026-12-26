@@ -56,23 +56,23 @@ export default function World3D() {
         const scene = new THREE.Scene();
         const pmrem = new THREE.PMREMGenerator(renderer);
         scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        scene.fog = new THREE.Fog(0xffe9c9, 18, 42);
+        scene.fog = new THREE.Fog(0x050505, 16, 40);
         const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 
-        scene.add(new THREE.HemisphereLight(0xfff3d6, 0xffc9a3, 1.15));
-        const sun = new THREE.DirectionalLight(0xffe2a8, 2.6); sun.position.set(6, 10, 4); scene.add(sun);
-        const fill = new THREE.PointLight(0xffb3d9, 40, 40); fill.position.set(-8, 4, 6); scene.add(fill);
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1409, .8));
+        const sun = new THREE.DirectionalLight(0xffe2a8, 3.2); sun.position.set(6, 10, 4); scene.add(sun);
+        const fill = new THREE.PointLight(0xf5c542, 55, 40); fill.position.set(-8, 4, 6); scene.add(fill);
 
         const mat = (color, rough = .65, metal = 0) =>
           new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
         const world = new THREE.Group(); scene.add(world);
 
         // Pastel island + sandy rim + ring road with dashes
-        const island = new THREE.Mesh(new THREE.CylinderGeometry(8.6, 7.2, 1.1, 56), mat(0x9fe3b1, .9));
+        const island = new THREE.Mesh(new THREE.CylinderGeometry(8.6, 7.2, 1.1, 56), mat(0x111114, .85));
         island.position.y = -0.56; world.add(island);
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(8.55, .22, 12, 72), mat(0xffe3ae, .8));
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(8.55, .22, 12, 72), mat(0xf5c542, .35, .6));
         rim.rotation.x = Math.PI / 2; rim.position.y = -0.02; world.add(rim);
-        const road = new THREE.Mesh(new THREE.RingGeometry(3.55, 5.55, 72), mat(0x4a4458, .95));
+        const road = new THREE.Mesh(new THREE.RingGeometry(3.55, 5.55, 72), mat(0x1c1c20, .95));
         road.rotation.x = -Math.PI / 2; road.position.y = 0.012; world.add(road);
         const dashGeo = new THREE.BoxGeometry(.34, .02, .1);
         const dashMat = mat(0xfff6dd, .6);
@@ -91,7 +91,7 @@ export default function World3D() {
 
         // Trees, cones, clouds, balloons
         const trees = [];
-        const trunkM = mat(0xb07a4f, .9), leafCols = [0x5ecf8a, 0xffb3d9, 0x7fd8c9, 0xffd166];
+        const trunkM = mat(0xb07a4f, .9), leafCols = [0x2a2a30, 0x3a3325, 0x222228, 0xf5c542];
         [[-6.6, -3.4], [6.8, -3.8], [-7.2, .6], [7.3, .4], [0.4, -7], [-5.4, -6], [5.6, -6.2]].forEach(([x, z], i) => {
           const g = new THREE.Group();
           const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.13, .18, .8, 10), trunkM); trunk.position.y = .4; g.add(trunk);
@@ -111,7 +111,7 @@ export default function World3D() {
           g.position.set(Math.cos(a) * rr, 0, Math.sin(a) * rr); world.add(g);
         }
         const clouds = [];
-        const cloudM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: .92 });
+        const cloudM = new THREE.MeshStandardMaterial({ color: 0x2a2a30, roughness: 1, transparent: true, opacity: .85 });
         [[-7, 5.4, -6], [6.5, 6.2, -7], [0, 7.2, -9], [-9, 4.4, 2], [9, 5, 1]].forEach(([x, y, z], i) => {
           const g = new THREE.Group();
           [[0, 0, 0, 1], [.9, -.12, 0, .72], [-.9, -.15, .1, .66], [.3, .32, -.2, .6]].forEach(([cx, cy, cz, s]) => {
@@ -121,7 +121,7 @@ export default function World3D() {
           g.position.set(x, y, z); g.userData = { x, speed: .08 + i * .03 }; world.add(g); clouds.push(g);
         });
         const balloons = [];
-        [0xff6b9d, 0x4ecdc4, 0xffd166].forEach((col, i) => {
+        [0xf5c542, 0xffffff, 0x8a8a92].forEach((col, i) => {
           const g = new THREE.Group();
           const b = new THREE.Mesh(new THREE.SphereGeometry(.42, 22, 18), mat(col, .3));
           b.scale.y = 1.18; g.add(b);
@@ -136,8 +136,8 @@ export default function World3D() {
 
         // Floating tickets + spinning coins
         const tickets = [];
-        [['#4821', '#f5c542', '#3a2a00', -6.4, 3.1, 1.8], ['#7319', '#ff8fab', '#ffffff', 6.5, 3.6, 1.6],
-         ['#2048', '#4ecdc4', '#ffffff', -4.6, 4.5, -5.2], ['#9156', '#a78bfa', '#ffffff', 4.8, 4.8, -5]].forEach(([txt, bg, fg, x, y, z], i) => {
+        [['#4821', '#111114', '#f5c542', -6.4, 3.1, 1.8], ['#7319', '#1c1c20', '#ffffff', 6.5, 3.6, 1.6],
+         ['#2048', '#111114', '#ffffff', -4.6, 4.5, -5.2], ['#9156', '#f5c542', '#111114', 4.8, 4.8, -5]].forEach(([txt, bg, fg, x, y, z], i) => {
           const m = new THREE.Mesh(new THREE.PlaneGeometry(1.45, .73),
             new THREE.MeshStandardMaterial({ map: ticketTexture(THREE, txt, bg, fg), side: THREE.DoubleSide, roughness: .5, transparent: true }));
           m.position.set(x, y, z); m.userData = { y, phase: i * 1.7 }; world.add(m); tickets.push(m);
@@ -343,7 +343,7 @@ export default function World3D() {
         style={{ opacity: loaded && !failed ? 0 : 1, transition: 'opacity .9s ease', filter: 'drop-shadow(0 30px 30px rgba(90,50,0,.35))' }} />
       <div ref={mountRef} className="absolute inset-0" style={{ opacity: loaded ? 1 : 0, transition: 'opacity 1s ease' }} />
       {!loaded && !failed && (
-        <span className="absolute top-4 left-4 z-[3] bg-white/80 backdrop-blur text-[#7a5a00] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full pointer-events-none shadow">
+        <span className="absolute top-[74px] left-4 z-[3] bg-black/70 backdrop-blur text-[#ffdf8a] border border-white/15 text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full pointer-events-none shadow">
           <span className="inline-block animate-spin mr-1.5">◐</span>BUILDING 3D WORLD…
         </span>
       )}
@@ -360,7 +360,7 @@ export default function World3D() {
       )}
 
       {/* Drive controls — touch + mouse */}
-      <div className="absolute z-[5] inset-x-0 bottom-[178px] md:bottom-[158px] px-3 flex items-end justify-between pointer-events-none select-none">
+      <div className="absolute z-[5] inset-x-0 bottom-[248px] md:bottom-[158px] px-3 flex items-end justify-between pointer-events-none select-none">
         <div className="flex gap-2 pointer-events-auto">
           {[['left','◀'],['right','▶']].map(([k,icon]) => (
             <button key={k} aria-label={k} onPointerDown={press(k,true)} onPointerUp={press(k,false)} onPointerLeave={press(k,false)} onPointerCancel={press(k,false)} onContextMenu={e=>e.preventDefault()}
@@ -368,13 +368,13 @@ export default function World3D() {
           ))}
         </div>
         <div className="hidden sm:flex flex-col items-center gap-1 pointer-events-none">
-          <span ref={modeRef} className="bg-white/85 backdrop-blur text-[#5c4a2e] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full shadow">🤖 AUTO · grab controls!</span>
+          <span ref={modeRef} className="bg-black/70 backdrop-blur text-white/80 border border-white/15 text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full shadow">🤖 AUTO · grab controls!</span>
           <span ref={speedRef} className="bg-[#2b2118]/85 text-[#ffd166] text-xs font-black px-3 py-1 rounded-full tabular-nums">0 km/h</span>
-          <span className="text-[#5c4a2e] text-[10px] font-black tracking-widest bg-white/60 px-2 py-0.5 rounded-full">WASD / ARROWS · SPACE = HOP · DRAG = STEER</span>
+          <span className="text-white/60 text-[10px] font-black tracking-widest bg-black/50 border border-white/10 px-2 py-0.5 rounded-full">WASD / ARROWS · SPACE = HOP · DRAG = STEER</span>
         </div>
         <div className="flex gap-2 items-end pointer-events-auto">
           <button aria-label="hop" onPointerDown={hopTap} onContextMenu={e=>e.preventDefault()}
-            className="w-14 h-14 rounded-full bg-[#ff6b9d] text-white text-xl font-black shadow-[0_6px_0_rgba(150,30,80,.5)] active:translate-y-1 active:shadow-none border-2 border-white/70" style={{touchAction:'none'}}>⤒</button>
+            className="w-14 h-14 rounded-full bg-white text-black text-xl font-black shadow-[0_6px_0_rgba(150,30,80,.5)] active:translate-y-1 active:shadow-none border-2 border-white/70" style={{touchAction:'none'}}>⤒</button>
           <button aria-label="brake" onPointerDown={press('brake',true)} onPointerUp={press('brake',false)} onPointerLeave={press('brake',false)} onPointerCancel={press('brake',false)} onContextMenu={e=>e.preventDefault()}
             className="w-14 h-14 md:w-[72px] md:h-[72px] rounded-full bg-[#c0392b]/90 backdrop-blur text-white text-[11px] font-black tracking-wider shadow-[0_6px_0_rgba(0,0,0,.45)] active:translate-y-1 active:shadow-none border-2 border-white/60" style={{touchAction:'none'}}>BRAKE</button>
           <button aria-label="accelerate" onPointerDown={press('gas',true)} onPointerUp={press('gas',false)} onPointerLeave={press('gas',false)} onPointerCancel={press('gas',false)} onContextMenu={e=>e.preventDefault()}

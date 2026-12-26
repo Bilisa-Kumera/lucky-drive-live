@@ -176,7 +176,7 @@ export default function Page() {
   }
 
   const btn = 'min-h-[56px] touch-manipulation bg-gradient-to-br from-[#ffe89a] via-[#f5c542] to-[#c9930a] text-[#1c1300] font-black px-6 py-4 rounded-2xl shadow-[0_12px_34px_rgba(245,197,66,.28)] transition hover:-translate-y-0.5 active:scale-[.98] disabled:opacity-40 disabled:translate-y-0';
-  const ghost = 'min-h-[52px] touch-manipulation bg-white text-[#2b2118] border-2 border-[rgba(245,197,66,.55)] shadow-[0_6px_0_rgba(184,134,11,.35)] font-extrabold px-5 py-4 rounded-2xl transition hover:border-[#f5c542] active:translate-y-1 active:shadow-none';
+  const ghost = 'min-h-[52px] touch-manipulation bg-transparent text-white border border-white/40 font-mono uppercase tracking-widest font-extrabold px-5 py-4 rounded-2xl transition hover:border-[#f5c542] active:translate-y-1 active:shadow-none';
   const panel = 'bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl p-5';
   const inp = 'w-full bg-[#0d0b07] border border-[rgba(245,197,66,.25)] rounded-xl px-4 py-3.5 outline-none focus:border-[#f5c542]';
   const chip = on => `min-h-[44px] px-4 py-2.5 touch-manipulation rounded-full text-[13px] font-extrabold border transition ${on ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300] border-transparent' : 'bg-[#1a160e] text-[#b8ab8d] border-[rgba(245,197,66,.22)]'}`;
@@ -211,7 +211,7 @@ export default function Page() {
   );
 
   return (
-    <div className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(255,182,217,.5),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(189,234,255,.55),transparent 60%),radial-gradient(700px 500px at 60% 70%,rgba(255,209,102,.35),transparent 60%),#fff7e8' }}>
+    <div className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(245,197,66,.14),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(80,120,255,.10),transparent 60%),#050505' }}>
       <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">★ DEMO SHOWCASE — NO REAL PAYMENT · Tickets are simulated for client presentation ★</div>
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-[rgba(245,197,66,.22)]">
         <div className="max-w-[1240px] mx-auto px-4 py-3 flex items-center gap-3.5 relative z-[2]">
@@ -242,15 +242,15 @@ export default function Page() {
           <section className="anim-fade">
             <div className="relative left-1/2 -translate-x-1/2 w-screen h-[195vh] -mt-0">
               <div className="sticky top-[68px] h-[calc(100svh-68px)] min-h-[540px] overflow-hidden rounded-b-[44px] shadow-[0_30px_70px_rgba(122,90,0,.25)]"
-                style={{background:'linear-gradient(180deg,#bdeaff 0%,#ffe9c9 52%,#ffd9ec 100%)'}}>
+                style={{background:'radial-gradient(700px 420px at 50% 78%,rgba(245,197,66,.20),transparent 65%),linear-gradient(180deg,#0a0a0c 0%,#050505 55%,#0d0b07 100%)'}}>
                 <World3D />
                 {/* Huge playful typography overlay */}
                 <div className="absolute inset-x-0 top-0 z-[2] px-4 pt-4 md:pt-6 text-center md:text-left md:pl-10 pointer-events-none">
-                  <span className="sticker inline-block bg-[#ff6b9d] text-white font-black tracking-widest text-[11px] md:text-xs px-4 py-2 rounded-full shadow-lg -rotate-2">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</span>
-                  <h1 className="playful uppercase leading-[.82] mt-3 text-[#2b2118]" style={{fontSize:'clamp(42px,7.5vw,92px)',textShadow:'0 4px 0 #fff,0 10px 0 rgba(245,197,66,.55),0 22px 44px rgba(122,90,0,.35)'}}>
+                  <span className="sticker inline-block bg-transparent border border-white/30 text-white/80 font-mono tracking-[.3em] text-[10px] md:text-[11px] px-4 py-2 rounded-full">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</span>
+                  <h1 className="playful uppercase leading-[.82] mt-3 text-white" style={{fontSize:'clamp(48px,9vw,118px)',letterSpacing:'-.03em',textShadow:'0 0 60px rgba(245,197,66,.25)'}}>
                     {t.win} <span className="foil-dark">{t.night}</span>
                   </h1>
-                  <p className="mx-auto md:mx-0 mt-2 max-w-[430px] font-bold text-[#5c4a2e] text-[15px] md:text-[17px] leading-snug bg-white/55 backdrop-blur px-4 py-2.5 rounded-3xl">
+                  <p className="mx-auto md:mx-0 mt-2 max-w-[430px] font-medium text-white/70 text-[14px] md:text-[15px] leading-snug bg-black/40 backdrop-blur px-4 py-2.5 rounded-2xl border border-white/10">
                     <span className="text-[#b8860b] font-black">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> <span className="hidden sm:inline">{t.sub}</span>
                   </p>
                 </div>
@@ -258,8 +258,8 @@ export default function Page() {
                 <div className="absolute inset-x-0 bottom-0 z-[2] px-4 pb-[96px] md:pb-6 flex flex-col items-center gap-2.5 pointer-events-none [&_button]:pointer-events-auto">
                   <div className="flex gap-2">
                     {cd.map((v, i) => (
-                      <div key={i} className="cd-orb w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] grid place-items-center bg-white/85 backdrop-blur border-2 border-white shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
-                        <div><b key={v} className="cd-num playful text-[26px] text-[#2b2118] block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#8a7a5c] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
+                      <div key={i} className="cd-orb w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] grid place-items-center bg-black/60 backdrop-blur border border-white/20 shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
+                        <div><b key={v} className="cd-num playful text-[26px] text-white block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#8a7a5c] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
                       </div>
                     ))}
                     <div className="hidden sm:grid w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] place-items-center bg-[#2b2118] shadow-xl text-center rotate-3">
@@ -272,10 +272,10 @@ export default function Page() {
                   </div>
                   <div className="hidden md:flex flex-wrap gap-2 justify-center">
                     {['🔴 LIVE now','✓ Verified draw','telebirr · CBE Birr · COOPay','📩 Ticket by SMS','18+'].map((b,i) => (
-                      <span key={b} className="sticker bg-white/85 backdrop-blur px-3.5 py-2 rounded-full text-xs font-extrabold text-[#5c4a2e] shadow" style={{transform:`rotate(${i%2?1.5:-1.5}deg)`,animationDelay:(i*140)+'ms'}}>{b}</span>
+                      <span key={b} className="sticker bg-black/50 backdrop-blur border border-white/15 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-widest text-white/70" style={{transform:`rotate(${i%2?1.5:-1.5}deg)`,animationDelay:(i*140)+'ms'}}>{b}</span>
                     ))}
                   </div>
-                  <p className="scroll-hint text-[#5c4a2e] font-black text-[11px] tracking-[.22em] bg-white/60 px-3 py-1 rounded-full">🕹 DRIVE THE CAR · SCROLL ↓</p>
+                  <p className="scroll-hint text-white/60 font-mono text-[10px] tracking-[.3em] bg-black/40 border border-white/10 px-3 py-1 rounded-full">🕹 DRIVE THE CAR · SCROLL ↓</p>
                 </div>
               </div>
             </div>
@@ -564,7 +564,7 @@ export default function Page() {
           </div>
         </div>
       )}
-      {buyer && screen==='home' && <div className="buyer-pop fixed left-4 bottom-[calc(215px+env(safe-area-inset-bottom))] md:bottom-8 z-[110] bg-white border-2 border-[rgba(245,197,66,.7)] text-[#2b2118] rounded-3xl px-4 py-3 text-sm font-extrabold shadow-2xl -rotate-1">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
+      {buyer && screen==='home' && <div className="buyer-pop fixed left-4 bottom-[calc(215px+env(safe-area-inset-bottom))] md:bottom-8 z-[110] bg-black/90 border border-[rgba(245,197,66,.7)] text-white rounded-2xl px-4 py-3 text-sm font-extrabold shadow-2xl -rotate-1">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
       <div className={`fixed left-1/2 bottom-[calc(178px+env(safe-area-inset-bottom))] md:bottom-8 -translate-x-1/2 z-[120] bg-[#fff3cf] text-[#211600] font-black px-5 py-3.5 rounded-2xl shadow-2xl max-w-[92vw] text-center transition-all ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>{toast}</div>
     </div>
   );

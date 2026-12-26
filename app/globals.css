@@ -81,3 +81,22 @@ article{border-radius:32px!important}
 .foil-dark{background:linear-gradient(100deg,#8a5a00,#d9a514 30%,#f5c542 52%,#b8860b 78%,#8a5a00);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 4s linear infinite}
 .cd-num{animation-duration:.28s}
 .cd-num{animation:none}
+
+/* Active Theory-inspired dark immersive theme — same GECH info/functionality */
+body{background:#050505!important;color:#f5f2ea!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.playful,h1,h2{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+h2{text-transform:uppercase;line-height:.92}
+.text-\[\#b8ab8d\]{color:#9a958a!important}
+footer{color:#8a877f!important;border-color:rgba(255,255,255,.14)!important}
+article{border-radius:18px!important;background:linear-gradient(180deg,#101012,#0a0a0b)!important;border-color:rgba(255,255,255,.14)!important}
+article:hover{transform:translateY(-6px) scale(1.012);border-color:rgba(245,197,66,.65)!important;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(245,197,66,.25)}
+section{position:relative}
+main>section,main section{border-top:1px solid rgba(255,255,255,.08)}
+.grain:before{opacity:.07}
+::selection{background:#fff;color:#000}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#3a3a3e}::-webkit-scrollbar-track{background:#050505}
+.cd-orb{border-radius:16px!important;animation:none;transform:none!important}
+.sticker{animation:stickerIn .8s cubic-bezier(.2,.9,.25,1) both}
+button{transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .3s,border-color .3s,background .3s}
+@media(hover:hover){button:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){button:hover{transform:none}}
