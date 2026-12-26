@@ -6,7 +6,7 @@ import { loadCarModel } from './model';
 // (MIT-licensed three.js repo), self-hosted at /models/car.glb for reliability.
 // Photo fallback stays visible until the model loads, and forever if WebGL fails.
 const COLORS = [
-  ['Gold', '#c9920e'], ['Midnight', '#101216'], ['Pearl', '#e8e6df'],
+  ['Pearl Cream', '#e8e0cc'], ['Gold', '#c9920e'], ['Midnight', '#101216'],
   ['Crimson', '#8f0f1d'], ['Emerald', '#0c5c46'], ['Ocean', '#14467c'],
 ];
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -169,7 +169,7 @@ export default function Car3D() {
     <div className="absolute inset-0">
       {/* Photo fallback / poster while 3D loads */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${BASE}/suv-hero.jpg`} alt="Premium prize car" className="absolute inset-0 w-full h-full object-cover"
+      <img src={`${BASE}/byd-atto1.png`} alt="BYD ATTO 1 prize car" className="absolute inset-0 w-full h-full object-contain p-6 pb-24"
         style={{ opacity: loaded && !failed ? 0 : 1, transition: 'opacity .9s ease' }} />
       <div ref={mountRef} className="absolute inset-0" style={{ opacity: loaded ? 1 : 0, transition: 'opacity .9s ease' }} />
       {!loaded && !failed && (

@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 const CarLoading = () => (
   <div className="absolute inset-0">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/suv-hero.jpg" alt="Premium prize car" className="absolute inset-0 w-full h-full object-cover" />
+    <img src="/byd-atto1.png" alt="BYD ATTO 1 prize car" className="absolute inset-0 w-full h-full object-contain p-6 pb-24" />
     <span className="absolute top-4 left-4 z-[3] bg-black/60 backdrop-blur border border-[rgba(245,197,66,.5)] text-[#ffdf8a] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full">
       <span className="inline-block animate-spin mr-1.5">◐</span>3D CAR LOADING…
     </span>
@@ -14,7 +14,7 @@ const Car3D = dynamic(() => import('./Car3D'), { ssr: false, loading: CarLoading
 const MiniCar3D = dynamic(() => import('./MiniCar3D'), { ssr: false, loading: CarLoading });
 
 const LOT = [
-  { name: 'BYD Qin Plus', price: 3000, total: 4500, sold: 3510, part: 2847, tag: 'LIVE', spec: 'Electric · 510 km range', filter: 'none', color: '#c9920e' },
+  { name: 'BYD ATTO 1', price: 3000, total: 4500, sold: 3510, part: 2847, tag: 'LIVE', spec: 'Electric city SUV · Cream', filter: 'none', color: '#e8e0cc', img: '/byd-atto1.png' },
   { name: 'Dongfeng M-Hero', price: 7000, total: 3000, sold: 1740, part: 1312, tag: 'PREMIUM', spec: 'Luxury 4×4 · 1,000+ hp', filter: 'hue-rotate(18deg) saturate(1.15)', color: '#0c5c46' },
   { name: 'BYD Sealion 06', price: 3500, total: 4000, sold: 2360, part: 1904, tag: 'NEW', spec: 'Electric SUV · Family size', filter: 'hue-rotate(-14deg) brightness(1.06)', color: '#14467c' },
 ];
@@ -169,7 +169,7 @@ export default function Page() {
       if (locked >= 4) {
         clearInterval(iv); clearInterval(lock);
         const isMine = mine.includes(win);
-        setDraw({ no: target, running: false, title: isMine ? '🎉 YOU WIN!' : '🏆 WINNER #' + target, sub: isMine ? 'Your ticket won the BYD Qin Plus! We will call you to verify.' : 'Chaltu B. · Adama · verified by phone + ID · phone masked' });
+        setDraw({ no: target, running: false, title: isMine ? '🎉 YOU WIN!' : '🏆 WINNER #' + target, sub: isMine ? 'Your ticket won the BYD ATTO 1! We will call you to verify.' : 'Chaltu B. · Adama · verified by phone + ID · phone masked' });
         confetti(120);
       }
     }, 850);
@@ -264,11 +264,13 @@ export default function Page() {
               </div>
               <div className="order-1 md:order-2 relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] shadow-[0_30px_80px_rgba(0,0,0,.6)] min-h-[340px] md:min-h-[430px]" style={{ background: 'radial-gradient(560px 300px at 50% 78%,rgba(245,197,66,.22),transparent 65%),linear-gradient(180deg,#171208,#070604 72%)' }}>
                 <Car3D />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/byd-atto1.png" alt="BYD ATTO 1 — featured prize" className="absolute z-[1] left-1/2 -translate-x-1/2 top-[7%] w-[94%] max-w-[560px] pointer-events-none select-none" style={{ filter: 'drop-shadow(0 26px 28px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(245,197,66,.28))', animation: 'floaty 4.2s ease-in-out infinite' }} />
                 <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none" />
                 <div className="absolute top-4 right-4 z-[2] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-4 py-3 font-black shadow-xl" style={{ animation: 'floaty 3.4s ease-in-out infinite' }}>🎟 #4821<br /><small>ETB 3,000</small></div>
                 <div className="absolute z-[2] left-5 right-5 bottom-5 flex justify-between items-end gap-3 pointer-events-none [&_button]:pointer-events-auto">
                   <div><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">FEATURED PRIZE</p>
-                    <h2 className="text-[clamp(26px,5vw,44px)] tracking-tight font-extrabold">BYD Qin Plus</h2>
+                    <h2 className="text-[clamp(26px,5vw,44px)] tracking-tight font-extrabold">BYD ATTO 1</h2>
                     <p className="text-[#b8ab8d] text-sm">Ticket <b className="text-[#ffdf8a] text-xl">ETB 3,000</b> · 4,500 tickets</p></div>
                   <button className={`${btn} !px-4 !py-3 text-sm`} onClick={() => openDetail(0)}>{t.pick}</button>
                 </div>
@@ -340,6 +342,7 @@ export default function Page() {
               <div>
                 <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] min-h-[340px] md:min-h-[420px] shine" style={{ background: 'radial-gradient(560px 300px at 50% 80%,rgba(245,197,66,.25),transparent 65%),linear-gradient(180deg,#1a1409,#070604 75%)' }}>
                   <MiniCar3D key={L.name} color={L.color} label={L.name} interactive speed={1} />
+                  {L.img && /* eslint-disable-next-line @next/next/no-img-element */ <img src={L.img} alt={L.name} className="absolute z-[1] left-1/2 -translate-x-1/2 top-[6%] w-[92%] max-w-[540px] pointer-events-none select-none" style={{ filter: 'drop-shadow(0 24px 26px rgba(0,0,0,.65)) drop-shadow(0 0 24px rgba(245,197,66,.25))', animation: 'floaty 4.2s ease-in-out infinite' }} />}
                   <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
                   <div className="absolute top-4 right-4 z-[2] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-4 py-3 font-black" style={{ animation: 'floaty 3.4s ease-in-out infinite' }}>🎟 ETB {fmt(L.price)}</div>
                   <div className="absolute z-[2] left-5 bottom-5"><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">● LIVE · TONIGHT 9:00 PM EAT</p>
@@ -533,7 +536,7 @@ export default function Page() {
       </main>
 
       {screen==='home' && <div className="sheet-in md:hidden fixed left-3 right-3 bottom-[calc(92px+env(safe-area-inset-bottom))] z-[55] bg-[rgba(20,17,11,.96)] backdrop-blur border border-[rgba(245,197,66,.5)] rounded-3xl p-3 flex gap-3 items-center justify-between shadow-2xl">
-        <div className="pl-2"><b className="text-[#ffdf8a]">ETB 3,000</b><small className="block text-[#b8ab8d] font-bold">BYD Qin Plus · {cd.join(':')} left</small></div>
+        <div className="pl-2"><b className="text-[#ffdf8a]">ETB 3,000</b><small className="block text-[#b8ab8d] font-bold">BYD ATTO 1 · {cd.join(':')} left</small></div>
         <button className={`${btn} !px-5 !py-3 text-sm`} onClick={()=>openDetail(0)}>🎟 Buy Ticket</button></div>}
       <nav className="md:hidden fixed left-3 right-3 z-[60] bg-[rgba(18,15,9,.96)] backdrop-blur-xl border border-[rgba(245,197,66,.3)] rounded-[26px] grid grid-cols-5 p-1.5 shadow-2xl" style={{bottom:"calc(10px + env(safe-area-inset-bottom))"}}>
         {[['home', '⌂', t.home], ['detail', '🎟', t.buy], ['tickets', '🎫', t.tickets], ['winners', '🏆', t.winners], ['profile', '👤', t.profile]].map(([s, ic, label]) => (
@@ -547,7 +550,7 @@ export default function Page() {
         <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur grid items-end md:place-items-center p-0 md:p-4" onClick={()=>!draw.running&&setDraw(null)}>
           <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-[rgba(245,197,66,.55)] rounded-t-[32px] md:rounded-[30px] px-6 pt-4 pb-[calc(36px+env(safe-area-inset-bottom))] md:py-9 relative overflow-hidden max-h-[92dvh] overflow-y-auto"
             style={{ background: 'radial-gradient(500px 300px at 50% 0,rgba(245,197,66,.25),transparent),#12100a' }}>
-            <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-4"/><p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW · BYD QIN PLUS</p>
+            <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-4"/><p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW · BYD ATTO 1</p>
             <h2 className="text-[38px] uppercase tracking-tight font-black mt-2">{draw.title}</h2>
             <div className="w-[min(230px,62vw)] h-[min(230px,62vw)] mx-auto my-6 rounded-full border-2 border-[rgba(245,197,66,.4)] grid place-items-center relative" style={{ animation: 'spinSlow 14s linear infinite' }}>
               <div className="absolute inset-3 rounded-full border border-dashed border-[rgba(245,197,66,.6)]" />
