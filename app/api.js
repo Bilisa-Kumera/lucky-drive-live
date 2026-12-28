@@ -50,8 +50,8 @@ export const fetchQuickPick = (id, count, exclude) => post(`/lotteries/${encodeU
 export const fetchWinners = (limit = 20) => get('/winners/latest', { query: { limit } });
 export const fetchLiveStats = () => get('/stats/live');
 export const createOrder = (lotteryId, numbers, buyer) => post('/orders', { lotteryId, numbers, buyer }, { idempotent: true });
-export const submitPayment = (order, paymentMethodId, transactionReference) =>
-  post(`/orders/${encodeURIComponent(order.id)}/payments`, { paymentMethodId, transactionReference },
+export const submitPayment = (order, paymentMethodId, transactionReference, evidence = {}) =>
+  post(`/orders/${encodeURIComponent(order.id)}/payments`, { paymentMethodId, transactionReference, manualApproval: true, evidenceText: evidence.text || undefined, evidenceImageBase64: evidence.imageBase64 || undefined, evidenceFileName: evidence.fileName || undefined },
     { idempotent: true, headers: order.orderToken ? { 'X-Order-Token': order.orderToken } : {} });
 export const cancelOrder = order =>
   post(`/orders/${encodeURIComponent(order.id)}/cancel`, {},

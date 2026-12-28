@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { BACKEND_CONFIGURED, fetchLotteries, fetchWinners, fetchLiveStats, fetchConfig, fetchBoard, fetchQuickPick, createOrder, submitPayment, lookupTicketsApi, connectLiveEvents } from './api';
+import { BACKEND_CONFIGURED, fetchLotteries, fetchWinners, fetchLiveStats, fetchConfig, fetchBoard, fetchQuickPick, createOrder, submitPayment, lookupTicketsApi, fetchMyTickets, connectLiveEvents } from './api';
 const CarLoading = () => (
   <div className="absolute inset-0 grid place-items-center">
     <span className="bg-black/70 backdrop-blur border border-[rgba(245,197,66,.5)] text-[#ffdf8a] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full">
@@ -62,18 +62,24 @@ export default function Page() {
   const [board, setBoard] = useState(null); // {lotteryId,sold:Set,pending:Set,mine:Set}
   const [payMethods, setPayMethods] = useState([]);
   const [txnRef, setTxnRef] = useState('');
+  const [evidenceText, setEvidenceText] = useState('');
+  const [evidenceImg, setEvidenceImg] = useState(null); // {name,dataUrl,base64}
+  const [pending, setPending] = useState([]);
+  const [orderStatus, setOrderStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const live = backend === 'live';
   const t = T[lang];
   const L = lots[cur] || lots[0] || EMPTY_LOT;
   const demoMode = config?.app?.demoMode === true;
-  const paymentsOpen = live && !demoMode && payMethods.some(m => m.receiverAccount);
+  const paymentsOpen = live && payMethods.some(m => m.receiverAccount); // manual approval: receiver account is the gate
+  const selectedPay = payMethods.find(m => m.id === pay) || payMethods[0];
+  const canSubmitPayment = live && !!selectedPay?.receiverAccount && (!!txnRef.trim() || !!evidenceText.trim() || !!evidenceImg);
   const featured = lots.find(x => x.isFeatured) || lots[0] || EMPTY_LOT;
   const toastRef = useRef(null);
 
   useEffect(() => {
     try {
-      localStorage.removeItem('gce_tickets'); setTickets(JSON.parse(localStorage.getItem('gce_tickets_real') || '[]'));
+      localStorage.removeItem('gce_tickets'); setTickets(JSON.parse(localStorage.getItem('gce_tickets_real') || '[]')); setPending(JSON.parse(localStorage.getItem('gce_pending_real') || '[]'));
       setFavs(new Set(JSON.parse(localStorage.getItem('gce_favs') || '[]')));
       const p = JSON.parse(localStorage.getItem('gce_profile') || '{}');
       if (p.name) setName(p.name); if (p.phone) setPhone(p.phone);
@@ -113,7 +119,7 @@ export default function Page() {
               sold: x.soldCount ?? 0, part: x.participantsCount ?? 0,
               tag: x.tag?.label || x.status || '', spec: x.car?.spec || '',
               color: x.car?.paintColor || d.color || '#e8e0cc', img: x.car?.imageUrl || d.img,
-              drawAt: x.drawAt, salesCloseAt: x.salesCloseAt, streamUrl: x.streamUrl };
+              drawAt: x.drawAt, salesCloseAt: x.salesCloseAt, streamUrl: x.streamUrl, remaining: x.remainingCount, reserved: x.reservedCount, location: x.location, currency: x.currency || 'ETB' };
           }).sort((a,b) => (b.isFeatured - a.isFeatured));
           setLots(mapped); setSoldLive((mapped.find(x=>x.isFeatured)||mapped[0]).sold);
         } else setBackend('offline');
@@ -150,7 +156,7 @@ export default function Page() {
       try {
         const [apiLots, stats] = await Promise.all([fetchLotteries(lang), fetchLiveStats().catch(() => null)]);
         if (Array.isArray(apiLots) && apiLots.length)
-          setLots(ls => ls.map(x => { const u = apiLots.find(y => y.id === x.id); return u ? { ...x, sold: u.soldCount ?? x.sold, part: u.participantsCount ?? x.part, status: u.status, drawAt: u.drawAt, streamUrl: u.streamUrl } : x; }));
+          setLots(ls => ls.map(x => { const u = apiLots.find(y => y.id === x.id); return u ? { ...x, sold: u.soldCount ?? x.sold, part: u.participantsCount ?? x.part, status: u.status, drawAt: u.drawAt, streamUrl: u.streamUrl, remaining: u.remainingCount, reserved: u.reservedCount, location: u.location } : x; }));
         if (!demoMode && stats?.viewers) setViewers(stats.viewers);
       } catch (e) {}
     }, 30000);
@@ -213,28 +219,60 @@ export default function Page() {
       document.body.appendChild(c); setTimeout(() => c.remove(), 5200);
     }
   }
+  function onEvidenceFile(e) {
+    const f = e.target.files?.[0]; if (!f) return;
+    if (!f.type.startsWith('image/')) return setErr('Screenshot must be an image.');
+    if (f.size > 3 * 1024 * 1024) return setErr('Screenshot is over 3 MB — please send a smaller image.');
+    const r = new FileReader();
+    r.onload = () => setEvidenceImg({ name: f.name, dataUrl: r.result, base64: String(r.result).split(',')[1] || '' });
+    r.readAsDataURL(f); setErr('');
+  }
   async function placeOrder() {
-    if (!paymentsOpen) { setErr('Payments are not open yet. Ticket sales will open once payment accounts are set up.'); return; }
-    if (!txnRef.trim()) { setErr('Enter the payment transaction reference.'); setStep(2); return; }
+    if (!selectedPay?.receiverAccount) { setErr('Receiver account is not set yet — admin must add the telebirr/CBE account before payments can be submitted. Do not pay yet.'); setStep(2); return; }
+    if (!txnRef.trim() && !evidenceText.trim() && !evidenceImg) { setErr('Paste your payment SMS/message or upload a payment screenshot.'); setStep(2); return; }
     setBusy(true); setErr('');
     try {
+      const parsedRef = evidenceText.match(/(?:transaction|txn|reference|ref|id)[:\s#]*([A-Za-z0-9-]{6,})/i)?.[1];
+      const reference = txnRef.trim() || parsedRef || 'See payment evidence';
       const order = await createOrder(L.id, selArr, { fullName: name, phone });
-      const paid = await submitPayment(order, pay, txnRef.trim());
+      const paid = await submitPayment(order, pay, reference, { text: evidenceText.trim(), imageBase64: evidenceImg?.base64, fileName: evidenceImg?.name });
+      const status = String(paid?.status || paid?.order?.status || paid?.payment?.status || 'PENDING_MANUAL_APPROVAL').toUpperCase();
+      const approved = ['APPROVED','CONFIRMED','PAID','COMPLETED','SUCCESS'].includes(status);
       const date = new Date().toLocaleDateString('en-GB');
       const apiTickets = paid?.order?.tickets || paid?.tickets || order.tickets || [];
       const b = (apiTickets.length ? apiTickets.map(x => x.ticketNumber) : selArr)
-        .map(no => ({ lot: cur, no, name, phone, pay: (payMethods.find(m=>m.id===pay)||{}).label || pay, date }));
-      const all = [...b, ...tickets];
-      setTickets(all); setBought(b); setStep(4);
-      localStorage.setItem('gce_tickets_real', JSON.stringify(all));
+        .map(no => ({ lot: cur, no, name, phone, pay: selectedPay.label || pay, date, status: approved ? 'CONFIRMED' : 'PENDING_MANUAL_APPROVAL', orderId: order.id }));
+      setBought(b); setOrderStatus(approved ? 'CONFIRMED' : 'PENDING_MANUAL_APPROVAL'); setStep(4);
       localStorage.setItem('gce_profile', JSON.stringify({ name, phone }));
-      setSel(new Set()); confetti(); showToast('🎉 Tickets confirmed!');
-    } catch (e) { setErr(e.message || 'Order failed — please retry.'); showToast('⚠ ' + (e.message || 'Order failed')); }
+      if (approved) {
+        const all = [...b, ...tickets]; setTickets(all);
+        localStorage.setItem('gce_tickets_real', JSON.stringify(all)); confetti(); showToast('🎉 Tickets confirmed!');
+      } else {
+        const all = [...b, ...pending]; setPending(all);
+        localStorage.setItem('gce_pending_real', JSON.stringify(all));
+        showToast('⏳ Submitted — pending manual approval');
+      }
+      setSel(new Set()); setEvidenceText(''); setEvidenceImg(null); setTxnRef('');
+    } catch (e) { setErr(e.message || 'Submission failed — please retry.'); showToast('⚠ ' + (e.message || 'Submission failed')); }
     finally { setBusy(false); }
   }
-  function openDrawInfo() {
-    const when = featured.drawAt ? new Date(featured.drawAt).toLocaleString('en-GB', { timeZone: 'Africa/Addis_Ababa', dateStyle: 'medium', timeStyle: 'short' }) + ' EAT' : 'the scheduled draw time';
-    setDraw({ no: '····', title: 'Live Draw', sub: featured.streamUrl ? 'The live stream is open.' : `The draw for ${featured.name} is at ${when}. The winning number will appear here after the official draw.`, running: false });
+  async function openDrawInfo() {
+    const lot = featured;
+    const local = [...tickets, ...pending].filter(x => lots[x.lot]?.id === lot.id).map(x => x.no);
+    const boardMine = board && board.lotteryId === lot.id ? [...board.mine] : [];
+    const mine = [...new Set([...local, ...boardMine])].sort((a,b)=>a-b);
+    setDraw({ lotteryId: lot.id, myNumbers: mine, myLoading: live && !!(localStorage.getItem('gce_token') || validPhone(phone)), running: false });
+    if (!live) return;
+    try {
+      let rows = null;
+      if (localStorage.getItem('gce_token')) rows = await fetchMyTickets().catch(() => null);
+      if (!rows && validPhone(phone)) rows = await lookupTicketsApi(phone).catch(() => null);
+      if (Array.isArray(rows)) {
+        const apiNums = rows.filter(x => !x.lotteryId || x.lotteryId === lot.id).map(x => x.ticketNumber).filter(Boolean);
+        const all = [...new Set([...mine, ...apiNums])].sort((a,b)=>a-b);
+        setDraw(d => d && d.lotteryId === lot.id ? { ...d, myNumbers: all, myLoading: false } : d);
+      } else setDraw(d => d && d.lotteryId === lot.id ? { ...d, myLoading: false } : d);
+    } catch (e) { setDraw(d => d && d.lotteryId === lot.id ? { ...d, myLoading: false } : d); }
   }
 
   const btn = 'min-h-[56px] touch-manipulation bg-gradient-to-br from-[#ffe89a] via-[#f5c542] to-[#c9930a] text-[#1c1300] font-black px-6 py-4 rounded-2xl shadow-[0_12px_34px_rgba(245,197,66,.28)] transition hover:-translate-y-0.5 active:scale-[.98] disabled:opacity-40 disabled:translate-y-0';
@@ -497,29 +535,45 @@ export default function Page() {
                     if (!validPhone(phone)) return setErr('Enter a valid Ethiopian phone number.');
                     setErr(''); setStep(2);
                   }}>Continue to Payment →</button></div>)}
-                {step === 2 && (<div><h3 className="font-extrabold text-lg">Pay with</h3>
-                  {!paymentsOpen && <p className="text-[#ffdf8a] text-sm mt-3">Ticket sales are not open yet — payment accounts are being set up. You can pick numbers, but checkout opens once payments are ready.</p>}
-                  <div className="grid gap-2.5 mt-3">{payMethods.map(p => (
+                {step === 2 && (<div><h3 className="font-extrabold text-lg">Pay, then send proof</h3>
+                  <p className="text-[#b8ab8d] text-sm mt-2 leading-relaxed"><b className="text-[#ffdf8a]">1.</b> Pay <b className="text-[#ffdf8a]">ETB {fmt(L.price * selArr.length)}</b> with telebirr or CBE Birr to the receiver account below.<br/><b className="text-[#ffdf8a]">2.</b> Paste the payment SMS/message <i>or</i> upload a screenshot.<br/><b className="text-[#ffdf8a]">3.</b> We check it against our account and approve manually. Your ticket is confirmed only after approval.</p>
+                  <div className="grid gap-2.5 mt-4">{payMethods.map(p => (
                     <button key={p.id} onClick={() => setPay(p.id)} className={`flex gap-3.5 items-center text-left w-full p-4 rounded-2xl border ${pay === p.id ? 'border-[#f5c542] bg-[#241b08]' : 'bg-[#17130c] border-[rgba(245,197,66,.22)]'}`}>
                       <span className="w-[46px] h-[46px] rounded-xl grid place-items-center font-black text-white shrink-0" style={{ background: p.c }}>{p.ic}</span>
-                      <span><b>{p.label || p.id}</b><small className="block text-[#b8ab8d]">{p.receiverAccount ? `Pay to: ${p.receiverAccount}` : p.s}</small></span>
+                      <span className="min-w-0"><b>{p.label || p.id}</b><small className="block text-[#b8ab8d] break-all">{p.receiverAccount ? `Pay to: ${p.receiverAccount}` : 'Receiver account not set yet — admin must add it. Do not pay yet.'}</small></span>
                       <span className="ml-auto text-[#ffdf8a] font-black">{pay === p.id ? '●' : '○'}</span></button>
                   ))}</div>
-                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Transaction reference (from your payment confirmation)</label>
+                  {selectedPay?.receiverAccount && <button className={`${ghost} !px-4 !py-2.5 text-sm mt-3`} onClick={() => { navigator.clipboard?.writeText(selectedPay.receiverAccount); showToast('Receiver account copied'); }}>Copy receiver account</button>}
+                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-5 mb-2">Paste payment SMS / message</label>
+                  <textarea className={`${inp} min-h-[110px]`} value={evidenceText} onChange={e => setEvidenceText(e.target.value)} placeholder="Paste the telebirr / CBE payment confirmation message here…" />
+                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Or upload payment screenshot</label>
+                  <input type="file" accept="image/*" onChange={onEvidenceFile} className="w-full text-sm text-[#b8ab8d] file:mr-3 file:bg-[#241d10] file:text-[#ffdf8a] file:border file:border-[rgba(245,197,66,.4)] file:rounded-xl file:px-4 file:py-2.5 file:font-extrabold" />
+                  {evidenceImg && <div className="mt-3 flex items-center gap-3"><img src={evidenceImg.dataUrl} alt="Payment screenshot preview" className="w-16 h-16 object-cover rounded-xl border border-[rgba(245,197,66,.4)]" /><span className="text-sm text-[#b8ab8d] break-all">{evidenceImg.name}</span><button className="text-[#ff5a5a] font-extrabold" onClick={() => setEvidenceImg(null)}>Remove</button></div>}
+                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Transaction reference (if you have it)</label>
                   <input className={inp} value={txnRef} onChange={e => setTxnRef(e.target.value)} placeholder="Transaction reference" />
-                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div><button className={`${btn} w-full mt-4`} onClick={() => { if (paymentsOpen && !txnRef.trim()) return setErr('Enter the payment transaction reference.'); setErr(''); setStep(3); }}>Review & Confirm →</button></div>)}
-                {step === 3 && (<div><h3 className="font-extrabold text-lg">✅ Almost yours</h3>
+                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div>
+                  <button className={`${btn} w-full mt-3`} disabled={!canSubmitPayment} onClick={() => { setErr(''); setStep(3); }}>{selectedPay?.receiverAccount ? 'Review & Submit for Approval →' : 'Receiver Account Not Set Yet'}</button>
+                  {!selectedPay?.receiverAccount && <p className="text-[#ffdf8a] text-sm mt-2">Admin: set the receiver account for {selectedPay?.label || 'this method'} in the backend config to open manual payments.</p>}
+                </div>)}
+                {step === 3 && (<div><h3 className="font-extrabold text-lg">✅ Review before submitting</h3>
                   <div className="my-2.5"><Summary />
-                    {[['Player', name], ['Phone', mask(phone)], ['Pay with', pay]].map(([k, v]) => (
-                      <div key={k} className="flex justify-between py-3 border-b border-dashed border-[rgba(245,197,66,.18)] text-[#b8ab8d]"><span>{k}</span><b className="text-[#fff8e7]">{v}</b></div>
+                    {[['Player', name], ['Phone', mask(phone)], ['Pay with', selectedPay?.label || pay], ['Receiver', selectedPay?.receiverAccount || 'Not set'], ['Proof', evidenceImg ? `Screenshot: ${evidenceImg.name}` : evidenceText.trim() ? 'Pasted payment message' : 'Transaction reference'], ['Reference', txnRef.trim() || 'From payment proof']].map(([k, v]) => (
+                      <div key={k} className="flex justify-between gap-4 py-3 border-b border-dashed border-[rgba(245,197,66,.18)] text-[#b8ab8d]"><span>{k}</span><b className="text-[#fff8e7] text-right break-all">{v}</b></div>
                     ))}</div>
-                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div><button className={`${btn} w-full`} disabled={busy || !paymentsOpen} onClick={placeOrder}>{busy ? 'Processing…' : paymentsOpen ? 'Confirm & Get My Tickets 🎟' : 'Sales Opening Soon'}</button>
-                  <p className="text-[#b8ab8d] text-xs mt-3 leading-relaxed">{paymentsOpen ? 'Your numbers are reserved on order; tickets issue after payment verification.' : 'Checkout will open once payment accounts are set up.'}</p></div>)}
-                {step === 4 && (<div><h3 className="text-[28px] font-black">🎉 You&apos;re in!</h3>
-                  <p className="text-[#b8ab8d] my-2 mb-4">Tickets saved here. Good luck!</p>
+                  <p className="text-[#b8ab8d] text-sm leading-relaxed">After submitting, status will be <b className="text-[#ffdf8a]">Pending manual approval</b>. We compare your proof with the money received in our account. Numbers are confirmed only after approval.</p>
+                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div>
+                  <button className={`${btn} w-full mt-3`} disabled={busy || !canSubmitPayment} onClick={placeOrder}>{busy ? 'Submitting…' : 'Submit for Manual Approval'}</button>
+                </div>)}
+                {step === 4 && (orderStatus === 'CONFIRMED' ? (<div><h3 className="text-[28px] font-black">🎉 You&apos;re in!</h3>
+                  <p className="text-[#b8ab8d] my-2 mb-4">Payment approved. Tickets confirmed and saved here. Good luck!</p>
                   {bought.map(x => <TicketCard key={x.no} x={x} />)}
                   <div className="flex gap-2.5 flex-wrap mt-2"><button className={btn} onClick={() => { setShown(null); go('tickets'); }}>View My Tickets</button>
-                  <button className={ghost} onClick={share}>↗ Share</button></div></div>)}
+                  <button className={ghost} onClick={share}>↗ Share</button></div></div>)
+                : (<div><h3 className="text-[28px] font-black">⏳ Pending manual approval</h3>
+                  <p className="text-[#b8ab8d] my-2 mb-4">We received your payment proof for {bought.map(x => '#' + pad(x.no)).join(' ')}. We will check it against our account and approve manually. <b className="text-[#ffdf8a]">Your ticket is not confirmed yet</b> — it becomes confirmed only after approval.</p>
+                  <div className="flex gap-2 flex-wrap">{bought.map(x => <span key={x.no} className="border border-[rgba(245,197,66,.55)] text-[#ffdf8a] font-black px-3.5 py-2 rounded-full">#{pad(x.no)} · Pending</span>)}</div>
+                  <div className="flex gap-2.5 flex-wrap mt-5"><button className={btn} onClick={() => { setShown(null); go('tickets'); }}>View My Tickets</button>
+                  <button className={ghost} onClick={() => go('home')}>Back Home</button></div></div>))}
               </div>
               <aside className={panel}><h3 className="font-extrabold text-lg">Order summary</h3><div className="mt-2"><Summary /></div></aside>
             </div>
@@ -549,6 +603,9 @@ export default function Page() {
                 }}>{t.find}</button>
               </div><div className="text-[#ff5a5a] text-sm mt-1.5">{err}</div>
             </div>
+            {!shown && pending.length > 0 && <div className="mb-4"><h3 className="font-extrabold mb-2">⏳ Pending manual approval</h3>
+              {pending.map((x,i) => <div key={'p'+x.no+i} className="border border-[rgba(245,197,66,.4)] rounded-3xl p-4 mb-2.5 flex justify-between gap-3 flex-wrap"><span><b className="text-[#ffdf8a]">#{pad(x.no)}</b> · {(lots[x.lot]||EMPTY_LOT).name}</span><span className="text-[#ffdf8a] text-sm font-extrabold">Pending manual approval — not confirmed yet</span></div>)}
+            </div>}
             {(shown ?? tickets).length ? (shown ?? tickets).map((x, i) => <TicketCard key={x.lot + '-' + x.no + '-' + i} x={x} />) : (
               <div className={`${panel} text-center !p-10`}><div className="text-5xl">🎟</div><h3 className="font-extrabold mt-2">No tickets yet</h3>
                 <p className="text-[#b8ab8d] my-2 mb-4">Your lucky numbers will appear here.</p>
@@ -614,24 +671,80 @@ export default function Page() {
         ))}
       </nav>
 
-      {draw && (
-        <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur grid items-end md:place-items-center p-0 md:p-4" onClick={()=>!draw.running&&setDraw(null)}>
-          <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-[rgba(245,197,66,.55)] rounded-t-[32px] md:rounded-[30px] px-6 pt-4 pb-[calc(36px+env(safe-area-inset-bottom))] md:py-9 relative overflow-hidden max-h-[92dvh] overflow-y-auto"
+      {draw && (() => {
+        const lot = lots.find(x => x.id === draw.lotteryId) || featured;
+        const remaining = lot.remaining ?? Math.max(0, lot.total - lot.sold);
+        const pct = lot.total ? Math.round(lot.sold / lot.total * 100) : 0;
+        const when = lot.drawAt ? new Date(lot.drawAt).toLocaleString('en-GB', { timeZone: 'Africa/Addis_Ababa', dateStyle: 'medium', timeStyle: 'short' }) + ' EAT' : '—';
+        const closes = lot.salesCloseAt ? new Date(lot.salesCloseAt).toLocaleString('en-GB', { timeZone: 'Africa/Addis_Ababa', hour: 'numeric', minute: '2-digit' }) + ' EAT' : null;
+        const winner = winnersList.find(w => w.car === lot.name);
+        const drawPast = lot.drawAt && new Date(lot.drawAt) <= new Date();
+        return (
+        <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur grid items-end md:place-items-center p-0 md:p-4" onClick={()=>setDraw(null)}>
+          <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-[rgba(245,197,66,.55)] rounded-t-[32px] md:rounded-[30px] px-5 md:px-7 pt-4 pb-[calc(28px+env(safe-area-inset-bottom))] md:py-7 relative overflow-hidden max-h-[94dvh] overflow-y-auto"
             style={{ background: 'radial-gradient(500px 300px at 50% 0,rgba(245,197,66,.25),transparent),#12100a' }}>
-            <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-4"/><p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW</p>
-            <h2 className="text-[38px] uppercase tracking-tight font-black mt-2">{draw.title}</h2>
-            <div className="w-[min(230px,62vw)] h-[min(230px,62vw)] mx-auto my-6 rounded-full border-2 border-[rgba(245,197,66,.4)] grid place-items-center relative" style={{ animation: 'spinSlow 14s linear infinite' }}>
-              <div className="absolute inset-3 rounded-full border border-dashed border-[rgba(245,197,66,.6)]" />
-              <div className="text-[58px] font-black tracking-widest text-[#ffdf8a]" style={{ animation: 'spinSlow 14s linear infinite reverse' }}>{draw.no}</div>
+            <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-3"/>
+            <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW{lot.location ? ` · ${lot.location.toUpperCase()}` : ''}</p>
+            <h2 className="text-[32px] md:text-[38px] uppercase tracking-tight font-black mt-1.5 leading-none">{lot.name}</h2>
+            <p className="text-[#b8ab8d] text-sm mt-1.5">{lot.spec}{lot.tag ? ` · ${lot.tag}` : ''}{lot.status ? ` · ${lot.status}` : ''}</p>
+
+            <p className="text-[11px] tracking-[.28em] font-black text-[#8a7a5c] mt-5">{drawPast ? 'DRAW TIME' : 'COUNTDOWN TO THE DRAW'}</p>
+            <div className="flex gap-2 justify-center mt-2">
+              {cd.map((v,i) => (
+                <div key={i} className="w-[68px] h-[64px] rounded-[20px] grid place-items-center bg-[#17130c] border border-[rgba(245,197,66,.55)]">
+                  <div><b key={v} className="cd-num text-[28px] text-white block leading-none tabular-nums">{v}</b><span className="text-[9px] tracking-[.2em] text-[#8a7a5c] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
+                </div>
+              ))}
             </div>
-            <p className="text-[#b8ab8d]">{draw.sub}</p>
-            <div className="mt-6 flex gap-2.5 justify-center flex-wrap">
-              {featured.streamUrl && <a className={btn} href={featured.streamUrl} target="_blank" rel="noreferrer">▶ Watch Stream</a>}
-              <button className={ghost} onClick={() => !draw.running && setDraw(null)}>Close</button>
+            <p className="text-[#b8ab8d] text-sm mt-2">Draw: <b className="text-[#ffdf8a]">{when}</b>{closes && !drawPast ? <> · Sales close {closes}</> : null}</p>
+
+            <div className="grid grid-cols-4 gap-2 mt-4">
+              {[[`ETB ${fmt(lot.price)}`,'Ticket'],[`${fmt(lot.sold)} / ${fmt(lot.total)}`,'Sold'],[fmt(remaining),'Remaining'],[fmt(lot.part),'Players']].map(([v,k])=>(
+                <div key={k} className="bg-white/[.03] border border-[rgba(245,197,66,.22)] rounded-2xl px-1 py-3">
+                  <b className="text-[#ffdf8a] text-[13px] md:text-[15px] block tabular-nums">{v}</b>
+                  <span className="text-[10px] tracking-widest text-[#b8ab8d] font-extrabold uppercase">{k}</span>
+                </div>
+              ))}
+            </div>
+            <div className="h-[9px] bg-[#26200f] rounded-full overflow-hidden mt-2.5"><i className="block h-full bg-gradient-to-r from-[#b8860b] to-[#fff0b3] transition-all duration-1000" style={{width:pct+'%'}}/></div>
+            <p className="text-[#8a7a5c] text-xs mt-1">{pct}% filled</p>
+
+            <div className="w-[148px] h-[148px] mx-auto my-4 rounded-full border-2 border-[rgba(245,197,66,.4)] grid place-items-center relative" style={{ animation: 'spinSlow 14s linear infinite' }}>
+              <div className="absolute inset-2.5 rounded-full border border-dashed border-[rgba(245,197,66,.6)]" />
+              <div className="text-center" style={{ animation: 'spinSlow 14s linear infinite reverse' }}>
+                <div className="text-[38px] font-black tracking-widest text-[#ffdf8a] leading-none">{winner ? pad(winner.no) : '····'}</div>
+                <div className="text-[9px] tracking-[.24em] text-[#8a7a5c] font-black mt-1">{winner ? 'WINNING NUMBER' : 'WINNING NUMBER'}</div>
+              </div>
+            </div>
+            <p className="text-[#b8ab8d] text-sm -mt-1">{winner ? `🏆 ${winner.n} won with #${pad(winner.no)}` : drawPast ? 'The winning number will appear here after the official draw.' : 'The winning number will appear here at the draw.'}</p>
+
+            <div className="text-left bg-white/[.03] border border-[rgba(245,197,66,.22)] rounded-3xl p-4 mt-4">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-extrabold">🎟 My numbers</h3>
+                <span className="text-[#8a7a5c] text-xs font-bold">{draw.myNumbers?.length ? `${draw.myNumbers.length} ticket${draw.myNumbers.length>1?'s':''} · ETB ${fmt(lot.price * draw.myNumbers.length)}` : ''}</span>
+              </div>
+              {draw.myLoading ? <p className="text-[#b8ab8d] text-sm mt-2">Loading your numbers…</p>
+              : draw.myNumbers?.length ? (
+                <div className="flex gap-2 flex-wrap mt-3">
+                  {draw.myNumbers.map(n => <span key={n} className="bg-gradient-to-br from-[#ffe89a] to-[#b8860b] text-[#1c1300] font-black px-3.5 py-2 rounded-full text-sm tabular-nums">#{pad(n)}</span>)}
+                </div>
+              ) : (
+                <div className="mt-2">
+                  <p className="text-[#b8ab8d] text-sm">You have no tickets yet for this draw.</p>
+                  <div className="flex gap-2 flex-wrap mt-3">
+                    <button className={`${btn} !px-4 !py-3 text-sm flex-1`} onClick={() => { setDraw(null); openDetail(Math.max(0, lots.findIndex(x=>x.id===lot.id))); }}>Buy Ticket — ETB {fmt(lot.price)}</button>
+                    <button className={`${ghost} !px-4 !py-3 text-sm`} onClick={() => { setDraw(null); go('tickets'); }}>Find My Tickets</button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-4 flex gap-2.5 justify-center flex-wrap">
+              {lot.streamUrl && <a className={btn} href={lot.streamUrl} target="_blank" rel="noreferrer">▶ Watch Stream</a>}
+              <button className={ghost} onClick={() => setDraw(null)}>Close</button>
             </div>
           </div>
-        </div>
-      )}
+        </div>); })()}
       <div className={`fixed left-1/2 top-[132px] md:top-[118px] -translate-x-1/2 z-[120] bg-[#fff3cf] text-[#211600] font-black px-5 py-3.5 rounded-2xl shadow-2xl max-w-[92vw] text-center transition-all ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>{toast}</div>
     </div>
   );
