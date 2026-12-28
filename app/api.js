@@ -1,15 +1,16 @@
 // GECH backend API client — ported from bilissalidya-prog/lottery-mobile
 // (lib/api.ts, lib/api-client.ts, lib/api-auth.ts) into plain JS so the
 // live Active Theory design keeps its current stack.
-// Configure in Vercel: NEXT_PUBLIC_API_URL=https://api.example.com
+// Production backend: https://lottery-backend-crhn.onrender.com (Bilisa, 28 Dec 2026).
+// It sends no CORS headers (OPTIONS 404, verified 28 Dec), so browsers call it
+// same-origin via the /gech-api rewrite in next.config.mjs. Override in Vercel
+// only with a CORS-enabled origin: NEXT_PUBLIC_API_URL=https://api.example.com
 //                       NEXT_PUBLIC_WS_URL=wss://api.example.com/ws/v1
-// When NEXT_PUBLIC_API_URL is unset the app runs in clearly-labelled
-// demo mode with local mock data (no requests to localhost in prod).
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || '').trim().replace(/\/+$/, '');
-export const WS_URL = (process.env.NEXT_PUBLIC_WS_URL || '').trim();
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || '/gech-api').trim().replace(/\/+$/, '');
+export const WS_URL = (process.env.NEXT_PUBLIC_WS_URL || 'wss://lottery-backend-crhn.onrender.com/ws/v1').trim();
 export const BACKEND_CONFIGURED = Boolean(API_URL);
 const PREFIX = `${API_URL}/api/v1`;
-const TIMEOUT_MS = 10000;
+const TIMEOUT_MS = 30000; // Render free tier cold start
 
 export class ApiError extends Error {
   constructor(message, status = 0, errorCode = 'NETWORK_ERROR') {
@@ -20,7 +21,7 @@ const newId = () => (crypto?.randomUUID ? crypto.randomUUID() : `${Date.now()}-$
 
 async function request(path, { method = 'GET', body, query, headers = {}, idempotent = false, locale } = {}) {
   if (!BACKEND_CONFIGURED) throw new ApiError('Backend not configured', 0, 'NOT_CONFIGURED');
-  const url = new URL(`${PREFIX}${path}`);
+  const url = new URL(`${PREFIX}${path}`, typeof window !== 'undefined' ? window.location.origin : 'https://gechcarequb.vercel.app');
   Object.entries(query || {}).forEach(([k, v]) => { if (v !== undefined && v !== '') url.searchParams.set(k, String(v)); });
   const h = { Accept: 'application/json', 'X-Request-ID': newId(), ...headers };
   if (body !== undefined) h['Content-Type'] = 'application/json';
