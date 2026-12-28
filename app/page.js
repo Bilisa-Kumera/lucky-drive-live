@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { BACKEND_CONFIGURED, fetchLotteries, fetchWinners, fetchLiveStats, fetchConfig, fetchBoard, fetchQuickPick, createOrder, submitPayment, lookupTicketsApi, connectLiveEvents } from './api';
 const CarLoading = () => (
   <div className="absolute inset-0 grid place-items-center">
     <span className="bg-black/70 backdrop-blur border border-[rgba(245,197,66,.5)] text-[#ffdf8a] text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full">
@@ -38,7 +39,7 @@ const pad = n => String(n).padStart(4, '0');
 const mask = p => { const d = String(p).replace(/\D/g, ''); return '+251 ' + d.slice(1, 2) + '•• ••• ' + d.slice(-3); };
 const validPhone = p => /^(\+251|0)[79]\d{8}$/.test(String(p).replace(/[\s-]/g, ''));
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
-function CountUp({to,suffix=''}){const[v,setV]=useState(0);useEffect(()=>{let raf;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);setV(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);return()=>cancelAnimationFrame(raf)},[to]);return <>{fmt(v)}{suffix}</>}
+function CountUp({to,suffix=''}){const[v,setV]=useState(to);useEffect(()=>{let raf;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);setV(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);return()=>cancelAnimationFrame(raf)},[to]);return <>{fmt(v)}{suffix}</>}
 
 export default function Page() {
   const [screen, setScreen] = useState('home');
@@ -65,8 +66,16 @@ export default function Page() {
   const [lookup, setLookup] = useState('');
   const [shown, setShown] = useState(null);
   const [buyer, setBuyer] = useState(null);
+  const [lots, setLots] = useState(LOT);
+  const [winnersList, setWinnersList] = useState(WINNERS);
+  const [backend, setBackend] = useState(BACKEND_CONFIGURED ? 'connecting' : 'demo'); // demo|connecting|live|offline
+  const [board, setBoard] = useState(null); // {lotteryId,sold:Set,pending:Set,mine:Set}
+  const [payMethods, setPayMethods] = useState(PAY);
+  const [txnRef, setTxnRef] = useState('');
+  const [busy, setBusy] = useState(false);
+  const live = backend === 'live';
   const t = T[lang];
-  const L = LOT[cur];
+  const L = lots[cur] || lots[0];
   const toastRef = useRef(null);
 
   useEffect(() => {
@@ -87,20 +96,74 @@ export default function Page() {
     };
     tick(); const a = setInterval(tick, 1000);
     const b = setInterval(() => {
-      setViewers(v => Math.max(9000, v + Math.floor(Math.random() * 121) - 45));
-      if (Math.random() < .4) setSoldLive(v => Math.min(4490, v + 1));
+      if (!BACKEND_CONFIGURED) setViewers(v => Math.max(9000, v + Math.floor(Math.random() * 121) - 45));
+      if (!BACKEND_CONFIGURED && Math.random() < .4) setSoldLive(v => Math.min(4490, v + 1));
     }, 2800);
     const BUYERS=[['Hanna','Bole'],['Samuel','Hawassa'],['Rahel','CMC'],['Bereket','Adama'],['Marta','Kazanchis'],['Yared','Mekelle']];
-    let bi=0; const c=setInterval(()=>{const [n,city]=BUYERS[bi++%BUYERS.length]; setBuyer(`${n} from ${city} just bought #${pad(100+Math.floor(Math.random()*4300))}`); setTimeout(()=>setBuyer(null),3400);},7000);
-    return () => { clearInterval(a); clearInterval(b); clearInterval(c); };
+    let bi=0; const c=BACKEND_CONFIGURED?null:setInterval(()=>{const [n,city]=BUYERS[bi++%BUYERS.length]; setBuyer(`${n} from ${city} just bought #${pad(100+Math.floor(Math.random()*4300))}`); setTimeout(()=>setBuyer(null),3400);},7000);
+    return () => { clearInterval(a); clearInterval(b); if(c)clearInterval(c); };
   }, []);
+
+  useEffect(() => {
+    if (!BACKEND_CONFIGURED) return;
+    let dead = false;
+    (async () => {
+      try {
+        const [apiLots, apiWinners, stats, config] = await Promise.all([
+          fetchLotteries(lang), fetchWinners(20).catch(() => null),
+          fetchLiveStats().catch(() => null), fetchConfig(lang).catch(() => null),
+        ]);
+        if (dead) return;
+        if (Array.isArray(apiLots) && apiLots.length) {
+          const mapped = apiLots.map((x, i) => {
+            const d = LOT.find(m => m.name.toLowerCase() === String(x.car?.name || x.title || '').toLowerCase()) || LOT[i % LOT.length];
+            return { ...d, id: x.id, name: x.car?.name || x.title || d.name,
+              price: Number(x.ticketPrice) || d.price, total: x.totalTickets || d.total,
+              sold: x.soldCount ?? d.sold, part: x.participantsCount ?? d.part,
+              tag: x.tag?.label || d.tag, spec: x.car?.spec || d.spec,
+              color: x.car?.paintColor || d.color, img: x.car?.imageUrl || d.img, drawAt: x.drawAt };
+          });
+          setLots(mapped); setSoldLive(mapped[0].sold);
+        }
+        if (Array.isArray(apiWinners) && apiWinners.length)
+          setWinnersList(apiWinners.map(w => ({ n: w.name, c: w.city || '', car: w.carName, no: w.ticketNumber, ph: w.maskedPhone, d: w.wonAt ? new Date(w.wonAt).toLocaleDateString('en-GB') : '' })));
+        if (stats?.viewers) setViewers(stats.viewers);
+        if (config?.paymentMethods?.length)
+          setPay(config.paymentMethods[0].id); setPayMethods(config.paymentMethods.map(m => ({ id: m.id, label: m.name, s: m.subtitle || m.name, c: m.brandColor || '#b8860b', ic: m.iconText || (m.name || '?')[0] })));
+        setBackend('live');
+      } catch (e) { if (!dead) setBackend('offline'); }
+    })();
+    const off = connectLiveEvents(msg => {
+      const d = msg?.data || {};
+      if (msg?.event === 'stats.live') {
+        if (d.viewers) setViewers(d.viewers);
+        if (d.featured) setLots(ls => ls.map(x => x.id === d.featured.lotteryId ? { ...x, sold: d.featured.soldCount ?? x.sold, part: d.featured.participantsCount ?? x.part } : x));
+      }
+      if (msg?.event === 'lottery.sales.updated')
+        setLots(ls => ls.map(x => x.id === d.lotteryId ? { ...x, sold: d.soldCount ?? x.sold, part: d.participantsCount ?? x.part } : x));
+      if (msg?.event === 'winner.announced' && d.name)
+        setWinnersList(ws => [{ n: d.name, c: d.city || '', car: d.carName, no: d.ticketNumber, ph: d.maskedPhone, d: 'Just now' }, ...ws].slice(0, 20));
+    });
+    return () => { dead = true; off(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => { if (lots[0]) setSoldLive(lots[0].sold); }, [lots]);
+  useEffect(() => {
+    if (!live || !L?.id || screen !== 'detail') return;
+    let dead = false;
+    fetchBoard(L.id).then(b => { if (!dead && b) setBoard({ lotteryId: L.id, sold: new Set(b.sold || []), pending: new Set(b.pending || []), mine: new Set(b.mine || []) }); })
+      .catch(() => { if (!dead) setBoard(null); });
+    return () => { dead = true; };
+  }, [live, screen, cur]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function showToast(m) { setToast(m); clearTimeout(toastRef.current); toastRef.current = setTimeout(() => setToast(''), 2600); }
   function go(s) { setScreen(s); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   function stateOf(lot, n) {
     if (tickets.some(x => x.lot === lot && x.no === n)) return 'mine';
+    if (live && board && board.lotteryId === lots[lot]?.id)
+      return board.mine.has(n) ? 'mine' : board.sold.has(n) ? 'sold' : board.pending.has(n) ? 'pending' : 'available';
     let h = (n * 2654435761 + lot * 40503) >>> 0; h ^= h >> 13;
-    const pct = LOT[lot].sold / LOT[lot].total * 100, r = h % 100;
+    const pct = lots[lot].sold / lots[lot].total * 100, r = h % 100;
     return r < pct - 4 ? 'sold' : r < pct + 3 ? 'pending' : 'available';
   }
   const list = useMemo(() => {
@@ -108,14 +171,19 @@ export default function Page() {
     for (let n = 1; n <= L.total; n++) if (filter === 'all' || stateOf(cur, n) === filter) out.push(n);
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cur, filter, tickets]);
+  }, [cur, filter, tickets, board, lots, live]);
   const pages = Math.max(1, Math.ceil(list.length / 200));
   const slice = list.slice(Math.min(page, pages - 1) * 200, Math.min(page, pages - 1) * 200 + 200);
   const selArr = [...sel].sort((a, b) => a - b);
 
   function openDetail(i) { setCur(i); setSel(new Set()); setPage(0); setFilter('all'); setQty(1); go('detail'); }
   function toggleNum(n) { setSel(s => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; }); }
-  function quickPick() {
+  async function quickPick() {
+    if (live && L.id) {
+      try { const r = await fetchQuickPick(L.id, qty, [...sel]);
+        if (r?.numbers?.length) { setSel(s => new Set([...s, ...r.numbers])); showToast(`🎲 ${r.numbers.length} lucky numbers picked`); return; }
+      } catch (e) { showToast(e.message || 'Quick Pick failed'); }
+    }
     const avail = [];
     for (let n = 1; n <= L.total; n++) if (stateOf(cur, n) === 'available' && !sel.has(n)) avail.push(n);
     const x = new Set(sel);
@@ -143,7 +211,26 @@ export default function Page() {
       document.body.appendChild(c); setTimeout(() => c.remove(), 5200);
     }
   }
-  function placeOrder() {
+  async function placeOrder() {
+    if (live && L.id) {
+      if (!txnRef.trim()) { setErr('Enter the payment transaction reference.'); setStep(2); return; }
+      setBusy(true); setErr('');
+      try {
+        const order = await createOrder(L.id, selArr, { fullName: name, phone });
+        const paid = await submitPayment(order, pay, txnRef.trim());
+        const date = new Date().toLocaleDateString('en-GB');
+        const apiTickets = paid?.order?.tickets || paid?.tickets || order.tickets || [];
+        const b = (apiTickets.length ? apiTickets.map(x => x.ticketNumber) : selArr)
+          .map(no => ({ lot: cur, no, name, phone, pay, date }));
+        const all = [...b, ...tickets];
+        setTickets(all); setBought(b); setStep(4);
+        localStorage.setItem('gce_tickets', JSON.stringify(all));
+        localStorage.setItem('gce_profile', JSON.stringify({ name, phone }));
+        setSel(new Set()); confetti(); showToast('🎉 Tickets confirmed!');
+      } catch (e) { setErr(e.message || 'Order failed — please retry.'); showToast('⚠ ' + (e.message || 'Order failed')); }
+      finally { setBusy(false); }
+      return;
+    }
     const date = new Date().toLocaleDateString('en-GB');
     const b = selArr.map(no => ({ lot: cur, no, name, phone, pay, date }));
     const all = [...b, ...tickets];
@@ -182,14 +269,14 @@ export default function Page() {
   const Winner = ({ w, d=0 }) => (
     <div style={{animationDelay:d+'ms'}} className="stagger flex gap-3.5 items-center p-4 border border-[rgba(245,197,66,.22)] rounded-2xl bg-white/[.03] mb-2.5">
       <div className="w-[50px] h-[50px] rounded-full grid place-items-center bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#211600] font-black text-lg shrink-0">{w.n[0]}</div>
-      <div><b>{w.n}</b> · {w.c}<small className="block text-[#b8ab8d] mt-0.5">{w.car} · {w.d} · {mask(w.ph)}</small></div>
+      <div><b>{w.n}</b> · {w.c}<small className="block text-[#b8ab8d] mt-0.5">{w.car} · {w.d} · {String(w.ph).includes('•') ? w.ph : mask(w.ph)}</small></div>
       <div className="ml-auto text-right"><b className="text-[#ffdf8a] text-lg">#{pad(w.no)}</b><small className="block text-[#b8ab8d]">WINNER 🏆</small></div>
     </div>
   );
   const TicketCard = ({ x }) => (
     <div className="bg-gradient-to-br from-[#ffe89a] via-[#e6b51f] to-[#b8860b] text-[#211600] rounded-3xl p-5 mb-3 relative overflow-hidden">
       <div className="flex justify-between gap-3">
-        <div><small className="font-extrabold opacity-75">GECH CAR EQUB · {LOT[x.lot].name.toUpperCase()}</small>
+        <div><small className="font-extrabold opacity-75">GECH CAR EQUB · {(lots[x.lot] || LOT[x.lot] || {}).name.toUpperCase()}</small>
           <div className="text-4xl font-black tracking-wider">#{pad(x.no)}</div>
           <small className="font-bold">{x.name} · {mask(x.phone)} · {x.pay} · {x.date}</small><br />
           <small className="font-bold">Draw tonight 9:00 PM EAT · GOOD LUCK 🍀</small></div>
@@ -210,7 +297,7 @@ export default function Page() {
 
   return (
     <div className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(245,197,66,.14),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(80,120,255,.10),transparent 60%),#050505' }}>
-      <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">★ DEMO SHOWCASE — NO REAL PAYMENT · Tickets are simulated for client presentation ★</div>
+      <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">{live ? '● LIVE — Connected to GECH backend · Real tickets' : backend === 'connecting' ? '◐ Connecting to GECH backend…' : backend === 'offline' ? '⚠ BACKEND OFFLINE — Showing demo data, no real payment' : '★ DEMO SHOWCASE — NO REAL PAYMENT · Backend not configured, tickets simulated ★'}</div>
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-[rgba(245,197,66,.22)]">
         <div className="max-w-[1240px] mx-auto px-4 py-3 flex items-center gap-3.5 relative z-[2]">
           <button onClick={() => go('home')} className="text-left">
@@ -277,17 +364,17 @@ export default function Page() {
               </div>
             </div>
             <div className="grid grid-cols-4 gap-2.5 my-5">
-              {[[soldLive, t.sold, ''], [4500 - soldLive, t.left, ''], [2847, t.players, ''], [Math.round(soldLive / 45), t.filled, '%']].map(([v, k, suf],i) => (
+              {[[soldLive, t.sold, ''], [Math.max(0, (lots[0]?.total || 4500) - soldLive), t.left, ''], [lots[0]?.part || 2847, t.players, ''], [Math.round(soldLive / (lots[0]?.total || 4500) * 100), t.filled, '%']].map(([v, k, suf],i) => (
                 <div key={k} className="stagger bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-2xl p-3 md:p-4 text-center" style={{animationDelay:(i*90)+"ms"}}>
                   <b className="text-[clamp(17px,4.5vw,30px)] text-[#ffdf8a] block tabular-nums"><CountUp to={v} suffix={suf}/></b><span className="text-[11px] tracking-[.14em] text-[#b8ab8d] font-extrabold uppercase">{k}</span></div>
               ))}
             </div>
             <div className="h-[13px] bg-[#26200f] rounded-full overflow-hidden border border-[rgba(245,197,66,.22)]">
-              <i className="bar-anim block h-full bg-gradient-to-r from-[#b8860b] via-[#f5c542] to-[#fff0b3] rounded-full transition-all duration-1000" style={{ width: (soldLive / 45) + '%' }} />
+              <i className="bar-anim block h-full bg-gradient-to-r from-[#b8860b] via-[#f5c542] to-[#fff0b3] rounded-full transition-all duration-1000" style={{ width: (soldLive / (lots[0]?.total || 4500) * 100) + '%' }} />
             </div>
             <div className="overflow-hidden border-y border-[rgba(245,197,66,.22)] py-3 my-7 bg-[rgba(245,197,66,.05)]">
               <div className="flex gap-9 whitespace-nowrap w-max font-extrabold text-[#e9dcbc]" style={{ animation: 'mq 26s linear infinite' }}>
-                {[0, 1].map(x => <span key={x}>{WINNERS.map(w => `🏆 ${w.n} (${w.c}) won ${w.car} · #${pad(w.no)}   ✦   `).join('')}</span>)}
+                {[0, 1].map(x => <span key={x}>{winnersList.map(w => `🏆 ${w.n} (${w.c}) won ${w.car} · #${pad(w.no)}   ✦   `).join('')}</span>)}
               </div>
             </div>
             <section className="py-6">
@@ -295,7 +382,7 @@ export default function Page() {
               <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black">{t.choose}</h2>
               <p className="text-[#b8ab8d] my-2 mb-5">Every draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.</p>
               <div className="swipe-row md:grid md:grid-cols-3 gap-4">
-                {LOT.map((x, i) => { const pct = Math.round(x.sold / x.total * 100); return (
+                {lots.map((x, i) => { const pct = Math.round(x.sold / x.total * 100); return (
                   <article key={x.name} style={{animationDelay:(i*130)+"ms"}} className="stagger snap-card bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl overflow-hidden transition hover:-translate-y-1 hover:border-[rgba(245,197,66,.55)]">
                     <div className="h-[210px] relative overflow-hidden" style={{ background: 'radial-gradient(340px 180px at 50% 82%,rgba(245,197,66,.25),transparent 65%),linear-gradient(180deg,#1a1409,#070604 75%)' }}>
                       <MiniCar3D color={x.color} label={x.name} speed={0.8 + i * 0.35} />
@@ -329,7 +416,7 @@ export default function Page() {
             <section className="py-6">
               <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🏆 RECENT WINNERS</p>
               <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black mb-4">They drive tonight</h2>
-              {WINNERS.slice(0, 3).map((w,i) => <Winner key={w.no} w={w} d={i*110} />)}
+              {winnersList.slice(0, 3).map((w,i) => <Winner key={w.no} w={w} d={i*110} />)}
               <button className={`${ghost} mt-2`} onClick={() => go('winners')}>See all winners →</button>
             </section>
           </section>
@@ -434,22 +521,22 @@ export default function Page() {
                     setErr(''); setStep(2);
                   }}>Continue to Payment →</button></div>)}
                 {step === 2 && (<div><h3 className="font-extrabold text-lg">Pay with</h3>
-                  <div className="grid gap-2.5 mt-3">{PAY.map(p => (
+                  <div className="grid gap-2.5 mt-3">{payMethods.map(p => (
                     <button key={p.id} onClick={() => setPay(p.id)} className={`flex gap-3.5 items-center text-left w-full p-4 rounded-2xl border ${pay === p.id ? 'border-[#f5c542] bg-[#241b08]' : 'bg-[#17130c] border-[rgba(245,197,66,.22)]'}`}>
                       <span className="w-[46px] h-[46px] rounded-xl grid place-items-center font-black text-white shrink-0" style={{ background: p.c }}>{p.ic}</span>
-                      <span><b>{p.id}</b><small className="block text-[#b8ab8d]">{p.s}</small></span>
+                      <span><b>{p.label || p.id}</b><small className="block text-[#b8ab8d]">{p.s}</small></span>
                       <span className="ml-auto text-[#ffdf8a] font-black">{pay === p.id ? '●' : '○'}</span></button>
                   ))}</div>
-                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Transaction reference (demo — any text)</label>
-                  <input className={inp} placeholder="e.g. DLP34EVCYX" />
-                  <button className={`${btn} w-full mt-4`} onClick={() => setStep(3)}>Review & Confirm →</button></div>)}
+                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">{live ? 'Transaction reference (from your payment SMS)' : 'Transaction reference (demo — any text)'}</label>
+                  <input className={inp} value={txnRef} onChange={e => setTxnRef(e.target.value)} placeholder="e.g. DLP34EVCYX" />
+                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div><button className={`${btn} w-full mt-4`} onClick={() => { if (live && !txnRef.trim()) return setErr('Enter the payment transaction reference.'); setErr(''); setStep(3); }}>Review & Confirm →</button></div>)}
                 {step === 3 && (<div><h3 className="font-extrabold text-lg">✅ Almost yours</h3>
                   <div className="my-2.5"><Summary />
                     {[['Player', name], ['Phone', mask(phone)], ['Pay with', pay]].map(([k, v]) => (
                       <div key={k} className="flex justify-between py-3 border-b border-dashed border-[rgba(245,197,66,.18)] text-[#b8ab8d]"><span>{k}</span><b className="text-[#fff8e7]">{v}</b></div>
                     ))}</div>
-                  <button className={`${btn} w-full`} onClick={placeOrder}>Confirm & Get My Tickets 🎟</button>
-                  <p className="text-[#b8ab8d] text-xs mt-3 leading-relaxed">Demo payment — no money moves. In production this verifies telebirr/CBE/COOPay automatically before issuing tickets.</p></div>)}
+                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div><button className={`${btn} w-full`} disabled={busy} onClick={placeOrder}>{busy ? 'Processing…' : 'Confirm & Get My Tickets 🎟'}</button>
+                  <p className="text-[#b8ab8d] text-xs mt-3 leading-relaxed">{live ? 'Your numbers are reserved on order; tickets issue after payment verification.' : 'Demo payment — no money moves. Connect the backend (NEXT_PUBLIC_API_URL) for real orders.'}</p></div>)}
                 {step === 4 && (<div><h3 className="text-[28px] font-black">🎉 You&apos;re in!</h3>
                   <p className="text-[#b8ab8d] my-2 mb-4">Tickets saved here and (in production) sent by SMS. Good luck tonight!</p>
                   {bought.map(x => <TicketCard key={x.no} x={x} />)}
@@ -469,9 +556,16 @@ export default function Page() {
               <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mb-2">Find tickets by phone</label>
               <div className="flex gap-2 flex-wrap">
                 <input className={`${inp} flex-1 min-w-[180px] !w-auto`} value={lookup} onChange={e => setLookup(e.target.value)} placeholder="0911 234 567" inputMode="tel" />
-                <button className={btn} onClick={() => {
+                <button className={btn} onClick={async () => {
                   if (!validPhone(lookup)) return setErr('Enter a valid Ethiopian phone number.');
-                  setErr(''); const norm = x => String(x).replace(/\D/g, '').slice(-9);
+                  setErr('');
+                  if (live) {
+                    try { const r = await lookupTicketsApi(lookup);
+                      const f = (r || []).map(x => ({ lot: Math.max(0, lots.findIndex(l => l.id === x.lotteryId)), no: x.ticketNumber, name: x.buyerName || name, phone: lookup, pay: x.paymentMethod || '', date: x.purchasedAt ? new Date(x.purchasedAt).toLocaleDateString('en-GB') : '' }));
+                      setShown(f); showToast(f.length ? `🎟 ${f.length} ticket(s) found` : 'No tickets for that phone'); return;
+                    } catch (e) { setErr(e.message || 'Lookup failed'); return; }
+                  }
+                  const norm = x => String(x).replace(/\D/g, '').slice(-9);
                   const f = tickets.filter(x => norm(x.phone) === norm(lookup)); setShown(f);
                   showToast(f.length ? `🎟 ${f.length} ticket(s) found` : 'No tickets for that phone (demo data only)');
                 }}>{t.find}</button>
@@ -490,7 +584,7 @@ export default function Page() {
             <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🏆 {t.winners.toUpperCase()}</p>
             <h2 className="text-[clamp(30px,6vw,52px)] uppercase tracking-tight font-black">Hall of fame</h2>
             <p className="text-[#b8ab8d] my-2 mb-5">Phone numbers are masked for privacy. Every winner verified by phone + ID before handover.</p>
-            {WINNERS.map((w,i) => <Winner key={w.no} w={w} d={i*90} />)}
+            {winnersList.map((w,i) => <Winner key={w.no} w={w} d={i*90} />)}
             <button className={`${btn} mt-3`} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>{t.watch}</button>
           </section>
         )}
@@ -518,10 +612,10 @@ export default function Page() {
                 <h3 className="font-extrabold">🔔 Notifications</h3>
                 {['Draw alerts', 'Winner announcements', 'New car launches'].map((n, i) => <NotifRow key={n} label={n} init={i < 2} chip={chip} />)}
                 <h3 className="font-extrabold mt-5">♥ Favourites</h3>
-                <div className="text-[#b8ab8d] mt-2">{favs.size ? [...favs].map(i => <div key={i}>♥ {LOT[i].name}</div>) : 'No favourites yet — tap ♡ on a car.'}</div>
+                <div className="text-[#b8ab8d] mt-2">{favs.size ? [...favs].map(i => <div key={i}>♥ {(lots[i] || LOT[i]).name}</div>) : 'No favourites yet — tap ♡ on a car.'}</div>
                 <h3 className="font-extrabold mt-5">🎟 Your stats</h3>
                 <div className="text-[#b8ab8d] mt-2 leading-loose">Tickets owned: <b className="text-[#ffdf8a]">{tickets.length}</b><br />
-                  Total played (demo): <b className="text-[#ffdf8a]">ETB {fmt(tickets.reduce((s, x) => s + LOT[x.lot].price, 0))}</b></div>
+                  Total played (demo): <b className="text-[#ffdf8a]">ETB {fmt(tickets.reduce((s, x) => s + (lots[x.lot] || LOT[x.lot]).price, 0))}</b></div>
               </div>
             </div>
           </section>
