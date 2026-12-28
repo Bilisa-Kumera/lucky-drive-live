@@ -63,11 +63,12 @@ export const fetchMyTickets = () => get('/me/tickets', { query: { limit: 50 } })
 
 export function connectLiveEvents(onEvent) {
   if (!WS_URL) return () => {};
-  let ws, closed = false, retry;
+  let ws, closed = false, retry, delay = 5000;
   const open = () => {
     try { ws = new WebSocket(WS_URL); } catch (e) { return; }
+    ws.onopen = () => { delay = 5000; };
     ws.onmessage = ev => { try { onEvent(JSON.parse(ev.data)); } catch (e) {} };
-    ws.onclose = () => { if (!closed) retry = setTimeout(open, 5000); };
+    ws.onclose = () => { if (!closed) { retry = setTimeout(open, delay); delay = Math.min(60000, delay * 2); } };
     ws.onerror = () => { try { ws.close(); } catch (e) {} };
   };
   open();

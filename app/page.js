@@ -12,27 +12,16 @@ const CarLoading = () => (
 const World3D = dynamic(() => import('./World3D'), { ssr: false, loading: CarLoading });
 const MiniCar3D = dynamic(() => import('./MiniCar3D'), { ssr: false, loading: CarLoading });
 
-const LOT = [
-  { name: 'BYD ATTO 1', price: 3000, total: 4500, sold: 3510, part: 2847, tag: 'LIVE', spec: 'Electric city SUV · Cream', filter: 'none', color: '#e8e0cc', img: '/byd-atto1.png' },
-  { name: 'Dongfeng M-Hero', price: 7000, total: 3000, sold: 1740, part: 1312, tag: 'PREMIUM', spec: 'Luxury 4×4 · 1,000+ hp', filter: 'hue-rotate(18deg) saturate(1.15)', color: '#0c5c46' },
-  { name: 'BYD Sealion 06', price: 3500, total: 4000, sold: 2360, part: 1904, tag: 'NEW', spec: 'Electric SUV · Family size', filter: 'hue-rotate(-14deg) brightness(1.06)', color: '#14467c' },
-];
-const WINNERS = [
-  { n: 'Selam T.', c: 'Hawassa', car: 'BYD Qin Plus', no: 7319, ph: '0911482731', d: 'Yesterday' },
-  { n: 'Yonas M.', c: 'Dire Dawa', car: 'BYD Sealion 06', no: 2048, ph: '0922715204', d: '2 days ago' },
-  { n: 'Meron A.', c: 'Addis Ababa', car: 'Dongfeng M-Hero', no: 9156, ph: '0933908156', d: '3 days ago' },
-  { n: 'Chaltu B.', c: 'Adama', car: 'BYD Qin Plus', no: 4821, ph: '0944126821', d: 'Last week' },
-  { n: 'Dawit K.', c: 'Mekelle', car: 'BYD Sealion 06', no: 3377, ph: '0955640377', d: 'Last week' },
-];
-const PAY = [
-  { id: 'telebirr', s: 'Ethio telecom · instant', c: '#00a651', ic: 't' },
-  { id: 'CBE Birr', s: 'Commercial Bank of Ethiopia', c: '#7b2d8b', ic: 'C' },
-  { id: 'COOPay', s: 'Cooperative Bank of Oromia', c: '#e67e22', ic: 'Co' },
-];
+const STYLE = {
+  'BYD ATTO 1': { filter: 'none', color: '#e8e0cc', img: '/byd-atto1.png' },
+  'Dongfeng M-Hero': { filter: 'hue-rotate(18deg) saturate(1.15)', color: '#0c5c46', img: '/suv-hero.jpg' },
+  'BYD Sealion 06': { filter: 'hue-rotate(-14deg) brightness(1.06)', color: '#14467c', img: '/suv-hero.jpg' },
+};
+const EMPTY_LOT = { name: 'Loading…', price: 0, total: 0, sold: 0, part: 0, tag: '', spec: '', color: '#e8e0cc' };
 const T = {
-  en: { home: 'Home', buy: 'Buy', tickets: 'Tickets', winners: 'Winners', profile: 'Profile', win: 'Win', night: 'The Night.', sub: 'Pick your lucky numbers, pay in seconds, and watch your car being drawn live — verified, transparent, unforgettable.', buyBtn: '🎟 Buy Ticket — ETB 3,000', watch: '▶ Watch Live Draw', choose: 'Choose your car', pick: 'Pick Numbers →', sold: 'Sold', left: 'Remaining', players: 'Players', filled: 'Filled', back: 'Back', search: 'Search', quick: 'Quick Pick', all: 'All', avail: 'Available', pending: 'Pending', selected: 'Selected', total: 'Total', checkout: 'Checkout →', myTickets: 'My Tickets', find: 'Find', save: 'Save Profile' },
-  am: { home: 'መነሻ', buy: 'ግዛ', tickets: 'ትኬቶች', winners: 'አሸናፊዎች', profile: 'መገለጫ', win: 'ዛሬ', night: 'ሌሊት አሸንፍ።', sub: 'የእድል ቁጥሮችዎን ይምረጡ፣ በሰከንዶች ይክፈሉ፣ መኪናዎ በቀጥታ ሲወጣ ይመልከቱ።', buyBtn: '🎟 ትኬት ግዛ — ETB 3,000', watch: '▶ ቀጥታ እጣ ተመልከት', choose: 'መኪናዎን ይምረጡ', pick: 'ቁጥር ምረጥ →', sold: 'ተሽጧል', left: 'ቀሪ', players: 'ተጫዋቾች', filled: 'ተሞልቷል', back: 'ተመለስ', search: 'ፈልግ', quick: 'ፈጣን ምርጫ', all: 'ሁሉም', avail: 'ነጻ', pending: 'በመጠባበቅ', selected: 'ተመርጧል', total: 'ድምር', checkout: 'ክፍያ →', myTickets: 'ትኬቶቼ', find: 'ፈልግ', save: 'አስቀምጥ' },
-  om: { home: 'Mana', buy: 'Bitadhu', tickets: 'Tikeetii', winners: "Mo'attoota", profile: 'Piroofaayilii', win: "Har'a", night: "Galgala Mo'i.", sub: "Lakkoofsa carraa kee filadhu, sekondii keessatti kaffali, konkolaataan kee kallattiin yoo ba'u ilaali.", buyBtn: '🎟 Tikeetii Bitadhu — ETB 3,000', watch: '▶ Carraa Kallattii Ilaali', choose: 'Konkolaataa kee filadhu', pick: 'Lakkoofsa Filadhu →', sold: 'Gurgurame', left: 'Hafe', players: 'Taphattoota', filled: 'Guutame', back: "Deebi'i", search: 'Barbaadi', quick: 'Filannoo Ariifataa', all: 'Hunda', avail: 'Bilisa', pending: 'Eegaa jira', selected: 'Filatame', total: 'Waliigala', checkout: 'Kaffaltii →', myTickets: 'Tikeetii Koo', find: 'Barbaadi', save: "Olkaa'i" },
+  en: { home: 'Home', buy: 'Buy', tickets: 'Tickets', winners: 'Winners', profile: 'Profile', win: 'Win', night: 'The Night.', sub: 'Pick your lucky numbers and watch your car being drawn live.', buyBtn: '🎟 Buy Ticket', watch: '▶ Watch Live Draw', choose: 'Choose your car', pick: 'Pick Numbers →', sold: 'Sold', left: 'Remaining', players: 'Players', filled: 'Filled', back: 'Back', search: 'Search', quick: 'Quick Pick', all: 'All', avail: 'Available', pending: 'Pending', selected: 'Selected', total: 'Total', checkout: 'Checkout →', myTickets: 'My Tickets', find: 'Find', save: 'Save Profile' },
+  am: { home: 'መነሻ', buy: 'ግዛ', tickets: 'ትኬቶች', winners: 'አሸናፊዎች', profile: 'መገለጫ', win: 'ዛሬ', night: 'ሌሊት አሸንፍ።', sub: 'የእድል ቁጥሮችዎን ይምረጡ፣ በሰከንዶች ይክፈሉ፣ መኪናዎ በቀጥታ ሲወጣ ይመልከቱ።', buyBtn: '🎟 ትኬት ግዛ', watch: '▶ ቀጥታ እጣ ተመልከት', choose: 'መኪናዎን ይምረጡ', pick: 'ቁጥር ምረጥ →', sold: 'ተሽጧል', left: 'ቀሪ', players: 'ተጫዋቾች', filled: 'ተሞልቷል', back: 'ተመለስ', search: 'ፈልግ', quick: 'ፈጣን ምርጫ', all: 'ሁሉም', avail: 'ነጻ', pending: 'በመጠባበቅ', selected: 'ተመርጧል', total: 'ድምር', checkout: 'ክፍያ →', myTickets: 'ትኬቶቼ', find: 'ፈልግ', save: 'አስቀምጥ' },
+  om: { home: 'Mana', buy: 'Bitadhu', tickets: 'Tikeetii', winners: "Mo'attoota", profile: 'Piroofaayilii', win: "Har'a", night: "Galgala Mo'i.", sub: "Lakkoofsa carraa kee filadhu, sekondii keessatti kaffali, konkolaataan kee kallattiin yoo ba'u ilaali.", buyBtn: '🎟 Tikeetii Bitadhu', watch: '▶ Carraa Kallattii Ilaali', choose: 'Konkolaataa kee filadhu', pick: 'Lakkoofsa Filadhu →', sold: 'Gurgurame', left: 'Hafe', players: 'Taphattoota', filled: 'Guutame', back: "Deebi'i", search: 'Barbaadi', quick: 'Filannoo Ariifataa', all: 'Hunda', avail: 'Bilisa', pending: 'Eegaa jira', selected: 'Filatame', total: 'Waliigala', checkout: 'Kaffaltii →', myTickets: 'Tikeetii Koo', find: 'Barbaadi', save: "Olkaa'i" },
 };
 const fmt = n => n.toLocaleString('en-US');
 const pad = n => String(n).padStart(4, '0');
@@ -53,34 +42,38 @@ export default function Page() {
   const [step, setStep] = useState(1);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [pay, setPay] = useState('telebirr');
+  const [pay, setPay] = useState('');
   const [err, setErr] = useState('');
   const [tickets, setTickets] = useState([]);
   const [bought, setBought] = useState([]);
   const [favs, setFavs] = useState(new Set());
   const [toast, setToast] = useState('');
-  const [viewers, setViewers] = useState(12480);
-  const [soldLive, setSoldLive] = useState(3510);
-  const [cd, setCd] = useState(['02', '14', '36']);
+  const [viewers, setViewers] = useState(null);
+  const [soldLive, setSoldLive] = useState(0);
+  const [cd, setCd] = useState(['--', '--', '--']);
   const [draw, setDraw] = useState(null); // {no,title,sub,running}
   const [lookup, setLookup] = useState('');
   const [shown, setShown] = useState(null);
-  const [buyer, setBuyer] = useState(null);
-  const [lots, setLots] = useState(LOT);
-  const [winnersList, setWinnersList] = useState(WINNERS);
-  const [backend, setBackend] = useState(BACKEND_CONFIGURED ? 'connecting' : 'demo'); // demo|connecting|live|offline
+    const [lots, setLots] = useState([]);
+  const [winnersList, setWinnersList] = useState([]);
+  const [backend, setBackend] = useState('connecting'); // connecting|live|offline
+  const [config, setConfig] = useState(null);
+  const [boardErr, setBoardErr] = useState('');
   const [board, setBoard] = useState(null); // {lotteryId,sold:Set,pending:Set,mine:Set}
-  const [payMethods, setPayMethods] = useState(PAY);
+  const [payMethods, setPayMethods] = useState([]);
   const [txnRef, setTxnRef] = useState('');
   const [busy, setBusy] = useState(false);
   const live = backend === 'live';
   const t = T[lang];
-  const L = lots[cur] || lots[0];
+  const L = lots[cur] || lots[0] || EMPTY_LOT;
+  const demoMode = config?.app?.demoMode === true;
+  const paymentsOpen = live && !demoMode && payMethods.some(m => m.receiverAccount);
+  const featured = lots.find(x => x.isFeatured) || lots[0] || EMPTY_LOT;
   const toastRef = useRef(null);
 
   useEffect(() => {
     try {
-      setTickets(JSON.parse(localStorage.getItem('gce_tickets') || '[]'));
+      localStorage.removeItem('gce_tickets'); setTickets(JSON.parse(localStorage.getItem('gce_tickets_real') || '[]'));
       setFavs(new Set(JSON.parse(localStorage.getItem('gce_favs') || '[]')));
       const p = JSON.parse(localStorage.getItem('gce_profile') || '{}');
       if (p.name) setName(p.name); if (p.phone) setPhone(p.phone);
@@ -88,24 +81,21 @@ export default function Page() {
       const u = window.Telegram?.WebApp?.initDataUnsafe?.user;
       if (u && !p.name) setName([u.first_name, u.last_name].filter(Boolean).join(' '));
     } catch (e) {}
-    const tick = () => {
-      const now = new Date(), end = new Date(now); end.setHours(21, 0, 0, 0);
-      if (end < now) end.setDate(end.getDate() + 1);
-      let s = Math.floor((end - now) / 1000);
-      setCd([s / 3600, (s % 3600) / 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')));
-    };
-    tick(); const a = setInterval(tick, 1000);
-    const b = setInterval(() => {
-      if (!BACKEND_CONFIGURED) setViewers(v => Math.max(9000, v + Math.floor(Math.random() * 121) - 45));
-      if (!BACKEND_CONFIGURED && Math.random() < .4) setSoldLive(v => Math.min(4490, v + 1));
-    }, 2800);
-    const BUYERS=[['Hanna','Bole'],['Samuel','Hawassa'],['Rahel','CMC'],['Bereket','Adama'],['Marta','Kazanchis'],['Yared','Mekelle']];
-    let bi=0; const c=BACKEND_CONFIGURED?null:setInterval(()=>{const [n,city]=BUYERS[bi++%BUYERS.length]; setBuyer(`${n} from ${city} just bought #${pad(100+Math.floor(Math.random()*4300))}`); setTimeout(()=>setBuyer(null),3400);},7000);
-    return () => { clearInterval(a); clearInterval(b); if(c)clearInterval(c); };
+    return () => {};
   }, []);
 
   useEffect(() => {
-    if (!BACKEND_CONFIGURED) return;
+    const tick = () => {
+      const end = featured.drawAt ? new Date(featured.drawAt) : null;
+      if (!end || isNaN(end)) { setCd(['--','--','--']); return; }
+      let sec = Math.max(0, Math.floor((end - new Date()) / 1000));
+      setCd([sec / 3600, (sec % 3600) / 60, sec % 60].map(v => String(Math.floor(v)).padStart(2, '0')));
+    };
+    tick(); const a = setInterval(tick, 1000); return () => clearInterval(a);
+  }, [featured.drawAt]);
+
+  useEffect(() => {
+    if (!BACKEND_CONFIGURED) { setBackend('offline'); return; }
     let dead = false;
     (async () => {
       try {
@@ -115,28 +105,33 @@ export default function Page() {
         ]);
         if (dead) return;
         if (Array.isArray(apiLots) && apiLots.length) {
-          const mapped = apiLots.map((x, i) => {
-            const d = LOT.find(m => m.name.toLowerCase() === String(x.car?.name || x.title || '').toLowerCase()) || LOT[i % LOT.length];
-            return { ...d, id: x.id, name: x.car?.name || x.title || d.name,
-              price: Number(x.ticketPrice) || d.price, total: x.totalTickets || d.total,
-              sold: x.soldCount ?? d.sold, part: x.participantsCount ?? d.part,
-              tag: x.tag?.label || d.tag, spec: x.car?.spec || d.spec,
-              color: x.car?.paintColor || d.color, img: x.car?.imageUrl || d.img, drawAt: x.drawAt };
-          });
-          setLots(mapped); setSoldLive(mapped[0].sold);
+          const mapped = apiLots.map(x => {
+            const name = x.car?.name || x.title || 'Car';
+            const d = STYLE[name] || {};
+            return { id: x.id, name, status: x.status, isFeatured: !!x.isFeatured,
+              price: Number(x.ticketPrice) || 0, total: x.totalTickets || 0,
+              sold: x.soldCount ?? 0, part: x.participantsCount ?? 0,
+              tag: x.tag?.label || x.status || '', spec: x.car?.spec || '',
+              color: x.car?.paintColor || d.color || '#e8e0cc', img: x.car?.imageUrl || d.img,
+              drawAt: x.drawAt, salesCloseAt: x.salesCloseAt, streamUrl: x.streamUrl };
+          }).sort((a,b) => (b.isFeatured - a.isFeatured));
+          setLots(mapped); setSoldLive((mapped.find(x=>x.isFeatured)||mapped[0]).sold);
+        } else setBackend('offline');
+        const isDemo = config?.app?.demoMode === true;
+        setConfig(config || null);
+        // Seeded winners/viewers in demoMode are test data — never show them.
+        setWinnersList(!isDemo && Array.isArray(apiWinners) ? apiWinners.map(w => ({ n: w.name, c: w.city || '', car: w.carName, no: w.ticketNumber, ph: w.maskedPhone, d: w.wonAt ? new Date(w.wonAt).toLocaleDateString('en-GB') : '' })) : []);
+        setViewers(!isDemo && stats?.viewers ? stats.viewers : null);
+        if (config?.paymentMethods?.length) {
+          setPay(config.paymentMethods[0].id);
+          setPayMethods(config.paymentMethods.map(m => ({ id: m.id, label: m.name, s: m.subtitle || m.name, c: m.brandColor || '#b8860b', ic: m.iconText || (m.name || '?')[0], receiverAccount: m.receiverAccount || null })));
         }
-        if (Array.isArray(apiWinners) && apiWinners.length)
-          setWinnersList(apiWinners.map(w => ({ n: w.name, c: w.city || '', car: w.carName, no: w.ticketNumber, ph: w.maskedPhone, d: w.wonAt ? new Date(w.wonAt).toLocaleDateString('en-GB') : '' })));
-        if (stats?.viewers) setViewers(stats.viewers);
-        if (config?.paymentMethods?.length)
-          setPay(config.paymentMethods[0].id); setPayMethods(config.paymentMethods.map(m => ({ id: m.id, label: m.name, s: m.subtitle || m.name, c: m.brandColor || '#b8860b', ic: m.iconText || (m.name || '?')[0] })));
         setBackend('live');
       } catch (e) { if (!dead) setBackend('offline'); }
     })();
     const off = connectLiveEvents(msg => {
       const d = msg?.data || {};
       if (msg?.event === 'stats.live') {
-        if (d.viewers) setViewers(d.viewers);
         if (d.featured) setLots(ls => ls.map(x => x.id === d.featured.lotteryId ? { ...x, sold: d.featured.soldCount ?? x.sold, part: d.featured.participantsCount ?? x.part } : x));
       }
       if (msg?.event === 'lottery.sales.updated')
@@ -148,11 +143,25 @@ export default function Page() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { if (lots[0]) setSoldLive(lots[0].sold); }, [lots]);
+  // Keep real counters fresh even if WebSocket drops.
+  useEffect(() => {
+    if (!live) return;
+    const a = setInterval(async () => {
+      try {
+        const [apiLots, stats] = await Promise.all([fetchLotteries(lang), fetchLiveStats().catch(() => null)]);
+        if (Array.isArray(apiLots) && apiLots.length)
+          setLots(ls => ls.map(x => { const u = apiLots.find(y => y.id === x.id); return u ? { ...x, sold: u.soldCount ?? x.sold, part: u.participantsCount ?? x.part, status: u.status, drawAt: u.drawAt, streamUrl: u.streamUrl } : x; }));
+        if (!demoMode && stats?.viewers) setViewers(stats.viewers);
+      } catch (e) {}
+    }, 30000);
+    return () => clearInterval(a);
+  }, [live, demoMode, lang]);
   useEffect(() => {
     if (!live || !L?.id || screen !== 'detail') return;
     let dead = false;
+    setBoardErr('');
     fetchBoard(L.id).then(b => { if (!dead && b) setBoard({ lotteryId: L.id, sold: new Set(b.sold || []), pending: new Set(b.pending || []), mine: new Set(b.mine || []) }); })
-      .catch(() => { if (!dead) setBoard(null); });
+      .catch(e => { if (!dead) { setBoard(null); setBoardErr(e.message || 'Could not load the number board.'); } });
     return () => { dead = true; };
   }, [live, screen, cur]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -162,9 +171,7 @@ export default function Page() {
     if (tickets.some(x => x.lot === lot && x.no === n)) return 'mine';
     if (live && board && board.lotteryId === lots[lot]?.id)
       return board.mine.has(n) ? 'mine' : board.sold.has(n) ? 'sold' : board.pending.has(n) ? 'pending' : 'available';
-    let h = (n * 2654435761 + lot * 40503) >>> 0; h ^= h >> 13;
-    const pct = lots[lot].sold / lots[lot].total * 100, r = h % 100;
-    return r < pct - 4 ? 'sold' : r < pct + 3 ? 'pending' : 'available';
+    return 'available'; // board not loaded yet — picker is disabled until real board arrives
   }
   const list = useMemo(() => {
     const out = [];
@@ -179,16 +186,11 @@ export default function Page() {
   function openDetail(i) { setCur(i); setSel(new Set()); setPage(0); setFilter('all'); setQty(1); go('detail'); }
   function toggleNum(n) { setSel(s => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; }); }
   async function quickPick() {
-    if (live && L.id) {
-      try { const r = await fetchQuickPick(L.id, qty, [...sel]);
-        if (r?.numbers?.length) { setSel(s => new Set([...s, ...r.numbers])); showToast(`🎲 ${r.numbers.length} lucky numbers picked`); return; }
-      } catch (e) { showToast(e.message || 'Quick Pick failed'); }
-    }
-    const avail = [];
-    for (let n = 1; n <= L.total; n++) if (stateOf(cur, n) === 'available' && !sel.has(n)) avail.push(n);
-    const x = new Set(sel);
-    for (let k = 0; k < qty && avail.length; k++) x.add(avail.splice(Math.floor(Math.random() * avail.length), 1)[0]);
-    setSel(x); showToast(`🎲 ${qty} lucky number${qty > 1 ? 's' : ''} picked`);
+    if (!live || !L.id) return showToast('Number board is still loading — try again in a moment.');
+    try { const r = await fetchQuickPick(L.id, qty, [...sel]);
+      if (r?.numbers?.length) { setSel(s => new Set([...s, ...r.numbers])); showToast(`🎲 ${r.numbers.length} lucky numbers picked`); }
+      else showToast('No available numbers returned.');
+    } catch (e) { showToast(e.message || 'Quick Pick failed'); }
   }
   function searchNum() {
     const v = parseInt(search, 10);
@@ -212,52 +214,27 @@ export default function Page() {
     }
   }
   async function placeOrder() {
-    if (live && L.id) {
-      if (!txnRef.trim()) { setErr('Enter the payment transaction reference.'); setStep(2); return; }
-      setBusy(true); setErr('');
-      try {
-        const order = await createOrder(L.id, selArr, { fullName: name, phone });
-        const paid = await submitPayment(order, pay, txnRef.trim());
-        const date = new Date().toLocaleDateString('en-GB');
-        const apiTickets = paid?.order?.tickets || paid?.tickets || order.tickets || [];
-        const b = (apiTickets.length ? apiTickets.map(x => x.ticketNumber) : selArr)
-          .map(no => ({ lot: cur, no, name, phone, pay, date }));
-        const all = [...b, ...tickets];
-        setTickets(all); setBought(b); setStep(4);
-        localStorage.setItem('gce_tickets', JSON.stringify(all));
-        localStorage.setItem('gce_profile', JSON.stringify({ name, phone }));
-        setSel(new Set()); confetti(); showToast('🎉 Tickets confirmed!');
-      } catch (e) { setErr(e.message || 'Order failed — please retry.'); showToast('⚠ ' + (e.message || 'Order failed')); }
-      finally { setBusy(false); }
-      return;
-    }
-    const date = new Date().toLocaleDateString('en-GB');
-    const b = selArr.map(no => ({ lot: cur, no, name, phone, pay, date }));
-    const all = [...b, ...tickets];
-    setTickets(all); setBought(b); setStep(4);
-    localStorage.setItem('gce_tickets', JSON.stringify(all));
-    localStorage.setItem('gce_profile', JSON.stringify({ name, phone }));
-    setSel(new Set()); confetti(); showToast('🎉 Tickets confirmed!');
+    if (!paymentsOpen) { setErr('Payments are not open yet. Ticket sales will open once payment accounts are set up.'); return; }
+    if (!txnRef.trim()) { setErr('Enter the payment transaction reference.'); setStep(2); return; }
+    setBusy(true); setErr('');
+    try {
+      const order = await createOrder(L.id, selArr, { fullName: name, phone });
+      const paid = await submitPayment(order, pay, txnRef.trim());
+      const date = new Date().toLocaleDateString('en-GB');
+      const apiTickets = paid?.order?.tickets || paid?.tickets || order.tickets || [];
+      const b = (apiTickets.length ? apiTickets.map(x => x.ticketNumber) : selArr)
+        .map(no => ({ lot: cur, no, name, phone, pay: (payMethods.find(m=>m.id===pay)||{}).label || pay, date }));
+      const all = [...b, ...tickets];
+      setTickets(all); setBought(b); setStep(4);
+      localStorage.setItem('gce_tickets_real', JSON.stringify(all));
+      localStorage.setItem('gce_profile', JSON.stringify({ name, phone }));
+      setSel(new Set()); confetti(); showToast('🎉 Tickets confirmed!');
+    } catch (e) { setErr(e.message || 'Order failed — please retry.'); showToast('⚠ ' + (e.message || 'Order failed')); }
+    finally { setBusy(false); }
   }
-  function runDraw() {
-    if (draw?.running) return;
-    const mine = tickets.filter(x => x.lot === 0).map(x => x.no);
-    const win = mine.length && Math.random() < .35 ? mine[0] : 4821;
-    const target = pad(win); let locked = 0;
-    setDraw({ no: '····', title: 'Drawing…', sub: 'Good luck to all 2,847 players 🍀', running: true });
-    const iv = setInterval(() => {
-      let s = ''; for (let i = 0; i < 4; i++) s += i < locked ? target[i] : Math.floor(Math.random() * 10);
-      setDraw(d => ({ ...d, no: s }));
-    }, 70);
-    const lock = setInterval(() => {
-      locked++;
-      if (locked >= 4) {
-        clearInterval(iv); clearInterval(lock);
-        const isMine = mine.includes(win);
-        setDraw({ no: target, running: false, title: isMine ? '🎉 YOU WIN!' : '🏆 WINNER #' + target, sub: isMine ? 'Your ticket won the BYD ATTO 1! We will call you to verify.' : 'Chaltu B. · Adama · verified by phone + ID · phone masked' });
-        confetti(120);
-      }
-    }, 850);
+  function openDrawInfo() {
+    const when = featured.drawAt ? new Date(featured.drawAt).toLocaleString('en-GB', { timeZone: 'Africa/Addis_Ababa', dateStyle: 'medium', timeStyle: 'short' }) + ' EAT' : 'the scheduled draw time';
+    setDraw({ no: '····', title: 'Live Draw', sub: featured.streamUrl ? 'The live stream is open.' : `The draw for ${featured.name} is at ${when}. The winning number will appear here after the official draw.`, running: false });
   }
 
   const btn = 'min-h-[56px] touch-manipulation bg-gradient-to-br from-[#ffe89a] via-[#f5c542] to-[#c9930a] text-[#1c1300] font-black px-6 py-4 rounded-2xl shadow-[0_12px_34px_rgba(245,197,66,.28)] transition hover:-translate-y-0.5 active:scale-[.98] disabled:opacity-40 disabled:translate-y-0';
@@ -276,10 +253,10 @@ export default function Page() {
   const TicketCard = ({ x }) => (
     <div className="bg-gradient-to-br from-[#ffe89a] via-[#e6b51f] to-[#b8860b] text-[#211600] rounded-3xl p-5 mb-3 relative overflow-hidden">
       <div className="flex justify-between gap-3">
-        <div><small className="font-extrabold opacity-75">GECH CAR EQUB · {(lots[x.lot] || LOT[x.lot] || {}).name.toUpperCase()}</small>
+        <div><small className="font-extrabold opacity-75">GECH CAR EQUB · {(lots[x.lot] || EMPTY_LOT).name.toUpperCase()}</small>
           <div className="text-4xl font-black tracking-wider">#{pad(x.no)}</div>
           <small className="font-bold">{x.name} · {mask(x.phone)} · {x.pay} · {x.date}</small><br />
-          <small className="font-bold">Draw tonight 9:00 PM EAT · GOOD LUCK 🍀</small></div>
+          <small className="font-bold">GOOD LUCK 🍀</small></div>
         <div className="w-[74px] h-[74px] bg-white rounded-[10px] grid grid-cols-7 p-1.5 gap-[2px] shrink-0">
           {Array.from({ length: 49 }, (_, i) => <i key={i} className="bg-[#111] rounded-[1px]" style={{ opacity: ((x.no * (i + 7)) % 5) < 3 ? 1 : 0 }} />)}
         </div>
@@ -297,7 +274,7 @@ export default function Page() {
 
   return (
     <div className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(245,197,66,.14),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(80,120,255,.10),transparent 60%),#050505' }}>
-      <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">{live ? '● LIVE — Connected to GECH backend · Real tickets' : backend === 'connecting' ? '◐ Connecting to GECH backend…' : backend === 'offline' ? '⚠ BACKEND OFFLINE — Showing demo data, no real payment' : '★ DEMO SHOWCASE — NO REAL PAYMENT · Backend not configured, tickets simulated ★'}</div>
+      <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">{live ? (paymentsOpen ? '● LIVE — Ticket sales open' : '● LIVE — Ticket sales opening soon') : backend === 'connecting' ? '◐ Connecting…' : '⚠ Connection problem — please refresh'}</div>
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-[rgba(245,197,66,.22)]">
         <div className="max-w-[1240px] mx-auto px-4 py-3 flex items-center gap-3.5 relative z-[2]">
           <button onClick={() => go('home')} className="text-left">
@@ -310,9 +287,7 @@ export default function Page() {
             ))}
           </nav>
           <div className="flex-1" />
-          <div className="hidden md:flex items-center gap-2 border border-red-400/50 text-red-200 px-3 py-1.5 rounded-full text-xs font-extrabold">
-            <span className="w-2 h-2 rounded-full bg-red-500" style={{ animation: 'pulseDot 1.2s infinite' }} />{fmt(viewers)} watching
-          </div>
+          {viewers != null && <div className="hidden md:flex items-center gap-2 border border-red-400/50 text-red-200 px-3 py-1.5 rounded-full text-xs font-extrabold"><span className="w-2 h-2 rounded-full bg-red-500" style={{ animation: 'pulseDot 1.2s infinite' }} />{fmt(viewers)} watching</div>}
           <div className="flex bg-[#1a160e] border border-[rgba(245,197,66,.22)] rounded-full p-[3px]">
             {[['en', 'EN'], ['am', 'አማ'], ['om', 'OM']].map(([l, label]) => (
               <button key={l} onClick={() => { setLang(l); showToast(l === 'am' ? 'አማርኛ ተመርጧል ✓' : l === 'om' ? 'Afaan Oromoo filatame ✓' : 'English selected ✓'); }}
@@ -331,7 +306,7 @@ export default function Page() {
                 <World3D />
                 {/* Huge playful typography overlay */}
                 <div className="absolute inset-x-0 top-0 z-[6] px-4 pt-3 md:pt-6 pb-8 text-center md:text-left md:pl-10 pointer-events-none bg-gradient-to-b from-black/85 via-black/55 to-transparent">
-                  <span className="sticker inline-block bg-transparent border border-white/30 text-white/80 font-mono tracking-[.3em] text-[10px] md:text-[11px] px-4 py-2 rounded-full">● LIVE DRAW · TONIGHT 9:00 PM EAT · BOLE, ADDIS ABABA</span>
+                  <span className="sticker inline-block bg-transparent border border-white/30 text-white/80 font-mono tracking-[.3em] text-[10px] md:text-[11px] px-4 py-2 rounded-full">● LIVE DRAW · BOLE, ADDIS ABABA</span>
                   <h1 className="playful uppercase leading-[.82] mt-3 text-white" style={{fontSize:'clamp(40px,8vw,104px)',letterSpacing:'-.03em',textShadow:'0 0 60px rgba(245,197,66,.25)'}}>
                     {t.win} <span className="foil-dark">{t.night}</span>
                   </h1>
@@ -348,15 +323,15 @@ export default function Page() {
                       </div>
                     ))}
                     <div className="hidden sm:grid w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] place-items-center bg-[#2b2118] shadow-xl text-center rotate-3">
-                      <div><b className="playful text-[15px] text-[#ffd166] block leading-tight">BYD<br/>ATTO 1</b><span className="text-[9px] tracking-widest text-white/70 font-black">ETB 3,000</span></div>
+                      <div><b className="playful text-[13px] text-[#ffd166] block leading-tight px-1">{featured.name}</b><span className="text-[9px] tracking-widest text-white/70 font-black">{featured.price ? 'ETB ' + fmt(featured.price) : ''}</span></div>
                     </div>
                   </div>
                   <div className="flex gap-2 w-full justify-center">
-                    <button className={`${btn} playful flex-1 !text-[15px] md:!text-[17px] !px-3 !py-3.5 !rounded-full shadow-[0_8px_0_rgba(122,90,0,.55)] active:translate-y-1.5 active:shadow-none`} onClick={() => openDetail(0)}>{t.buyBtn}</button>
-                    <button className={`${ghost} playful !rounded-full !px-3.5 !py-3.5 text-sm whitespace-nowrap`} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>{t.watch}</button>
+                    <button className={`${btn} playful flex-1 !text-[15px] md:!text-[17px] !px-3 !py-3.5 !rounded-full shadow-[0_8px_0_rgba(122,90,0,.55)] active:translate-y-1.5 active:shadow-none`} onClick={() => openDetail(0)} disabled={!lots.length}>{t.buyBtn}{featured.price ? ` — ETB ${fmt(featured.price)}` : ''}</button>
+                    <button className={`${ghost} playful !rounded-full !px-3.5 !py-3.5 text-sm whitespace-nowrap`} onClick={openDrawInfo}>{t.watch}</button>
                   </div>
                   <div className="hidden md:flex flex-wrap gap-2 justify-center">
-                    {['🔴 LIVE now','✓ Verified draw','telebirr · CBE Birr · COOPay','📩 Ticket by SMS','18+'].map((b,i) => (
+                    {['🔴 LIVE now','✓ Official draw','telebirr · CBE Birr · COOPay','📩 Ticket confirmation','18+'].map((b,i) => (
                       <span key={b} className="sticker bg-black/50 backdrop-blur border border-white/15 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-widest text-white/70" style={{transform:`rotate(${i%2?1.5:-1.5}deg)`,animationDelay:(i*140)+'ms'}}>{b}</span>
                     ))}
                   </div>
@@ -364,25 +339,26 @@ export default function Page() {
               </div>
             </div>
             <div className="grid grid-cols-4 gap-2.5 my-5">
-              {[[soldLive, t.sold, ''], [Math.max(0, (lots[0]?.total || 4500) - soldLive), t.left, ''], [lots[0]?.part || 2847, t.players, ''], [Math.round(soldLive / (lots[0]?.total || 4500) * 100), t.filled, '%']].map(([v, k, suf],i) => (
+              {[[soldLive, t.sold, ''], [Math.max(0, (lots[0]?.total || 0) - soldLive), t.left, ''], [lots[0]?.part || 0, t.players, ''], [lots[0]?.total ? Math.round(soldLive / lots[0].total * 100) : 0, t.filled, '%']].map(([v, k, suf],i) => (
                 <div key={k} className="stagger bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-2xl p-3 md:p-4 text-center" style={{animationDelay:(i*90)+"ms"}}>
                   <b className="text-[clamp(17px,4.5vw,30px)] text-[#ffdf8a] block tabular-nums"><CountUp to={v} suffix={suf}/></b><span className="text-[11px] tracking-[.14em] text-[#b8ab8d] font-extrabold uppercase">{k}</span></div>
               ))}
             </div>
             <div className="h-[13px] bg-[#26200f] rounded-full overflow-hidden border border-[rgba(245,197,66,.22)]">
-              <i className="bar-anim block h-full bg-gradient-to-r from-[#b8860b] via-[#f5c542] to-[#fff0b3] rounded-full transition-all duration-1000" style={{ width: (soldLive / (lots[0]?.total || 4500) * 100) + '%' }} />
+              <i className="bar-anim block h-full bg-gradient-to-r from-[#b8860b] via-[#f5c542] to-[#fff0b3] rounded-full transition-all duration-1000" style={{ width: (lots[0]?.total ? soldLive / lots[0].total * 100 : 0) + '%' }} />
             </div>
-            <div className="overflow-hidden border-y border-[rgba(245,197,66,.22)] py-3 my-7 bg-[rgba(245,197,66,.05)]">
+            {winnersList.length > 0 && <div className="overflow-hidden border-y border-[rgba(245,197,66,.22)] py-3 my-7 bg-[rgba(245,197,66,.05)]">
               <div className="flex gap-9 whitespace-nowrap w-max font-extrabold text-[#e9dcbc]" style={{ animation: 'mq 26s linear infinite' }}>
                 {[0, 1].map(x => <span key={x}>{winnersList.map(w => `🏆 ${w.n} (${w.c}) won ${w.car} · #${pad(w.no)}   ✦   `).join('')}</span>)}
               </div>
-            </div>
+            </div>}
             <section className="py-6">
               <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">ACTIVE LOTTERIES</p>
               <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black">{t.choose}</h2>
               <p className="text-[#b8ab8d] my-2 mb-5">Every draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.</p>
+              {!lots.length && <div className={`${panel} text-center`}>{backend === 'offline' ? 'Could not load lotteries. Please refresh.' : 'Loading lotteries…'}</div>}
               <div className="swipe-row md:grid md:grid-cols-3 gap-4">
-                {lots.map((x, i) => { const pct = Math.round(x.sold / x.total * 100); return (
+                {lots.map((x, i) => { const pct = x.total ? Math.round(x.sold / x.total * 100) : 0; return (
                   <article key={x.name} style={{animationDelay:(i*130)+"ms"}} className="stagger snap-card bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl overflow-hidden transition hover:-translate-y-1 hover:border-[rgba(245,197,66,.55)]">
                     <div className="h-[210px] relative overflow-hidden" style={{ background: 'radial-gradient(340px 180px at 50% 82%,rgba(245,197,66,.25),transparent 65%),linear-gradient(180deg,#1a1409,#070604 75%)' }}>
                       <MiniCar3D color={x.color} label={x.name} speed={0.8 + i * 0.35} />
@@ -395,7 +371,7 @@ export default function Page() {
                       <p className="text-[#b8ab8d] text-[13px] mt-0.5">{x.spec}</p>
                       <div className="flex justify-between text-[#b8ab8d] text-[13px] my-2.5"><span>🎟 <b className="text-[#ffdf8a]">ETB {fmt(x.price)}</b></span><span>{fmt(x.sold)} / {fmt(x.total)} sold</span><b className="text-[#ffdf8a]">{pct}%</b></div>
                       <div className="h-[13px] bg-[#26200f] rounded-full overflow-hidden"><i className="block h-full bg-gradient-to-r from-[#b8860b] to-[#fff0b3]" style={{ width: pct + '%' }} /></div>
-                      <div className="flex justify-between text-[#b8ab8d] text-[13px] my-2.5"><span>👥 {fmt(x.part)} players</span><span>🕘 Tonight 9:00 PM</span></div>
+                      <div className="flex justify-between text-[#b8ab8d] text-[13px] my-2.5"><span>👥 {fmt(x.part)} players</span><span>🕘 {x.drawAt ? new Date(x.drawAt).toLocaleString('en-GB',{timeZone:'Africa/Addis_Ababa',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) + ' EAT' : ''}</span></div>
                       <button className={`${btn} w-full`} onClick={() => openDetail(i)}>{t.pick}</button></div>
                   </article>); })}
               </div>
@@ -405,8 +381,8 @@ export default function Page() {
               <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black mb-5">Three steps to the keys</h2>
               <div className="grid md:grid-cols-3 gap-3">
                 {[['01', 'Pick lucky numbers', 'Choose from the live number board, search your favourite, or let Quick Pick surprise you.'],
-                  ['02', 'Pay in seconds', 'telebirr, CBE Birr or COOPay. Your ticket arrives instantly by SMS and in My Tickets.'],
-                  ['03', 'Watch it live', 'The draw happens live at 9:00 PM EAT with independent audit. Winner announced on the spot.']].map(([n, h, p],i) => (
+                  ['02', 'Pay in seconds', 'telebirr, CBE Birr or COOPay. Your ticket is confirmed here and saved in My Tickets.'],
+                  ['03', 'Watch it live', 'The draw happens live at the scheduled time. Winner announced on the spot.']].map(([n, h, p],i) => (
                   <div key={n} style={{animationDelay:(i*120)+'ms'}} className="stagger p-5 border border-[rgba(245,197,66,.22)] rounded-3xl bg-white/[.03]">
                     <b className="text-4xl block text-transparent" style={{ WebkitTextStroke: '1.5px #f5c542' }}>{n}</b>
                     <h3 className="font-extrabold mt-2">{h}</h3><p className="text-[#b8ab8d] leading-relaxed mt-1.5">{p}</p></div>
@@ -416,8 +392,8 @@ export default function Page() {
             <section className="py-6">
               <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🏆 RECENT WINNERS</p>
               <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black mb-4">They drive tonight</h2>
-              {winnersList.slice(0, 3).map((w,i) => <Winner key={w.no} w={w} d={i*110} />)}
-              <button className={`${ghost} mt-2`} onClick={() => go('winners')}>See all winners →</button>
+              {winnersList.length ? winnersList.slice(0, 3).map((w,i) => <Winner key={w.no} w={w} d={i*110} />) : <div className={`${panel} text-center text-[#b8ab8d]`}>No winners yet — the first winner will appear here after the official draw.</div>}
+              {winnersList.length > 0 && <button className={`${ghost} mt-2`} onClick={() => go('winners')}>See all winners →</button>}
             </section>
           </section>
         )}
@@ -431,12 +407,12 @@ export default function Page() {
                   <MiniCar3D key={L.name} color={L.color} label={L.name} interactive speed={1} />
                   <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
                   <div className="absolute top-3 right-3 z-[4] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-3.5 py-2.5 font-black shadow-xl">🎟 ETB {fmt(L.price)}</div>
-                  <div className="absolute z-[4] inset-x-0 bottom-0 bg-black/88 backdrop-blur px-5 py-3.5 border-t border-white/10"><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">● LIVE · TONIGHT 9:00 PM EAT</p>
+                  <div className="absolute z-[4] inset-x-0 bottom-0 bg-black/88 backdrop-blur px-5 py-3.5 border-t border-white/10"><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">● LIVE DRAW</p>
                     <h2 className="text-[clamp(26px,5vw,44px)] font-extrabold">{L.name}</h2>
                     <p className="text-[#b8ab8d] text-sm">{L.spec} · <b className="text-[#ffdf8a]">ETB {fmt(L.price)}</b> / ticket · {fmt(L.total)} tickets</p></div>
                 </div>
                 <div className="grid grid-cols-3 gap-2.5 my-4">
-                  {[[fmt(L.sold), t.sold], [fmt(L.total - L.sold), t.left], [Math.round(L.sold / L.total * 100) + '%', t.filled]].map(([v, k]) => (
+                  {[[fmt(L.sold), t.sold], [fmt(L.total - L.sold), t.left], [(L.total ? Math.round(L.sold / L.total * 100) : 0) + '%', t.filled]].map(([v, k]) => (
                     <div key={k} className="bg-[#14110b] border border-[rgba(245,197,66,.22)] rounded-2xl p-4 text-center"><b className="text-2xl text-[#ffdf8a] block">{v}</b><span className="text-[11px] tracking-widest text-[#b8ab8d] font-extrabold uppercase">{k}</span></div>
                   ))}
                 </div>
@@ -448,7 +424,7 @@ export default function Page() {
                     ))}
                   </div>
                   <div className="flex gap-2 flex-wrap">
-                    <input value={search} onChange={e => setSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && searchNum()} inputMode="numeric" placeholder="🔎 4821" className={`${inp} flex-1 min-w-[130px] !w-auto`} />
+                    <input value={search} onChange={e => setSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && searchNum()} inputMode="numeric" placeholder="🔎 Number" className={`${inp} flex-1 min-w-[130px] !w-auto`} />
                     <button className={`${ghost} !px-4 !py-3 text-sm`} onClick={searchNum}>{t.search}</button>
                     <button className={`${ghost} !px-4 !py-3 text-sm`} onClick={quickPick}>🎲 {t.quick}</button>
                     <button className={`${ghost} !px-4 !py-3 text-sm`} onClick={() => setSel(new Set())}>Clear</button>
@@ -458,8 +434,9 @@ export default function Page() {
                       <button key={f} className={chip(filter === f)} onClick={() => { setFilter(f); setPage(0); }}>{label}</button>
                     ))}
                   </div>
+                  {live && !board && <p className="text-[#b8ab8d] text-sm mt-3">{boardErr || 'Loading live number board…'}</p>}
                   <div key={page+filter+cur} className="grid-in grid grid-cols-5 md:grid-cols-10 gap-[7px] mt-4">
-                    {slice.map(n => { const st = stateOf(cur, n); const dis = ['sold', 'pending', 'mine'].includes(st); return (
+                    {slice.map(n => { const st = stateOf(cur, n); const dis = !board || ['sold', 'pending', 'mine'].includes(st); return (
                       <button key={n} disabled={dis} onClick={() => toggleNum(n)}
                         className={`tile min-h-[48px] rounded-[11px] py-3 px-0.5 font-extrabold text-[13px] border transition active:scale-90 hover:-translate-y-px ${sel.has(n) ? 'tile-pop ' : ''}${sel.has(n) ? 'bg-gradient-to-br from-[#ffe89a] to-[#b8860b] text-[#1c1300] border-[#ffe89a] shadow-[0_6px_18px_rgba(245,197,66,.35)]' :
                           st === 'sold' ? 'bg-[#2a1414] text-[#8a5a5a] line-through border-transparent cursor-not-allowed' :
@@ -488,7 +465,7 @@ export default function Page() {
                 <div className="mt-3"><Summary /></div>
                 <button className={`${btn} w-full mt-3`} disabled={!selArr.length} onClick={() => { setStep(1); setErr(''); go('checkout'); }}>Continue to Checkout →</button>
                 <button className={`${ghost} w-full mt-2.5`} onClick={share}>↗ Share with friends</button>
-                <p className="text-[#b8ab8d] text-xs leading-relaxed mt-3.5">✓ Independent draw audit · Winner verified by phone + ID · 18+ only · Demo — no real payment</p>
+                <p className="text-[#b8ab8d] text-xs leading-relaxed mt-3.5">Winner verified by phone + ID · 18+ only</p>
               </aside>
             </div>
             {selArr.length > 0 && (
@@ -511,34 +488,35 @@ export default function Page() {
               <div key={step} className={`${panel} step-in`}>
                 {step === 1 && (<div><h3 className="font-extrabold text-lg">Who is playing?</h3>
                   <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Full name</label>
-                  <input className={inp} value={name} onChange={e => setName(e.target.value)} placeholder="Abebe Kebede" autoComplete="name" />
+                  <input className={inp} value={name} onChange={e => setName(e.target.value)} placeholder="Full name" autoComplete="name" />
                   <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Phone (ticket by SMS)</label>
-                  <input className={inp} value={phone} onChange={e => setPhone(e.target.value)} placeholder="0911 234 567" inputMode="tel" autoComplete="tel" />
+                  <input className={inp} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+251 9XX XXX XXX" inputMode="tel" autoComplete="tel" />
                   <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div>
                   <button className={`${btn} w-full`} onClick={() => {
                     if (name.trim().length < 3) return setErr('Please enter your full name.');
-                    if (!validPhone(phone)) return setErr('Enter a valid Ethiopian phone, e.g. 0911 234 567.');
+                    if (!validPhone(phone)) return setErr('Enter a valid Ethiopian phone number.');
                     setErr(''); setStep(2);
                   }}>Continue to Payment →</button></div>)}
                 {step === 2 && (<div><h3 className="font-extrabold text-lg">Pay with</h3>
+                  {!paymentsOpen && <p className="text-[#ffdf8a] text-sm mt-3">Ticket sales are not open yet — payment accounts are being set up. You can pick numbers, but checkout opens once payments are ready.</p>}
                   <div className="grid gap-2.5 mt-3">{payMethods.map(p => (
                     <button key={p.id} onClick={() => setPay(p.id)} className={`flex gap-3.5 items-center text-left w-full p-4 rounded-2xl border ${pay === p.id ? 'border-[#f5c542] bg-[#241b08]' : 'bg-[#17130c] border-[rgba(245,197,66,.22)]'}`}>
                       <span className="w-[46px] h-[46px] rounded-xl grid place-items-center font-black text-white shrink-0" style={{ background: p.c }}>{p.ic}</span>
-                      <span><b>{p.label || p.id}</b><small className="block text-[#b8ab8d]">{p.s}</small></span>
+                      <span><b>{p.label || p.id}</b><small className="block text-[#b8ab8d]">{p.receiverAccount ? `Pay to: ${p.receiverAccount}` : p.s}</small></span>
                       <span className="ml-auto text-[#ffdf8a] font-black">{pay === p.id ? '●' : '○'}</span></button>
                   ))}</div>
-                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">{live ? 'Transaction reference (from your payment SMS)' : 'Transaction reference (demo — any text)'}</label>
-                  <input className={inp} value={txnRef} onChange={e => setTxnRef(e.target.value)} placeholder="e.g. DLP34EVCYX" />
-                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div><button className={`${btn} w-full mt-4`} onClick={() => { if (live && !txnRef.trim()) return setErr('Enter the payment transaction reference.'); setErr(''); setStep(3); }}>Review & Confirm →</button></div>)}
+                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Transaction reference (from your payment confirmation)</label>
+                  <input className={inp} value={txnRef} onChange={e => setTxnRef(e.target.value)} placeholder="Transaction reference" />
+                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div><button className={`${btn} w-full mt-4`} onClick={() => { if (paymentsOpen && !txnRef.trim()) return setErr('Enter the payment transaction reference.'); setErr(''); setStep(3); }}>Review & Confirm →</button></div>)}
                 {step === 3 && (<div><h3 className="font-extrabold text-lg">✅ Almost yours</h3>
                   <div className="my-2.5"><Summary />
                     {[['Player', name], ['Phone', mask(phone)], ['Pay with', pay]].map(([k, v]) => (
                       <div key={k} className="flex justify-between py-3 border-b border-dashed border-[rgba(245,197,66,.18)] text-[#b8ab8d]"><span>{k}</span><b className="text-[#fff8e7]">{v}</b></div>
                     ))}</div>
-                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div><button className={`${btn} w-full`} disabled={busy} onClick={placeOrder}>{busy ? 'Processing…' : 'Confirm & Get My Tickets 🎟'}</button>
-                  <p className="text-[#b8ab8d] text-xs mt-3 leading-relaxed">{live ? 'Your numbers are reserved on order; tickets issue after payment verification.' : 'Demo payment — no money moves. Connect the backend (NEXT_PUBLIC_API_URL) for real orders.'}</p></div>)}
+                  <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div><button className={`${btn} w-full`} disabled={busy || !paymentsOpen} onClick={placeOrder}>{busy ? 'Processing…' : paymentsOpen ? 'Confirm & Get My Tickets 🎟' : 'Sales Opening Soon'}</button>
+                  <p className="text-[#b8ab8d] text-xs mt-3 leading-relaxed">{paymentsOpen ? 'Your numbers are reserved on order; tickets issue after payment verification.' : 'Checkout will open once payment accounts are set up.'}</p></div>)}
                 {step === 4 && (<div><h3 className="text-[28px] font-black">🎉 You&apos;re in!</h3>
-                  <p className="text-[#b8ab8d] my-2 mb-4">Tickets saved here and (in production) sent by SMS. Good luck tonight!</p>
+                  <p className="text-[#b8ab8d] my-2 mb-4">Tickets saved here. Good luck!</p>
                   {bought.map(x => <TicketCard key={x.no} x={x} />)}
                   <div className="flex gap-2.5 flex-wrap mt-2"><button className={btn} onClick={() => { setShown(null); go('tickets'); }}>View My Tickets</button>
                   <button className={ghost} onClick={share}>↗ Share</button></div></div>)}
@@ -555,7 +533,7 @@ export default function Page() {
             <div className={`${panel} my-4`}>
               <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mb-2">Find tickets by phone</label>
               <div className="flex gap-2 flex-wrap">
-                <input className={`${inp} flex-1 min-w-[180px] !w-auto`} value={lookup} onChange={e => setLookup(e.target.value)} placeholder="0911 234 567" inputMode="tel" />
+                <input className={`${inp} flex-1 min-w-[180px] !w-auto`} value={lookup} onChange={e => setLookup(e.target.value)} placeholder="+251 9XX XXX XXX" inputMode="tel" />
                 <button className={btn} onClick={async () => {
                   if (!validPhone(lookup)) return setErr('Enter a valid Ethiopian phone number.');
                   setErr('');
@@ -567,7 +545,7 @@ export default function Page() {
                   }
                   const norm = x => String(x).replace(/\D/g, '').slice(-9);
                   const f = tickets.filter(x => norm(x.phone) === norm(lookup)); setShown(f);
-                  showToast(f.length ? `🎟 ${f.length} ticket(s) found` : 'No tickets for that phone (demo data only)');
+                  showToast(f.length ? `🎟 ${f.length} ticket(s) found` : 'No tickets for that phone');
                 }}>{t.find}</button>
               </div><div className="text-[#ff5a5a] text-sm mt-1.5">{err}</div>
             </div>
@@ -584,8 +562,8 @@ export default function Page() {
             <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🏆 {t.winners.toUpperCase()}</p>
             <h2 className="text-[clamp(30px,6vw,52px)] uppercase tracking-tight font-black">Hall of fame</h2>
             <p className="text-[#b8ab8d] my-2 mb-5">Phone numbers are masked for privacy. Every winner verified by phone + ID before handover.</p>
-            {winnersList.map((w,i) => <Winner key={w.no} w={w} d={i*90} />)}
-            <button className={`${btn} mt-3`} onClick={() => setDraw({ no: '····', title: 'The Draw Is Live.', sub: 'Good luck to all 2,847 players 🍀', running: false })}>{t.watch}</button>
+            {winnersList.length ? winnersList.map((w,i) => <Winner key={w.no} w={w} d={i*90} />) : <div className={`${panel} text-center text-[#b8ab8d]`}>No winners yet — the first winner will appear here after the official draw.</div>}
+            <button className={`${btn} mt-3`} onClick={openDrawInfo}>{t.watch}</button>
           </section>
         )}
 
@@ -596,9 +574,9 @@ export default function Page() {
             <div className="grid md:grid-cols-2 gap-5 items-start">
               <div className={panel}>
                 <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mb-2">Full name</label>
-                <input className={inp} value={name} onChange={e => setName(e.target.value)} placeholder="Abebe Kebede" />
+                <input className={inp} value={name} onChange={e => setName(e.target.value)} placeholder="Full name" />
                 <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Phone</label>
-                <input className={inp} value={phone} onChange={e => setPhone(e.target.value)} placeholder="0911 234 567" inputMode="tel" />
+                <input className={inp} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+251 9XX XXX XXX" inputMode="tel" />
                 <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Language</label>
                 <select className={inp} value={lang} onChange={e => setLang(e.target.value)}>
                   <option value="en">English</option><option value="am">አማርኛ</option><option value="om">Afaan Oromoo</option>
@@ -612,18 +590,18 @@ export default function Page() {
                 <h3 className="font-extrabold">🔔 Notifications</h3>
                 {['Draw alerts', 'Winner announcements', 'New car launches'].map((n, i) => <NotifRow key={n} label={n} init={i < 2} chip={chip} />)}
                 <h3 className="font-extrabold mt-5">♥ Favourites</h3>
-                <div className="text-[#b8ab8d] mt-2">{favs.size ? [...favs].map(i => <div key={i}>♥ {(lots[i] || LOT[i]).name}</div>) : 'No favourites yet — tap ♡ on a car.'}</div>
+                <div className="text-[#b8ab8d] mt-2">{favs.size ? [...favs].map(i => <div key={i}>♥ {(lots[i] || EMPTY_LOT).name}</div>) : 'No favourites yet — tap ♡ on a car.'}</div>
                 <h3 className="font-extrabold mt-5">🎟 Your stats</h3>
                 <div className="text-[#b8ab8d] mt-2 leading-loose">Tickets owned: <b className="text-[#ffdf8a]">{tickets.length}</b><br />
-                  Total played (demo): <b className="text-[#ffdf8a]">ETB {fmt(tickets.reduce((s, x) => s + (lots[x.lot] || LOT[x.lot]).price, 0))}</b></div>
+                  Total played: <b className="text-[#ffdf8a]">ETB {fmt(tickets.reduce((s, x) => s + (lots[x.lot] || EMPTY_LOT).price, 0))}</b></div>
               </div>
             </div>
           </section>
         )}
 
         <footer className="border-t border-[rgba(245,197,66,.22)] py-8 pb-5 text-[#b8ab8d] text-[13px] leading-loose mt-8">
-          <b className="text-[#ffdf8a]">GECH CAR EQUB</b> · Bole, Addis Ababa · Draw nightly 9:00 PM EAT<br />
-          18+ only. Play responsibly. Independent draw audit. Winner verified by phone + ID. Demo showcase — no real payment, no real tickets.<br />
+          <b className="text-[#ffdf8a]">GECH CAR EQUB</b> · Bole, Addis Ababa · Live car draw · Ethiopia<br />
+          18+ only. Play responsibly. Winner verified by phone + ID.<br />
           telebirr · CBE Birr · COOPay · መኪናውን ዛሬ ሌሊት ያሸንፉ
         </footer>
       </main>
@@ -640,7 +618,7 @@ export default function Page() {
         <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur grid items-end md:place-items-center p-0 md:p-4" onClick={()=>!draw.running&&setDraw(null)}>
           <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-[rgba(245,197,66,.55)] rounded-t-[32px] md:rounded-[30px] px-6 pt-4 pb-[calc(36px+env(safe-area-inset-bottom))] md:py-9 relative overflow-hidden max-h-[92dvh] overflow-y-auto"
             style={{ background: 'radial-gradient(500px 300px at 50% 0,rgba(245,197,66,.25),transparent),#12100a' }}>
-            <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-4"/><p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW · BYD ATTO 1</p>
+            <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-4"/><p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW</p>
             <h2 className="text-[38px] uppercase tracking-tight font-black mt-2">{draw.title}</h2>
             <div className="w-[min(230px,62vw)] h-[min(230px,62vw)] mx-auto my-6 rounded-full border-2 border-[rgba(245,197,66,.4)] grid place-items-center relative" style={{ animation: 'spinSlow 14s linear infinite' }}>
               <div className="absolute inset-3 rounded-full border border-dashed border-[rgba(245,197,66,.6)]" />
@@ -648,13 +626,12 @@ export default function Page() {
             </div>
             <p className="text-[#b8ab8d]">{draw.sub}</p>
             <div className="mt-6 flex gap-2.5 justify-center flex-wrap">
-              {!draw.running && <button className={btn} onClick={runDraw}>🎲 {draw.no === '····' ? 'Start Draw' : 'Draw Again'}</button>}
+              {featured.streamUrl && <a className={btn} href={featured.streamUrl} target="_blank" rel="noreferrer">▶ Watch Stream</a>}
               <button className={ghost} onClick={() => !draw.running && setDraw(null)}>Close</button>
             </div>
           </div>
         </div>
       )}
-      {buyer && screen==='home' && <div className="buyer-pop fixed right-3 top-[210px] md:top-[150px] z-[110] max-w-[205px] bg-black/92 border border-[rgba(245,197,66,.7)] text-white rounded-2xl px-3.5 py-2.5 text-xs font-extrabold shadow-2xl">🎟 {buyer}<small className="block text-[#b8ab8d] font-semibold">just now · verified ✓</small></div>}
       <div className={`fixed left-1/2 top-[132px] md:top-[118px] -translate-x-1/2 z-[120] bg-[#fff3cf] text-[#211600] font-black px-5 py-3.5 rounded-2xl shadow-2xl max-w-[92vw] text-center transition-all ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>{toast}</div>
     </div>
   );

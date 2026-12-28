@@ -134,8 +134,8 @@ export default function World3D() {
 
         // Floating tickets + spinning coins
         const tickets = [];
-        [['#4821', '#111114', '#f5c542', -4.7, 3.4, -3.4], ['#7319', '#1c1c20', '#ffffff', 4.7, 3.7, -3.4],
-         ['#2048', '#111114', '#ffffff', -3.4, 4.6, -5.6], ['#9156', '#f5c542', '#111114', 3.5, 4.9, -5.6]].forEach(([txt, bg, fg, x, y, z], i) => {
+        [['GECH', '#111114', '#f5c542', -4.7, 3.4, -3.4], ['EQUB', '#1c1c20', '#ffffff', 4.7, 3.7, -3.4],
+         ['WIN', '#111114', '#ffffff', -3.4, 4.6, -5.6], ['LIVE', '#f5c542', '#111114', 3.5, 4.9, -5.6]].forEach(([txt, bg, fg, x, y, z], i) => {
           const m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .6),
             new THREE.MeshStandardMaterial({ map: ticketTexture(THREE, txt, bg, fg), side: THREE.DoubleSide, roughness: .5, transparent: true }));
           m.position.set(x, y, z); m.userData = { y, phase: i * 1.7 }; world.add(m); tickets.push(m);
