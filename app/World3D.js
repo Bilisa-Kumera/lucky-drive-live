@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { buildHatchback } from './hatch';
+import { buildHatchback, plateTexture } from './hatch';
 
 // Bruno-Simon-style playful 3D world hero: pastel island, car driving a ring road
 // with idle physics feel (suspension bounce, body roll, hop on tap), floating
@@ -23,8 +23,16 @@ function ticketTexture(THREE, text, bg, fg) {
   return t;
 }
 
-export default function World3D() {
+export default function World3D({ plate = 'GECH' }) {
   const mountRef = useRef(null);
+  const plateRef = useRef(plate);
+  const updatePlateRef = useRef(null);
+  // Featured car can load/change after the 3D world is built: swap only the
+  // plate texture, never rebuild the world (no flicker, controls keep state).
+  useEffect(() => {
+    plateRef.current = plate || 'GECH';
+    updatePlateRef.current?.(plateRef.current);
+  }, [plate]);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -162,9 +170,18 @@ export default function World3D() {
         const sparkles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: .11, vertexColors: true, transparent: true, opacity: .9 }));
         world.add(sparkles);
 
-        // The car — BYD ATTO 1 hatchback, drives the ring road
+        // The car — hatchback drives the ring road; plate follows the
+        // featured lottery title passed from the page.
         const carWrap = new THREE.Group(); world.add(carWrap);
-        const car = buildHatchback(THREE, '#efe6d0', 'BYD ATTO 1');
+        const car = buildHatchback(THREE, '#efe6d0', plateRef.current);
+        updatePlateRef.current = text => {
+          car.traverse(o => {
+            if (o.name !== 'plate' || !o.material) return;
+            o.material.map?.dispose?.();
+            o.material.map = plateTexture(THREE, text);
+            o.material.needsUpdate = true;
+          });
+        };
         car.scale.setScalar(mobile ? .92 : 1.05);
         carWrap.add(car);
         const blob = new THREE.Mesh(new THREE.CircleGeometry(2.35, 32),
@@ -300,6 +317,7 @@ export default function World3D() {
         raf = requestAnimationFrame(loop);
 
         cleanup = () => {
+          updatePlateRef.current = null;
           cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
           removeEventListener('scroll', onScroll); removeEventListener('keydown', keyDown); removeEventListener('keyup', keyUp);
           el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move);

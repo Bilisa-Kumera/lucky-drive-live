@@ -3,18 +3,25 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 // Procedural BYD ATTO 1 / Toyota Vitz style hatchback: tall boxy body, flat
 // roof, dark glass cabin, black cladding + arches, angular headlights, plate.
 // Front faces +Z. Length ~4.2 units, ground at y=0.
-function plateTexture(THREE, text) {
+export function plateTexture(THREE, text) {
+  const label = String(text || 'GECH').trim() || 'GECH';
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
   const x = c.getContext('2d');
   x.fillStyle = '#101114'; x.fillRect(0, 0, 512, 128);
   x.strokeStyle = '#f5c542'; x.lineWidth = 6; x.strokeRect(8, 8, 496, 112);
-  x.fillStyle = '#fff'; x.textAlign = 'center';
-  x.font = '900 58px system-ui,sans-serif'; x.fillText(text, 256, 84);
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  // Shrink to fit longer featured names (e.g. Dongfeng M-Hero) on the plate.
+  let size = 58;
+  x.font = `900 ${size}px system-ui,sans-serif`;
+  while (size > 24 && x.measureText(label).width > 464) {
+    size -= 2; x.font = `900 ${size}px system-ui,sans-serif`;
+  }
+  x.fillText(label, 256, 66);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
 }
 
-export function buildHatchback(THREE, color = '#efe6d0', plate = 'BYD ATTO 1') {
+export function buildHatchback(THREE, color = '#efe6d0', plate = 'GECH') {
   const g = new THREE.Group();
   const paint = new THREE.MeshStandardMaterial({ color, metalness: .35, roughness: .32 });
   const black = new THREE.MeshStandardMaterial({ color: 0x141519, metalness: .2, roughness: .65 });
@@ -57,8 +64,9 @@ export function buildHatchback(THREE, color = '#efe6d0', plate = 'BYD ATTO 1') {
   add(RB(.5, .06, .05, .02), chrome, 0, .98, 2.16);                // badge bar
   // Rear light bar + plate
   add(RB(1.5, .13, .07, .04), new THREE.MeshStandardMaterial({ color: 0xb01020, emissive: 0xff2233, emissiveIntensity: .7, roughness: .3 }), 0, 1.0, -2.2);
-  add(new THREE.PlaneGeometry(.8, .2),
+  const rearPlate = add(new THREE.PlaneGeometry(.8, .2),
     new THREE.MeshStandardMaterial({ map: plateTexture(THREE, plate), roughness: .5 }), 0, .62, -2.21, 0, Math.PI);
+  rearPlate.name = 'plate';
   // Wheels with black arches + hubcaps
   const tyre = new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: .92 });
   [[-.94, 1.38], [.94, 1.38], [-.94, -1.42], [.94, -1.42]].forEach(([x, z]) => {

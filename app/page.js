@@ -89,6 +89,19 @@ export default function Page() {
   // "Live now" is only claimed with a real stream URL at/near draw time.
   // Otherwise honest copy: live tonight at the scheduled draw time.
   const drawTimeLabel = lot => lot?.drawAt ? new Date(lot.drawAt).toLocaleTimeString('en-GB', { timeZone: 'Africa/Addis_Ababa', hour: 'numeric', minute: '2-digit', hour12: false }) : '';
+  // Date-aware: "tonight" only when the draw is today in Addis; a draw pushed
+  // to tomorrow must not keep reading as tonight.
+  const drawWhenLabel = lot => {
+    if (!lot?.drawAt) return '';
+    const tz = 'Africa/Addis_Ababa';
+    const day = d => d.toLocaleDateString('en-CA', { timeZone: tz });
+    const draw = new Date(lot.drawAt), now = new Date();
+    const tomorrow = new Date(now.getTime() + 86400000);
+    const time = drawTimeLabel(lot);
+    if (day(draw) === day(now)) return `tonight ${time}`;
+    if (day(draw) === day(tomorrow)) return `tomorrow ${time}`;
+    return `${draw.toLocaleDateString('en-GB', { timeZone: tz, day: 'numeric', month: 'short' })} ${time}`;
+  };
   const isDrawLive = lot => { if (!lot?.streamUrl || !lot?.drawAt) return false; const diff = new Date(lot.drawAt) - new Date(); return diff <= 30 * 60000 && diff >= -2 * 3600000; };
   const featuredLive = isDrawLive(featured);
   const toastRef = useRef(null);
@@ -332,7 +345,7 @@ export default function Page() {
 
   return (
     <div data-lang={lang} className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(245,197,66,.14),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(80,120,255,.10),transparent 60%),#050505' }}>
-      <div className="bg-gradient-to-r from-[#2e2100] via-[#574000] to-[#2e2100] text-center text-[10px] sm:text-[11px] md:text-xs leading-snug font-bold tracking-[.02em] px-3 py-2.5 whitespace-nowrap overflow-hidden text-ellipsis text-[#ffe9a8] relative z-10 text-balance">{backend === 'connecting' ? '◐ Connecting…' : !live ? '⚠ Connection problem — please refresh' : featuredOpen ? (featuredLive ? '● LIVE NOW — Draw in progress' : `● Ticket sales open — live tonight ${drawTimeLabel(featured)} EAT`) : `● ${t.nextDrawSoon} — ${t.salesOpeningSoon}`}</div>
+      <div className="bg-gradient-to-r from-[#2e2100] via-[#574000] to-[#2e2100] text-center text-[10px] sm:text-[11px] md:text-xs leading-snug font-bold tracking-[.02em] px-3 py-2.5 whitespace-nowrap overflow-hidden text-ellipsis text-[#ffe9a8] relative z-10 text-balance">{backend === 'connecting' ? '◐ Connecting…' : !live ? '⚠ Connection problem — please refresh' : featuredOpen ? (featuredLive ? '● LIVE NOW — Draw in progress' : `● Ticket sales open — live ${drawWhenLabel(featured)} EAT`) : `● ${t.nextDrawSoon} — ${t.salesOpeningSoon}`}</div>
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-white/10">
         <div className="max-w-[1240px] mx-auto px-4 md:px-6 py-3.5 flex items-center gap-3 md:gap-4 relative z-[2]">
           <button onClick={() => go('home')} className="text-left">
@@ -360,10 +373,10 @@ export default function Page() {
             <div className="relative left-1/2 -translate-x-1/2 w-screen h-[195vh] -mt-0">
               <div className="sticky top-[68px] h-[calc(100svh-122px)] md:h-[calc(100svh-68px)] min-h-[500px] overflow-hidden rounded-b-[44px] shadow-[0_30px_70px_rgba(122,90,0,.25)]"
                 style={{background:'radial-gradient(700px 420px at 50% 78%,rgba(245,197,66,.20),transparent 65%),linear-gradient(180deg,#0a0a0c 0%,#050505 55%,#0d0b07 100%)'}}>
-                <World3D />
+                <World3D plate={featured.name && featured.name !== 'Loading…' ? featured.name : 'GECH'} />
                 {/* Huge playful typography overlay */}
                 <div className="absolute inset-x-0 top-0 z-[6] px-4 md:px-10 pt-4 md:pt-8 pb-10 text-center md:text-left pointer-events-none bg-gradient-to-b from-black/85 via-black/55 to-transparent">
-                  <span className="sticker inline-block max-w-full bg-black/45 backdrop-blur border border-white/25 text-white/85 tracking-[.16em] leading-relaxed text-[10px] md:text-[11px] font-bold px-4 py-2 rounded-full text-balance">{soon ? `● ${t.nextDrawSoon.toUpperCase()}` : featuredLive ? '● LIVE NOW · BOLE, ADDIS ABABA' : `● LIVE TONIGHT ${drawTimeLabel(featured)} EAT · BOLE, ADDIS ABABA`}</span>
+                  <span className="sticker inline-block max-w-full bg-black/45 backdrop-blur border border-white/25 text-white/85 tracking-[.16em] leading-relaxed text-[10px] md:text-[11px] font-bold px-4 py-2 rounded-full text-balance">{soon ? `● ${t.nextDrawSoon.toUpperCase()}` : featuredLive ? '● LIVE NOW · BOLE, ADDIS ABABA' : `● LIVE ${drawWhenLabel(featured).toUpperCase()} EAT · BOLE, ADDIS ABABA`}</span>
                   <h1 className="playful uppercase leading-[.95] mt-4 text-white text-balance" style={{fontSize:'clamp(42px,7.5vw,96px)',letterSpacing:'-.035em',textShadow:'0 0 60px rgba(245,197,66,.25)'}}>
                     {soon ? t.soonWin : t.win} <span className="foil-dark">{soon ? t.soonNight : t.night}</span>
                   </h1>
@@ -392,10 +405,10 @@ export default function Page() {
                   )}
                   <div className="flex gap-2.5 w-full justify-center items-stretch">
                     <button className={`${btn} flex-1 min-w-0 md:!text-[16px] !px-4`} onClick={() => openDetail(0)} disabled={!lots.length}>{soon ? t.viewCars : `${t.buyBtn}${featured.price ? ` — ETB ${fmt(featured.price)}` : ''}`}</button>
-                    <button className={`${ghost} shrink-0 !px-4 text-sm whitespace-nowrap`} onClick={openDrawInfo}>{soon ? t.drawInfo : featuredLive ? t.watch : t.watchTonight.replace('{time}', drawTimeLabel(featured))}</button>
+                    <button className={`${ghost} shrink-0 !px-4 text-sm whitespace-nowrap`} onClick={openDrawInfo}>{soon ? t.drawInfo : featuredLive ? t.watch : (drawWhenLabel(featured).startsWith('tonight') ? t.watchTonight.replace('{time}', drawTimeLabel(featured)) : `▶ Live ${drawWhenLabel(featured)}`)}</button>
                   </div>
                   <div className="hidden md:flex flex-wrap gap-2 justify-center">
-                    {(soon ? ['◐ Coming soon','✓ Official draw','telebirr · CBE Birr','📩 Ticket confirmation','18+'] : [featuredLive ? '🔴 LIVE now' : `🕘 Live tonight ${drawTimeLabel(featured)} EAT`,'✓ Official draw','telebirr · CBE Birr','📩 Ticket confirmation','18+']).map((b,i) => (
+                    {(soon ? ['◐ Coming soon','✓ Official draw','telebirr · CBE Birr','📩 Ticket confirmation','18+'] : [featuredLive ? '🔴 LIVE now' : `🕘 Live ${drawWhenLabel(featured)} EAT`,'✓ Official draw','telebirr · CBE Birr','📩 Ticket confirmation','18+']).map((b,i) => (
                       <span key={b} className="sticker bg-black/50 backdrop-blur border border-white/15 px-3.5 py-2 rounded-full text-[11px] font-semibold tracking-[.08em] uppercase text-white/75" style={{animationDelay:(i*140)+'ms'}}>{b}</span>
                     ))}
                   </div>
@@ -716,7 +729,7 @@ export default function Page() {
           <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-white/15 rounded-t-[28px] md:rounded-[28px] px-5 md:px-7 pt-4 pb-[calc(28px+env(safe-area-inset-bottom))] md:py-8 relative overflow-hidden max-h-[94dvh] overflow-y-auto"
             style={{ background: 'radial-gradient(500px 300px at 50% 0,rgba(245,197,66,.25),transparent),#12100a' }}>
             <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-3"/>
-            <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">{lotOpen ? (isDrawLive(lot) ? '● LIVE NOW' : `● LIVE TONIGHT ${drawTimeLabel(lot)} EAT`) : `● ${t.nextDrawSoon.toUpperCase()}`}{lot.location ? ` · ${lot.location.toUpperCase()}` : ''}</p>
+            <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">{lotOpen ? (isDrawLive(lot) ? '● LIVE NOW' : `● LIVE ${drawWhenLabel(lot).toUpperCase()} EAT`) : `● ${t.nextDrawSoon.toUpperCase()}`}{lot.location ? ` · ${lot.location.toUpperCase()}` : ''}</p>
             <h2 className="text-[32px] md:text-[38px] uppercase tracking-tight font-black mt-1.5 leading-none">{lot.name}</h2>
             <p className="text-[#b8ab8d] text-sm mt-1.5">{lot.spec}{lotOpen && lot.tag ? ` · ${lot.tag}` : ''}{lotOpen && lot.status ? ` · ${lot.status}` : ` · ${t.salesOpeningSoon}`}</p>
 
