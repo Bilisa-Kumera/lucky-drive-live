@@ -19,9 +19,9 @@ const STYLE = {
 };
 const EMPTY_LOT = { name: 'Loading…', price: 0, total: 0, sold: 0, part: 0, tag: '', spec: '', color: '#e8e0cc' };
 const T = {
-  en: { home: 'Home', buy: 'Buy', tickets: 'Tickets', winners: 'Winners', profile: 'Profile', win: 'Win', night: 'The Night.', sub: 'Pick your lucky numbers and watch your car being drawn live.', buyBtn: '🎟 Buy Ticket', watch: '▶ Watch Live Draw', choose: 'Choose your car', pick: 'Pick Numbers →', sold: 'Sold', left: 'Remaining', players: 'Players', filled: 'Filled', back: 'Back', search: 'Search', quick: 'Quick Pick', all: 'All', avail: 'Available', pending: 'Pending', selected: 'Selected', total: 'Total', checkout: 'Checkout →', myTickets: 'My Tickets', find: 'Find', save: 'Save Profile', soonWin: 'Win', soonNight: 'The Car.', soonSub: 'Next draw date coming soon. Ticket sales opening soon — pick your car and get ready.', salesSoon: '🎟 Sales Opening Soon', viewCars: 'View Cars →', drawInfo: '▶ Draw Info', nextDrawSoon: 'Next draw date coming soon', salesOpeningSoon: 'Ticket sales opening soon' },
-  am: { home: 'መነሻ', buy: 'ግዛ', tickets: 'ትኬቶች', winners: 'አሸናፊዎች', profile: 'መገለጫ', win: 'ዛሬ', night: 'ሌሊት አሸንፍ።', sub: 'የእድል ቁጥሮችዎን ይምረጡ፣ በሰከንዶች ይክፈሉ፣ መኪናዎ በቀጥታ ሲወጣ ይመልከቱ።', buyBtn: '🎟 ትኬት ግዛ', watch: '▶ ቀጥታ እጣ ተመልከት', choose: 'መኪናዎን ይምረጡ', pick: 'ቁጥር ምረጥ →', sold: 'ተሽጧል', left: 'ቀሪ', players: 'ተጫዋቾች', filled: 'ተሞልቷል', back: 'ተመለስ', search: 'ፈልግ', quick: 'ፈጣን ምርጫ', all: 'ሁሉም', avail: 'ነጻ', pending: 'በመጠባበቅ', selected: 'ተመርጧል', total: 'ድምር', checkout: 'ክፍያ →', myTickets: 'ትኬቶቼ', find: 'ፈልግ', save: 'አስቀምጥ', soonWin: 'መኪና', soonNight: 'አሸንፍ።', soonSub: 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል። የትኬት ሽያጭ በቅርቡ ይከፈታል።', salesSoon: '🎟 ሽያጭ በቅርቡ ይከፈታል', viewCars: 'መኪናዎችን ይመልከቱ →', drawInfo: '▶ የእጣ መረጃ', nextDrawSoon: 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል', salesOpeningSoon: 'የትኬት ሽያጭ በቅርቡ ይከፈታል' },
-  om: { home: 'Mana', buy: 'Bitadhu', tickets: 'Tikeetii', winners: "Mo'attoota", profile: 'Piroofaayilii', win: "Har'a", night: "Galgala Mo'i.", sub: "Lakkoofsa carraa kee filadhu, sekondii keessatti kaffali, konkolaataan kee kallattiin yoo ba'u ilaali.", buyBtn: '🎟 Tikeetii Bitadhu', watch: '▶ Carraa Kallattii Ilaali', choose: 'Konkolaataa kee filadhu', pick: 'Lakkoofsa Filadhu →', sold: 'Gurgurame', left: 'Hafe', players: 'Taphattoota', filled: 'Guutame', back: "Deebi'i", search: 'Barbaadi', quick: 'Filannoo Ariifataa', all: 'Hunda', avail: 'Bilisa', pending: 'Eegaa jira', selected: 'Filatame', total: 'Waliigala', checkout: 'Kaffaltii →', myTickets: 'Tikeetii Koo', find: 'Barbaadi', save: "Olkaa'i", soonWin: 'Konkolaataa', soonNight: "Mo'i.", soonSub: "Guyyaan carraa itti aanu dhiyootti ni beeksifama. Gurgurtaan tikeetii dhiyootti ni banama.", salesSoon: '🎟 Gurgurtaan Dhiyootti Banama', viewCars: 'Konkolaattota Ilaali →', drawInfo: '▶ Odeeffannoo Carraa', nextDrawSoon: 'Guyyaan carraa itti aanu dhiyootti ni beeksifama', salesOpeningSoon: 'Gurgurtaan tikeetii dhiyootti ni banama' },
+  en: { home: 'Home', buy: 'Buy', tickets: 'Tickets', winners: 'Winners', profile: 'Profile', win: 'Win', night: 'The Night.', sub: 'Pick your lucky numbers and watch your car being drawn live.', buyBtn: '🎟 Buy Ticket', watch: '▶ Watch Live Draw', watchTonight: '▶ Live tonight {time}', choose: 'Choose your car', pick: 'Pick Numbers →', sold: 'Sold', left: 'Remaining', players: 'Players', filled: 'Filled', back: 'Back', search: 'Search', quick: 'Quick Pick', all: 'All', avail: 'Available', pending: 'Pending', selected: 'Selected', total: 'Total', checkout: 'Checkout →', myTickets: 'My Tickets', find: 'Find', save: 'Save Profile', soonWin: 'Win', soonNight: 'The Car.', soonSub: 'Next draw date coming soon. Ticket sales opening soon — pick your car and get ready.', salesSoon: '🎟 Sales Opening Soon', viewCars: 'View Cars →', drawInfo: '▶ Draw Info', nextDrawSoon: 'Next draw date coming soon', salesOpeningSoon: 'Ticket sales opening soon' },
+  am: { home: 'መነሻ', buy: 'ግዛ', tickets: 'ትኬቶች', winners: 'አሸናፊዎች', profile: 'መገለጫ', win: 'ዛሬ', night: 'ሌሊት አሸንፍ።', sub: 'የእድል ቁጥሮችዎን ይምረጡ፣ በሰከንዶች ይክፈሉ፣ መኪናዎ በቀጥታ ሲወጣ ይመልከቱ።', buyBtn: '🎟 ትኬት ግዛ', watch: '▶ ቀጥታ እጣ ተመልከት', watchTonight: '▶ ዛሬ ሌሊት {time} ቀጥታ', choose: 'መኪናዎን ይምረጡ', pick: 'ቁጥር ምረጥ →', sold: 'ተሽጧል', left: 'ቀሪ', players: 'ተጫዋቾች', filled: 'ተሞልቷል', back: 'ተመለስ', search: 'ፈልግ', quick: 'ፈጣን ምርጫ', all: 'ሁሉም', avail: 'ነጻ', pending: 'በመጠባበቅ', selected: 'ተመርጧል', total: 'ድምር', checkout: 'ክፍያ →', myTickets: 'ትኬቶቼ', find: 'ፈልግ', save: 'አስቀምጥ', soonWin: 'መኪና', soonNight: 'አሸንፍ።', soonSub: 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል። የትኬት ሽያጭ በቅርቡ ይከፈታል።', salesSoon: '🎟 ሽያጭ በቅርቡ ይከፈታል', viewCars: 'መኪናዎችን ይመልከቱ →', drawInfo: '▶ የእጣ መረጃ', nextDrawSoon: 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል', salesOpeningSoon: 'የትኬት ሽያጭ በቅርቡ ይከፈታል' },
+  om: { home: 'Mana', buy: 'Bitadhu', tickets: 'Tikeetii', winners: "Mo'attoota", profile: 'Piroofaayilii', win: "Har'a", night: "Galgala Mo'i.", sub: "Lakkoofsa carraa kee filadhu, sekondii keessatti kaffali, konkolaataan kee kallattiin yoo ba'u ilaali.", buyBtn: '🎟 Tikeetii Bitadhu', watch: '▶ Carraa Kallattii Ilaali', watchTonight: '▶ Har’a galgala {time} kallattii', choose: 'Konkolaataa kee filadhu', pick: 'Lakkoofsa Filadhu →', sold: 'Gurgurame', left: 'Hafe', players: 'Taphattoota', filled: 'Guutame', back: "Deebi'i", search: 'Barbaadi', quick: 'Filannoo Ariifataa', all: 'Hunda', avail: 'Bilisa', pending: 'Eegaa jira', selected: 'Filatame', total: 'Waliigala', checkout: 'Kaffaltii →', myTickets: 'Tikeetii Koo', find: 'Barbaadi', save: "Olkaa'i", soonWin: 'Konkolaataa', soonNight: "Mo'i.", soonSub: "Guyyaan carraa itti aanu dhiyootti ni beeksifama. Gurgurtaan tikeetii dhiyootti ni banama.", salesSoon: '🎟 Gurgurtaan Dhiyootti Banama', viewCars: 'Konkolaattota Ilaali →', drawInfo: '▶ Odeeffannoo Carraa', nextDrawSoon: 'Guyyaan carraa itti aanu dhiyootti ni beeksifama', salesOpeningSoon: 'Gurgurtaan tikeetii dhiyootti ni banama' },
 };
 const fmt = n => n.toLocaleString('en-US');
 const pad = n => String(n).padStart(4, '0');
@@ -48,7 +48,6 @@ export default function Page() {
   const [bought, setBought] = useState([]);
   const [favs, setFavs] = useState(new Set());
   const [toast, setToast] = useState('');
-  const [viewers, setViewers] = useState(null);
   const [soldLive, setSoldLive] = useState(0);
   const [cd, setCd] = useState(['--', '--', '--']);
   const [draw, setDraw] = useState(null); // {no,title,sub,running}
@@ -87,6 +86,11 @@ export default function Page() {
   const featuredOpen = lotSalesOpen(featured);
   const currentOpen = lotSalesOpen(L);
   const soon = !featuredOpen;
+  // "Live now" is only claimed with a real stream URL at/near draw time.
+  // Otherwise honest copy: live tonight at the scheduled draw time.
+  const drawTimeLabel = lot => lot?.drawAt ? new Date(lot.drawAt).toLocaleTimeString('en-GB', { timeZone: 'Africa/Addis_Ababa', hour: 'numeric', minute: '2-digit', hour12: false }) : '';
+  const isDrawLive = lot => { if (!lot?.streamUrl || !lot?.drawAt) return false; const diff = new Date(lot.drawAt) - new Date(); return diff <= 30 * 60000 && diff >= -2 * 3600000; };
+  const featuredLive = isDrawLive(featured);
   const toastRef = useRef(null);
 
   useEffect(() => {
@@ -137,9 +141,12 @@ export default function Page() {
         } else setBackend('offline');
         const isDemo = config?.app?.demoMode === true;
         setConfig(config || null);
-        // Seeded winners/viewers in demoMode are test data — never show them.
-        setWinnersList(!isDemo && Array.isArray(apiWinners) ? apiWinners.map(w => ({ n: w.name, c: w.city || '', car: w.carName, no: w.ticketNumber, ph: w.maskedPhone, d: w.wonAt ? new Date(w.wonAt).toLocaleDateString('en-GB') : '' })) : []);
-        setViewers(!isDemo && stats?.viewers ? stats.viewers : null);
+        // No test data: backend still returns seeded winners (23-25 Dec,
+        // before real sales opened 29 Dec ~10:07 EAT) and a seeded viewer
+        // count even with demoMode off. Only winners from real draws after
+        // sales opened are shown; viewer count is never shown.
+        const REAL_SALES_OPENED = Date.parse('2026-12-29T07:00:00Z');
+        setWinnersList(!isDemo && Array.isArray(apiWinners) ? apiWinners.filter(w => w.wonAt && Date.parse(w.wonAt) >= REAL_SALES_OPENED).map(w => ({ n: w.name, c: w.city || '', car: w.carName, no: w.ticketNumber, ph: w.maskedPhone, d: new Date(w.wonAt).toLocaleDateString('en-GB') })) : []);
         if (config?.paymentMethods?.length) {
           setPay(config.paymentMethods[0].id);
           setPayMethods(config.paymentMethods.map(m => ({ id: m.id, label: m.name, s: m.subtitle || m.name, c: m.brandColor || '#b8860b', ic: m.iconText || (m.name || '?')[0], receiverAccount: m.receiverAccount || null })));
@@ -169,7 +176,6 @@ export default function Page() {
         const [apiLots, stats] = await Promise.all([fetchLotteries(lang), fetchLiveStats().catch(() => null)]);
         if (Array.isArray(apiLots) && apiLots.length)
           setLots(ls => ls.map(x => { const u = apiLots.find(y => y.id === x.id); return u ? { ...x, sold: u.soldCount ?? x.sold, part: u.participantsCount ?? x.part, status: u.status, drawAt: u.drawAt, streamUrl: u.streamUrl, remaining: u.remainingCount, reserved: u.reservedCount, location: u.location } : x; }));
-        if (!demoMode && stats?.viewers) setViewers(stats.viewers);
       } catch (e) {}
     }, 30000);
     return () => clearInterval(a);
@@ -326,7 +332,7 @@ export default function Page() {
 
   return (
     <div data-lang={lang} className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(245,197,66,.14),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(80,120,255,.10),transparent 60%),#050505' }}>
-      <div className="bg-gradient-to-r from-[#2e2100] via-[#574000] to-[#2e2100] text-center text-[10px] sm:text-[11px] md:text-xs leading-snug font-bold tracking-[.02em] px-3 py-2.5 whitespace-nowrap overflow-hidden text-ellipsis text-[#ffe9a8] relative z-10 text-balance">{backend === 'connecting' ? '◐ Connecting…' : !live ? '⚠ Connection problem — please refresh' : featuredOpen ? '● LIVE — Ticket sales open' : `● ${t.nextDrawSoon} — ${t.salesOpeningSoon}`}</div>
+      <div className="bg-gradient-to-r from-[#2e2100] via-[#574000] to-[#2e2100] text-center text-[10px] sm:text-[11px] md:text-xs leading-snug font-bold tracking-[.02em] px-3 py-2.5 whitespace-nowrap overflow-hidden text-ellipsis text-[#ffe9a8] relative z-10 text-balance">{backend === 'connecting' ? '◐ Connecting…' : !live ? '⚠ Connection problem — please refresh' : featuredOpen ? (featuredLive ? '● LIVE NOW — Draw in progress' : `● Ticket sales open — live tonight ${drawTimeLabel(featured)} EAT`) : `● ${t.nextDrawSoon} — ${t.salesOpeningSoon}`}</div>
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-white/10">
         <div className="max-w-[1240px] mx-auto px-4 md:px-6 py-3.5 flex items-center gap-3 md:gap-4 relative z-[2]">
           <button onClick={() => go('home')} className="text-left">
@@ -339,7 +345,6 @@ export default function Page() {
             ))}
           </nav>
           <div className="flex-1" />
-          {viewers != null && <div className="hidden md:flex items-center gap-2 border border-red-400/50 text-red-200 px-3 py-1.5 rounded-full text-xs font-extrabold"><span className="w-2 h-2 rounded-full bg-red-500" style={{ animation: 'pulseDot 1.2s infinite' }} />{fmt(viewers)} watching</div>}
           <div className="flex bg-white/[.03] border border-white/10 rounded-full p-[3px]">
             {[['en', 'EN'], ['am', 'አማ'], ['om', 'OM']].map(([l, label]) => (
               <button key={l} onClick={() => { setLang(l); showToast(l === 'am' ? 'አማርኛ ተመርጧል ✓' : l === 'om' ? 'Afaan Oromoo filatame ✓' : 'English selected ✓'); }}
@@ -358,7 +363,7 @@ export default function Page() {
                 <World3D />
                 {/* Huge playful typography overlay */}
                 <div className="absolute inset-x-0 top-0 z-[6] px-4 md:px-10 pt-4 md:pt-8 pb-10 text-center md:text-left pointer-events-none bg-gradient-to-b from-black/85 via-black/55 to-transparent">
-                  <span className="sticker inline-block max-w-full bg-black/45 backdrop-blur border border-white/25 text-white/85 tracking-[.16em] leading-relaxed text-[10px] md:text-[11px] font-bold px-4 py-2 rounded-full text-balance">{soon ? `● ${t.nextDrawSoon.toUpperCase()}` : '● LIVE DRAW · BOLE, ADDIS ABABA'}</span>
+                  <span className="sticker inline-block max-w-full bg-black/45 backdrop-blur border border-white/25 text-white/85 tracking-[.16em] leading-relaxed text-[10px] md:text-[11px] font-bold px-4 py-2 rounded-full text-balance">{soon ? `● ${t.nextDrawSoon.toUpperCase()}` : featuredLive ? '● LIVE NOW · BOLE, ADDIS ABABA' : `● LIVE TONIGHT ${drawTimeLabel(featured)} EAT · BOLE, ADDIS ABABA`}</span>
                   <h1 className="playful uppercase leading-[.95] mt-4 text-white text-balance" style={{fontSize:'clamp(42px,7.5vw,96px)',letterSpacing:'-.035em',textShadow:'0 0 60px rgba(245,197,66,.25)'}}>
                     {soon ? t.soonWin : t.win} <span className="foil-dark">{soon ? t.soonNight : t.night}</span>
                   </h1>
@@ -387,10 +392,10 @@ export default function Page() {
                   )}
                   <div className="flex gap-2.5 w-full justify-center items-stretch">
                     <button className={`${btn} flex-1 min-w-0 md:!text-[16px] !px-4`} onClick={() => openDetail(0)} disabled={!lots.length}>{soon ? t.viewCars : `${t.buyBtn}${featured.price ? ` — ETB ${fmt(featured.price)}` : ''}`}</button>
-                    <button className={`${ghost} shrink-0 !px-4 text-sm whitespace-nowrap`} onClick={openDrawInfo}>{soon ? t.drawInfo : t.watch}</button>
+                    <button className={`${ghost} shrink-0 !px-4 text-sm whitespace-nowrap`} onClick={openDrawInfo}>{soon ? t.drawInfo : featuredLive ? t.watch : t.watchTonight.replace('{time}', drawTimeLabel(featured))}</button>
                   </div>
                   <div className="hidden md:flex flex-wrap gap-2 justify-center">
-                    {(soon ? ['◐ Coming soon','✓ Official draw','telebirr · CBE Birr · COOPay','📩 Ticket confirmation','18+'] : ['🔴 LIVE now','✓ Official draw','telebirr · CBE Birr · COOPay','📩 Ticket confirmation','18+']).map((b,i) => (
+                    {(soon ? ['◐ Coming soon','✓ Official draw','telebirr · CBE Birr','📩 Ticket confirmation','18+'] : [featuredLive ? '🔴 LIVE now' : `🕘 Live tonight ${drawTimeLabel(featured)} EAT`,'✓ Official draw','telebirr · CBE Birr','📩 Ticket confirmation','18+']).map((b,i) => (
                       <span key={b} className="sticker bg-black/50 backdrop-blur border border-white/15 px-3.5 py-2 rounded-full text-[11px] font-semibold tracking-[.08em] uppercase text-white/75" style={{animationDelay:(i*140)+'ms'}}>{b}</span>
                     ))}
                   </div>
@@ -414,7 +419,7 @@ export default function Page() {
             <section className="py-10 md:py-14">
               <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">{soon ? 'CARS · COMING SOON' : 'ACTIVE LOTTERIES'}</p>
               <h2 className="text-[clamp(32px,5.5vw,54px)] leading-[1.05] tracking-[-.03em] uppercase font-extrabold text-balance">{t.choose}</h2>
-              <p className="text-[#b8ab8d] leading-relaxed max-w-2xl mt-3 mb-7">{soon ? `${t.nextDrawSoon}. ${t.salesOpeningSoon}. Every draw is live-streamed, winner verified by phone + ID, car handed over in Addis Ababa.` : 'Every draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.'}</p>
+              <p className="text-[#b8ab8d] leading-relaxed max-w-2xl mt-3 mb-7">{soon ? `${t.nextDrawSoon}. ${t.salesOpeningSoon}. Winner verified by phone + ID, car handed over in Addis Ababa.` : featured.streamUrl ? 'The draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.' : 'The draw happens live at the scheduled time. Winner verified by phone + ID, car handed over in Addis Ababa.'}</p>
               {!lots.length && <div className={`${panel} text-center`}>{backend === 'offline' ? 'Could not load lotteries. Please refresh.' : 'Loading lotteries…'}</div>}
               <div className="swipe-row md:grid md:grid-cols-3 md:gap-5">
                 {lots.map((x, i) => { const pct = x.total ? Math.round(x.sold / x.total * 100) : 0; return (
@@ -443,7 +448,7 @@ export default function Page() {
                   ['02', 'Sales opening soon', 'When sales open: pay with telebirr or CBE Birr, send your payment proof, and we approve it manually.'],
                   ['03', 'Watch it live', 'The draw will happen live at the announced time. Winner announced on the spot.']]
                 : [['01', 'Pick lucky numbers', 'Choose from the live number board, search your favourite, or let Quick Pick surprise you.'],
-                  ['02', 'Pay in seconds', 'telebirr, CBE Birr or COOPay. Your ticket is confirmed here and saved in My Tickets.'],
+                  ['02', 'Pay in seconds', 'telebirr or CBE Birr. Send your payment proof, we approve it manually, and your ticket is saved in My Tickets.'],
                   ['03', 'Watch it live', 'The draw happens live at the scheduled time. Winner announced on the spot.']]).map(([n, h, p],i) => (
                   <div key={n} style={{animationDelay:(i*120)+'ms'}} className="stagger p-5 md:p-6 border border-white/10 rounded-3xl bg-white/[.03]">
                     <b className="text-4xl block text-transparent" style={{ WebkitTextStroke: '1.5px #f5c542' }}>{n}</b>
@@ -453,7 +458,7 @@ export default function Page() {
             </section>
             <section className="py-10 md:py-14">
               <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">🏆 RECENT WINNERS</p>
-              <h2 className="text-[clamp(32px,5.5vw,54px)] leading-[1.05] tracking-[-.03em] uppercase font-extrabold text-balance mb-4">{soon ? 'First winner coming soon' : 'They drive tonight'}</h2>
+              <h2 className="text-[clamp(32px,5.5vw,54px)] leading-[1.05] tracking-[-.03em] uppercase font-extrabold text-balance mb-4">{winnersList.length ? 'Recent winners' : soon ? 'First winner coming soon' : 'First winner tonight'}</h2>
               {winnersList.length ? winnersList.slice(0, 3).map((w,i) => <Winner key={w.no} w={w} d={i*110} />) : <div className={`${panel} text-center text-[#b8ab8d]`}>No winners yet — the first winner will appear here after the official draw.</div>}
               {winnersList.length > 0 && <button className={`${ghost} mt-2`} onClick={() => go('winners')}>See all winners →</button>}
             </section>
@@ -685,7 +690,7 @@ export default function Page() {
         <footer className="border-t border-white/10 py-10 pb-6 text-[#b8ab8d] text-sm leading-relaxed mt-4 space-y-1">
           <b className="text-[#ffdf8a]">GECH CAR EQUB</b> · Bole, Addis Ababa · Live car draw · Ethiopia<br />
           18+ only. Play responsibly. Winner verified by phone + ID.<br />
-          telebirr · CBE Birr · COOPay · {soon ? 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል' : 'መኪናውን ዛሬ ሌሊት ያሸንፉ'}
+          telebirr · CBE Birr · {soon ? 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል' : 'መኪናውን ዛሬ ሌሊት ያሸንፉ'}
         </footer>
       </main>
 
@@ -711,7 +716,7 @@ export default function Page() {
           <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-white/15 rounded-t-[28px] md:rounded-[28px] px-5 md:px-7 pt-4 pb-[calc(28px+env(safe-area-inset-bottom))] md:py-8 relative overflow-hidden max-h-[94dvh] overflow-y-auto"
             style={{ background: 'radial-gradient(500px 300px at 50% 0,rgba(245,197,66,.25),transparent),#12100a' }}>
             <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-3"/>
-            <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">{lotOpen ? '● LIVE DRAW' : `● ${t.nextDrawSoon.toUpperCase()}`}{lot.location ? ` · ${lot.location.toUpperCase()}` : ''}</p>
+            <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">{lotOpen ? (isDrawLive(lot) ? '● LIVE NOW' : `● LIVE TONIGHT ${drawTimeLabel(lot)} EAT`) : `● ${t.nextDrawSoon.toUpperCase()}`}{lot.location ? ` · ${lot.location.toUpperCase()}` : ''}</p>
             <h2 className="text-[32px] md:text-[38px] uppercase tracking-tight font-black mt-1.5 leading-none">{lot.name}</h2>
             <p className="text-[#b8ab8d] text-sm mt-1.5">{lot.spec}{lotOpen && lot.tag ? ` · ${lot.tag}` : ''}{lotOpen && lot.status ? ` · ${lot.status}` : ` · ${t.salesOpeningSoon}`}</p>
 
