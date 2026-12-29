@@ -19,9 +19,9 @@ const STYLE = {
 };
 const EMPTY_LOT = { name: 'Loading…', price: 0, total: 0, sold: 0, part: 0, tag: '', spec: '', color: '#e8e0cc' };
 const T = {
-  en: { home: 'Home', buy: 'Buy', tickets: 'Tickets', winners: 'Winners', profile: 'Profile', win: 'Win', night: 'The Night.', sub: 'Pick your lucky numbers and watch your car being drawn live.', buyBtn: '🎟 Buy Ticket', watch: '▶ Watch Live Draw', choose: 'Choose your car', pick: 'Pick Numbers →', sold: 'Sold', left: 'Remaining', players: 'Players', filled: 'Filled', back: 'Back', search: 'Search', quick: 'Quick Pick', all: 'All', avail: 'Available', pending: 'Pending', selected: 'Selected', total: 'Total', checkout: 'Checkout →', myTickets: 'My Tickets', find: 'Find', save: 'Save Profile' },
-  am: { home: 'መነሻ', buy: 'ግዛ', tickets: 'ትኬቶች', winners: 'አሸናፊዎች', profile: 'መገለጫ', win: 'ዛሬ', night: 'ሌሊት አሸንፍ።', sub: 'የእድል ቁጥሮችዎን ይምረጡ፣ በሰከንዶች ይክፈሉ፣ መኪናዎ በቀጥታ ሲወጣ ይመልከቱ።', buyBtn: '🎟 ትኬት ግዛ', watch: '▶ ቀጥታ እጣ ተመልከት', choose: 'መኪናዎን ይምረጡ', pick: 'ቁጥር ምረጥ →', sold: 'ተሽጧል', left: 'ቀሪ', players: 'ተጫዋቾች', filled: 'ተሞልቷል', back: 'ተመለስ', search: 'ፈልግ', quick: 'ፈጣን ምርጫ', all: 'ሁሉም', avail: 'ነጻ', pending: 'በመጠባበቅ', selected: 'ተመርጧል', total: 'ድምር', checkout: 'ክፍያ →', myTickets: 'ትኬቶቼ', find: 'ፈልግ', save: 'አስቀምጥ' },
-  om: { home: 'Mana', buy: 'Bitadhu', tickets: 'Tikeetii', winners: "Mo'attoota", profile: 'Piroofaayilii', win: "Har'a", night: "Galgala Mo'i.", sub: "Lakkoofsa carraa kee filadhu, sekondii keessatti kaffali, konkolaataan kee kallattiin yoo ba'u ilaali.", buyBtn: '🎟 Tikeetii Bitadhu', watch: '▶ Carraa Kallattii Ilaali', choose: 'Konkolaataa kee filadhu', pick: 'Lakkoofsa Filadhu →', sold: 'Gurgurame', left: 'Hafe', players: 'Taphattoota', filled: 'Guutame', back: "Deebi'i", search: 'Barbaadi', quick: 'Filannoo Ariifataa', all: 'Hunda', avail: 'Bilisa', pending: 'Eegaa jira', selected: 'Filatame', total: 'Waliigala', checkout: 'Kaffaltii →', myTickets: 'Tikeetii Koo', find: 'Barbaadi', save: "Olkaa'i" },
+  en: { home: 'Home', buy: 'Buy', tickets: 'Tickets', winners: 'Winners', profile: 'Profile', win: 'Win', night: 'The Night.', sub: 'Pick your lucky numbers and watch your car being drawn live.', buyBtn: '🎟 Buy Ticket', watch: '▶ Watch Live Draw', choose: 'Choose your car', pick: 'Pick Numbers →', sold: 'Sold', left: 'Remaining', players: 'Players', filled: 'Filled', back: 'Back', search: 'Search', quick: 'Quick Pick', all: 'All', avail: 'Available', pending: 'Pending', selected: 'Selected', total: 'Total', checkout: 'Checkout →', myTickets: 'My Tickets', find: 'Find', save: 'Save Profile', soonWin: 'Win', soonNight: 'The Car.', soonSub: 'Next draw date coming soon. Ticket sales opening soon — pick your car and get ready.', salesSoon: '🎟 Sales Opening Soon', viewCars: 'View Cars →', drawInfo: '▶ Draw Info', nextDrawSoon: 'Next draw date coming soon', salesOpeningSoon: 'Ticket sales opening soon' },
+  am: { home: 'መነሻ', buy: 'ግዛ', tickets: 'ትኬቶች', winners: 'አሸናፊዎች', profile: 'መገለጫ', win: 'ዛሬ', night: 'ሌሊት አሸንፍ።', sub: 'የእድል ቁጥሮችዎን ይምረጡ፣ በሰከንዶች ይክፈሉ፣ መኪናዎ በቀጥታ ሲወጣ ይመልከቱ።', buyBtn: '🎟 ትኬት ግዛ', watch: '▶ ቀጥታ እጣ ተመልከት', choose: 'መኪናዎን ይምረጡ', pick: 'ቁጥር ምረጥ →', sold: 'ተሽጧል', left: 'ቀሪ', players: 'ተጫዋቾች', filled: 'ተሞልቷል', back: 'ተመለስ', search: 'ፈልግ', quick: 'ፈጣን ምርጫ', all: 'ሁሉም', avail: 'ነጻ', pending: 'በመጠባበቅ', selected: 'ተመርጧል', total: 'ድምር', checkout: 'ክፍያ →', myTickets: 'ትኬቶቼ', find: 'ፈልግ', save: 'አስቀምጥ', soonWin: 'መኪና', soonNight: 'አሸንፍ።', soonSub: 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል። የትኬት ሽያጭ በቅርቡ ይከፈታል።', salesSoon: '🎟 ሽያጭ በቅርቡ ይከፈታል', viewCars: 'መኪናዎችን ይመልከቱ →', drawInfo: '▶ የእጣ መረጃ', nextDrawSoon: 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል', salesOpeningSoon: 'የትኬት ሽያጭ በቅርቡ ይከፈታል' },
+  om: { home: 'Mana', buy: 'Bitadhu', tickets: 'Tikeetii', winners: "Mo'attoota", profile: 'Piroofaayilii', win: "Har'a", night: "Galgala Mo'i.", sub: "Lakkoofsa carraa kee filadhu, sekondii keessatti kaffali, konkolaataan kee kallattiin yoo ba'u ilaali.", buyBtn: '🎟 Tikeetii Bitadhu', watch: '▶ Carraa Kallattii Ilaali', choose: 'Konkolaataa kee filadhu', pick: 'Lakkoofsa Filadhu →', sold: 'Gurgurame', left: 'Hafe', players: 'Taphattoota', filled: 'Guutame', back: "Deebi'i", search: 'Barbaadi', quick: 'Filannoo Ariifataa', all: 'Hunda', avail: 'Bilisa', pending: 'Eegaa jira', selected: 'Filatame', total: 'Waliigala', checkout: 'Kaffaltii →', myTickets: 'Tikeetii Koo', find: 'Barbaadi', save: "Olkaa'i", soonWin: 'Konkolaataa', soonNight: "Mo'i.", soonSub: "Guyyaan carraa itti aanu dhiyootti ni beeksifama. Gurgurtaan tikeetii dhiyootti ni banama.", salesSoon: '🎟 Gurgurtaan Dhiyootti Banama', viewCars: 'Konkolaattota Ilaali →', drawInfo: '▶ Odeeffannoo Carraa', nextDrawSoon: 'Guyyaan carraa itti aanu dhiyootti ni beeksifama', salesOpeningSoon: 'Gurgurtaan tikeetii dhiyootti ni banama' },
 };
 const fmt = n => n.toLocaleString('en-US');
 const pad = n => String(n).padStart(4, '0');
@@ -75,6 +75,17 @@ export default function Page() {
   const selectedPay = payMethods.find(m => m.id === pay) || payMethods[0];
   const canSubmitPayment = live && !!selectedPay?.receiverAccount && (!!txnRef.trim() || !!evidenceText.trim() || !!evidenceImg);
   const featured = lots.find(x => x.isFeatured) || lots[0] || EMPTY_LOT;
+  // Honest gate: a draw date / sales are only promised when backend proves it —
+  // future drawAt AND demoMode off AND a receiver account set. Otherwise the
+  // site says "coming soon" (backend auto-rolling drawAt to tonight while
+  // demoMode is on / receivers are null is not a real promise). When the
+  // backend later sets a future date + receivers + demoMode=false, the real
+  // countdown and sales switch back on automatically.
+  const drawFuture = lot => !!(lot?.drawAt && new Date(lot.drawAt) > new Date());
+  const lotSalesOpen = lot => live && !demoMode && paymentsOpen && drawFuture(lot);
+  const featuredOpen = lotSalesOpen(featured);
+  const currentOpen = lotSalesOpen(L);
+  const soon = !featuredOpen;
   const toastRef = useRef(null);
 
   useEffect(() => {
@@ -92,13 +103,13 @@ export default function Page() {
 
   useEffect(() => {
     const tick = () => {
-      const end = featured.drawAt ? new Date(featured.drawAt) : null;
+      const end = featuredOpen && featured.drawAt ? new Date(featured.drawAt) : null;
       if (!end || isNaN(end)) { setCd(['--','--','--']); return; }
       let sec = Math.max(0, Math.floor((end - new Date()) / 1000));
       setCd([sec / 3600, (sec % 3600) / 60, sec % 60].map(v => String(Math.floor(v)).padStart(2, '0')));
     };
     tick(); const a = setInterval(tick, 1000); return () => clearInterval(a);
-  }, [featured.drawAt]);
+  }, [featured.drawAt, featuredOpen]);
 
   useEffect(() => {
     if (!BACKEND_CONFIGURED) { setBackend('offline'); return; }
@@ -207,7 +218,9 @@ export default function Page() {
     setPage(Math.floor((v - 1) / 200));
   }
   function share() {
-    const text = `🚗 WIN THE NIGHT! ${L.name} live draw tonight 9PM. Ticket ETB ${fmt(L.price)}. Pick your lucky numbers:`;
+    const text = currentOpen
+      ? `🚗 GECH CAR EQUB! ${L.name} live draw ${new Date(L.drawAt).toLocaleString('en-GB',{timeZone:'Africa/Addis_Ababa',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} EAT. Ticket ETB ${fmt(L.price)}. Pick your lucky numbers:`
+      : `🚗 GECH CAR EQUB! ${L.name} — next draw date coming soon, ticket sales opening soon. Ticket ETB ${fmt(L.price)}:`;
     if (navigator.share) navigator.share({ title: 'GECH CAR EQUB', text, url: location.href }).catch(() => {});
     else { navigator.clipboard?.writeText(text + ' ' + location.href); showToast('🔗 Link copied — share it!'); }
   }
@@ -312,7 +325,7 @@ export default function Page() {
 
   return (
     <div className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(245,197,66,.14),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(80,120,255,.10),transparent 60%),#050505' }}>
-      <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">{live ? (paymentsOpen ? '● LIVE — Ticket sales open' : '● LIVE — Ticket sales opening soon') : backend === 'connecting' ? '◐ Connecting…' : '⚠ Connection problem — please refresh'}</div>
+      <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">{backend === 'connecting' ? '◐ Connecting…' : !live ? '⚠ Connection problem — please refresh' : featuredOpen ? '● LIVE — Ticket sales open' : `● ${t.nextDrawSoon} — ${t.salesOpeningSoon}`}</div>
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-[rgba(245,197,66,.22)]">
         <div className="max-w-[1240px] mx-auto px-4 py-3 flex items-center gap-3.5 relative z-[2]">
           <button onClick={() => go('home')} className="text-left">
@@ -344,16 +357,22 @@ export default function Page() {
                 <World3D />
                 {/* Huge playful typography overlay */}
                 <div className="absolute inset-x-0 top-0 z-[6] px-4 pt-3 md:pt-6 pb-8 text-center md:text-left md:pl-10 pointer-events-none bg-gradient-to-b from-black/85 via-black/55 to-transparent">
-                  <span className="sticker inline-block bg-transparent border border-white/30 text-white/80 font-mono tracking-[.3em] text-[10px] md:text-[11px] px-4 py-2 rounded-full">● LIVE DRAW · BOLE, ADDIS ABABA</span>
+                  <span className="sticker inline-block bg-transparent border border-white/30 text-white/80 font-mono tracking-[.3em] text-[10px] md:text-[11px] px-4 py-2 rounded-full">{soon ? `● ${t.nextDrawSoon.toUpperCase()} · BOLE, ADDIS ABABA` : '● LIVE DRAW · BOLE, ADDIS ABABA'}</span>
                   <h1 className="playful uppercase leading-[.82] mt-3 text-white" style={{fontSize:'clamp(40px,8vw,104px)',letterSpacing:'-.03em',textShadow:'0 0 60px rgba(245,197,66,.25)'}}>
-                    {t.win} <span className="foil-dark">{t.night}</span>
+                    {soon ? t.soonWin : t.win} <span className="foil-dark">{soon ? t.soonNight : t.night}</span>
                   </h1>
                   <p className="mx-auto md:mx-0 mt-2 max-w-[430px] font-medium text-white/70 text-[14px] md:text-[15px] leading-snug bg-black/40 backdrop-blur px-4 py-2.5 rounded-2xl border border-white/10">
-                    <span className="text-[#b8860b] font-black">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> <span className="hidden sm:inline">{t.sub}</span>
+                    {soon ? <><span className="text-[#b8860b] font-black">የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል።</span> <span className="hidden sm:inline">{t.soonSub}</span></> : <><span className="text-[#b8860b] font-black">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> <span className="hidden sm:inline">{t.sub}</span></>}
                   </p>
                 </div>
                 {/* Countdown + CTAs pinned bottom */}
                 <div className="absolute inset-x-3 md:inset-x-6 bottom-[88px] md:bottom-5 z-[6] px-3 py-3 flex flex-col items-center gap-2.5 pointer-events-none [&_button]:pointer-events-auto bg-black/85 backdrop-blur-xl border border-white/15 rounded-[26px] shadow-2xl">
+                  {soon ? (
+                    <div className="text-center px-2">
+                      <p className="playful uppercase text-white text-[20px] md:text-[26px] leading-tight">{t.nextDrawSoon}</p>
+                      <p className="text-[#ffdf8a] text-[12px] md:text-[13px] font-extrabold tracking-widest uppercase mt-1">{t.salesOpeningSoon}{featured.price ? ` · ${featured.name} · ETB ${fmt(featured.price)}` : ''}</p>
+                    </div>
+                  ) : (
                   <div className="flex gap-2">
                     {cd.map((v, i) => (
                       <div key={i} className="cd-orb w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] grid place-items-center bg-[#17130c] border border-[rgba(245,197,66,.55)] shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
@@ -364,12 +383,13 @@ export default function Page() {
                       <div><b className="playful text-[13px] text-[#ffd166] block leading-tight px-1">{featured.name}</b><span className="text-[9px] tracking-widest text-white/70 font-black">{featured.price ? 'ETB ' + fmt(featured.price) : ''}</span></div>
                     </div>
                   </div>
+                  )}
                   <div className="flex gap-2 w-full justify-center">
-                    <button className={`${btn} playful flex-1 !text-[15px] md:!text-[17px] !px-3 !py-3.5 !rounded-full shadow-[0_8px_0_rgba(122,90,0,.55)] active:translate-y-1.5 active:shadow-none`} onClick={() => openDetail(0)} disabled={!lots.length}>{t.buyBtn}{featured.price ? ` — ETB ${fmt(featured.price)}` : ''}</button>
-                    <button className={`${ghost} playful !rounded-full !px-3.5 !py-3.5 text-sm whitespace-nowrap`} onClick={openDrawInfo}>{t.watch}</button>
+                    <button className={`${btn} playful flex-1 !text-[15px] md:!text-[17px] !px-3 !py-3.5 !rounded-full shadow-[0_8px_0_rgba(122,90,0,.55)] active:translate-y-1.5 active:shadow-none`} onClick={() => openDetail(0)} disabled={!lots.length}>{soon ? t.viewCars : `${t.buyBtn}${featured.price ? ` — ETB ${fmt(featured.price)}` : ''}`}</button>
+                    <button className={`${ghost} playful !rounded-full !px-3.5 !py-3.5 text-sm whitespace-nowrap`} onClick={openDrawInfo}>{soon ? t.drawInfo : t.watch}</button>
                   </div>
                   <div className="hidden md:flex flex-wrap gap-2 justify-center">
-                    {['🔴 LIVE now','✓ Official draw','telebirr · CBE Birr · COOPay','📩 Ticket confirmation','18+'].map((b,i) => (
+                    {(soon ? ['◐ Coming soon','✓ Official draw','telebirr · CBE Birr · COOPay','📩 Ticket confirmation','18+'] : ['🔴 LIVE now','✓ Official draw','telebirr · CBE Birr · COOPay','📩 Ticket confirmation','18+']).map((b,i) => (
                       <span key={b} className="sticker bg-black/50 backdrop-blur border border-white/15 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-widest text-white/70" style={{transform:`rotate(${i%2?1.5:-1.5}deg)`,animationDelay:(i*140)+'ms'}}>{b}</span>
                     ))}
                   </div>
@@ -391,9 +411,9 @@ export default function Page() {
               </div>
             </div>}
             <section className="py-6">
-              <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">ACTIVE LOTTERIES</p>
+              <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">{soon ? 'CARS · COMING SOON' : 'ACTIVE LOTTERIES'}</p>
               <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black">{t.choose}</h2>
-              <p className="text-[#b8ab8d] my-2 mb-5">Every draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.</p>
+              <p className="text-[#b8ab8d] my-2 mb-5">{soon ? `${t.nextDrawSoon}. ${t.salesOpeningSoon}. Every draw is live-streamed, winner verified by phone + ID, car handed over in Addis Ababa.` : 'Every draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.'}</p>
               {!lots.length && <div className={`${panel} text-center`}>{backend === 'offline' ? 'Could not load lotteries. Please refresh.' : 'Loading lotteries…'}</div>}
               <div className="swipe-row md:grid md:grid-cols-3 gap-4">
                 {lots.map((x, i) => { const pct = x.total ? Math.round(x.sold / x.total * 100) : 0; return (
@@ -401,7 +421,7 @@ export default function Page() {
                     <div className="h-[210px] relative overflow-hidden" style={{ background: 'radial-gradient(340px 180px at 50% 82%,rgba(245,197,66,.25),transparent 65%),linear-gradient(180deg,#1a1409,#070604 75%)' }}>
                       <MiniCar3D color={x.color} label={x.name} speed={0.8 + i * 0.35} />
                       <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
-                      <span className={`absolute z-[4] left-3 top-3 text-[11px] font-black tracking-widest px-2.5 py-1.5 rounded-full ${i ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300]' : 'bg-red-500 text-white'}`}>● {x.tag}</span>
+                      <span className={`absolute z-[4] left-3 top-3 text-[11px] font-black tracking-widest px-2.5 py-1.5 rounded-full ${i ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300]' : 'bg-red-500 text-white'}`}>● {lotSalesOpen(x) ? x.tag : 'COMING SOON'}</span>
                       <button aria-label="favourite" onClick={() => { const f = new Set(favs); f.has(i) ? f.delete(i) : f.add(i); setFavs(f); localStorage.setItem('gce_favs', JSON.stringify([...f])); showToast(f.has(i) ? '♥ Saved to favourites' : 'Removed from favourites'); }}
                         className={`absolute z-[4] top-3 right-3 w-10 h-10 rounded-full bg-black/55 border border-[rgba(245,197,66,.3)] text-lg ${favs.has(i) ? 'text-[#f5c542]' : 'text-white'}`}>{favs.has(i) ? '♥' : '♡'}</button>
                     </div>
@@ -409,8 +429,8 @@ export default function Page() {
                       <p className="text-[#b8ab8d] text-[13px] mt-0.5">{x.spec}</p>
                       <div className="flex justify-between text-[#b8ab8d] text-[13px] my-2.5"><span>🎟 <b className="text-[#ffdf8a]">ETB {fmt(x.price)}</b></span><span>{fmt(x.sold)} / {fmt(x.total)} sold</span><b className="text-[#ffdf8a]">{pct}%</b></div>
                       <div className="h-[13px] bg-[#26200f] rounded-full overflow-hidden"><i className="block h-full bg-gradient-to-r from-[#b8860b] to-[#fff0b3]" style={{ width: pct + '%' }} /></div>
-                      <div className="flex justify-between text-[#b8ab8d] text-[13px] my-2.5"><span>👥 {fmt(x.part)} players</span><span>🕘 {x.drawAt ? new Date(x.drawAt).toLocaleString('en-GB',{timeZone:'Africa/Addis_Ababa',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) + ' EAT' : ''}</span></div>
-                      <button className={`${btn} w-full`} onClick={() => openDetail(i)}>{t.pick}</button></div>
+                      <div className="flex justify-between text-[#b8ab8d] text-[13px] my-2.5"><span>👥 {fmt(x.part)} players</span><span>🕘 {lotSalesOpen(x) ? new Date(x.drawAt).toLocaleString('en-GB',{timeZone:'Africa/Addis_Ababa',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) + ' EAT' : t.nextDrawSoon}</span></div>
+                      <button className={`${btn} w-full`} onClick={() => openDetail(i)}>{lotSalesOpen(x) ? t.pick : t.viewCars}</button></div>
                   </article>); })}
               </div>
             </section>
@@ -418,9 +438,12 @@ export default function Page() {
               <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">HOW IT WORKS</p>
               <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black mb-5">Three steps to the keys</h2>
               <div className="grid md:grid-cols-3 gap-3">
-                {[['01', 'Pick lucky numbers', 'Choose from the live number board, search your favourite, or let Quick Pick surprise you.'],
+                {(soon ? [['01', 'Pick your car', 'See the cars and ticket prices. Next draw date coming soon.'],
+                  ['02', 'Sales opening soon', 'When sales open: pay with telebirr or CBE Birr, send your payment proof, and we approve it manually.'],
+                  ['03', 'Watch it live', 'The draw will happen live at the announced time. Winner announced on the spot.']]
+                : [['01', 'Pick lucky numbers', 'Choose from the live number board, search your favourite, or let Quick Pick surprise you.'],
                   ['02', 'Pay in seconds', 'telebirr, CBE Birr or COOPay. Your ticket is confirmed here and saved in My Tickets.'],
-                  ['03', 'Watch it live', 'The draw happens live at the scheduled time. Winner announced on the spot.']].map(([n, h, p],i) => (
+                  ['03', 'Watch it live', 'The draw happens live at the scheduled time. Winner announced on the spot.']]).map(([n, h, p],i) => (
                   <div key={n} style={{animationDelay:(i*120)+'ms'}} className="stagger p-5 border border-[rgba(245,197,66,.22)] rounded-3xl bg-white/[.03]">
                     <b className="text-4xl block text-transparent" style={{ WebkitTextStroke: '1.5px #f5c542' }}>{n}</b>
                     <h3 className="font-extrabold mt-2">{h}</h3><p className="text-[#b8ab8d] leading-relaxed mt-1.5">{p}</p></div>
@@ -429,7 +452,7 @@ export default function Page() {
             </section>
             <section className="py-6">
               <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🏆 RECENT WINNERS</p>
-              <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black mb-4">They drive tonight</h2>
+              <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black mb-4">{soon ? 'First winner coming soon' : 'They drive tonight'}</h2>
               {winnersList.length ? winnersList.slice(0, 3).map((w,i) => <Winner key={w.no} w={w} d={i*110} />) : <div className={`${panel} text-center text-[#b8ab8d]`}>No winners yet — the first winner will appear here after the official draw.</div>}
               {winnersList.length > 0 && <button className={`${ghost} mt-2`} onClick={() => go('winners')}>See all winners →</button>}
             </section>
@@ -445,7 +468,7 @@ export default function Page() {
                   <MiniCar3D key={L.name} color={L.color} label={L.name} interactive speed={1} />
                   <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
                   <div className="absolute top-3 right-3 z-[4] bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#211600] rounded-2xl px-3.5 py-2.5 font-black shadow-xl">🎟 ETB {fmt(L.price)}</div>
-                  <div className="absolute z-[4] inset-x-0 bottom-0 bg-black/88 backdrop-blur px-5 py-3.5 border-t border-white/10"><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">● LIVE DRAW</p>
+                  <div className="absolute z-[4] inset-x-0 bottom-0 bg-black/88 backdrop-blur px-5 py-3.5 border-t border-white/10"><p className="text-[#f5c542] tracking-[.3em] text-[11px] font-black">{currentOpen ? '● LIVE DRAW' : `● ${t.nextDrawSoon.toUpperCase()}`}</p>
                     <h2 className="text-[clamp(26px,5vw,44px)] font-extrabold">{L.name}</h2>
                     <p className="text-[#b8ab8d] text-sm">{L.spec} · <b className="text-[#ffdf8a]">ETB {fmt(L.price)}</b> / ticket · {fmt(L.total)} tickets</p></div>
                 </div>
@@ -455,6 +478,7 @@ export default function Page() {
                   ))}
                 </div>
                 <div className={`${panel} mt-4`}>
+                  {!currentOpen && <div className="mb-4 border border-[rgba(245,197,66,.5)] bg-[rgba(245,197,66,.08)] rounded-2xl px-4 py-3 text-sm"><b className="text-[#ffdf8a]">{t.nextDrawSoon}.</b> <span className="text-[#b8ab8d]">{t.salesOpeningSoon} — you can view the numbers, but checkout is closed. Do not pay yet.</span></div>}
                   <h3 className="font-extrabold text-lg">🎲 Pick your lucky numbers</h3>
                   <div className="flex gap-3.5 flex-wrap text-xs text-[#b8ab8d] my-3">
                     {[['#1d190f', t.avail], ['linear-gradient(135deg,#ffe89a,#b8860b)', t.selected], ['#33270c', t.pending], ['#2a1414', t.sold], ['#0f2e1e', 'Mine']].map(([bg, k]) => (
@@ -501,12 +525,12 @@ export default function Page() {
                 <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">{t.selected} numbers</label>
                 <div className="flex gap-2 flex-wrap">{selArr.length ? selArr.map(n => <button key={n} className={chip(true)} onClick={() => toggleNum(n)}>#{pad(n)} ✕</button>) : <span className="text-[#b8ab8d] text-sm">None yet — tap a number</span>}</div>
                 <div className="mt-3"><Summary /></div>
-                <button className={`${btn} w-full mt-3`} disabled={!selArr.length} onClick={() => { setStep(1); setErr(''); go('checkout'); }}>Continue to Checkout →</button>
+                <button className={`${btn} w-full mt-3`} disabled={!currentOpen || !selArr.length} onClick={() => { setStep(1); setErr(''); go('checkout'); }}>{currentOpen ? 'Continue to Checkout →' : t.salesSoon}</button>
                 <button className={`${ghost} w-full mt-2.5`} onClick={share}>↗ Share with friends</button>
                 <p className="text-[#b8ab8d] text-xs leading-relaxed mt-3.5">Winner verified by phone + ID · 18+ only</p>
               </aside>
             </div>
-            {selArr.length > 0 && (
+            {currentOpen && selArr.length > 0 && (
               <div className="sheet-in fixed left-3 right-3 bottom-[calc(92px+env(safe-area-inset-bottom))] md:left-auto md:right-8 md:bottom-6 z-[55] bg-[rgba(20,17,11,.96)] backdrop-blur border border-[rgba(245,197,66,.5)] rounded-3xl p-4 flex gap-3 items-center justify-between shadow-2xl mt-4">
                 <div><b>{selArr.length}</b> tickets · <b className="text-[#ffdf8a]">ETB {fmt(L.price * selArr.length)}</b></div>
                 <button className={`${btn} !px-5 !py-3 text-sm`} onClick={() => { setStep(1); go('checkout'); }}>{t.checkout}</button>
@@ -522,6 +546,7 @@ export default function Page() {
             <div className="flex gap-2 my-5">{['1 · Your Info', '2 · Payment', '3 · Confirm'].map((s, i) => (
               <div key={s} className={`flex-1 text-center py-3 px-1 rounded-xl border text-xs font-extrabold ${step === i + 1 ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300] border-transparent' : step > i + 1 ? 'text-[#35e08a] border-[rgba(53,224,138,.5)] bg-[#17130c]' : 'bg-[#17130c] border-[rgba(245,197,66,.22)] text-[#b8ab8d]'}`}>{s}</div>
             ))}</div>
+            {!currentOpen && <div className="mb-4 border border-[rgba(245,197,66,.5)] bg-[rgba(245,197,66,.08)] rounded-2xl px-4 py-3 text-sm"><b className="text-[#ffdf8a]">{t.nextDrawSoon}.</b> <span className="text-[#b8ab8d]">{t.salesOpeningSoon} — checkout is closed. Do not pay yet.</span></div>}
             <div className="grid md:grid-cols-[1.25fr_.75fr] gap-5 items-start">
               <div key={step} className={`${panel} step-in`}>
                 {step === 1 && (<div><h3 className="font-extrabold text-lg">Who is playing?</h3>
@@ -609,7 +634,7 @@ export default function Page() {
             {(shown ?? tickets).length ? (shown ?? tickets).map((x, i) => <TicketCard key={x.lot + '-' + x.no + '-' + i} x={x} />) : (
               <div className={`${panel} text-center !p-10`}><div className="text-5xl">🎟</div><h3 className="font-extrabold mt-2">No tickets yet</h3>
                 <p className="text-[#b8ab8d] my-2 mb-4">Your lucky numbers will appear here.</p>
-                <button className={btn} onClick={() => openDetail(0)}>Buy Your First Ticket</button></div>
+                <button className={btn} onClick={() => openDetail(0)}>{soon ? t.viewCars : 'Buy Your First Ticket'}</button></div>
             )}
           </section>
         )}
@@ -620,7 +645,7 @@ export default function Page() {
             <h2 className="text-[clamp(30px,6vw,52px)] uppercase tracking-tight font-black">Hall of fame</h2>
             <p className="text-[#b8ab8d] my-2 mb-5">Phone numbers are masked for privacy. Every winner verified by phone + ID before handover.</p>
             {winnersList.length ? winnersList.map((w,i) => <Winner key={w.no} w={w} d={i*90} />) : <div className={`${panel} text-center text-[#b8ab8d]`}>No winners yet — the first winner will appear here after the official draw.</div>}
-            <button className={`${btn} mt-3`} onClick={openDrawInfo}>{t.watch}</button>
+            <button className={`${btn} mt-3`} onClick={openDrawInfo}>{soon ? t.drawInfo : t.watch}</button>
           </section>
         )}
 
@@ -659,7 +684,7 @@ export default function Page() {
         <footer className="border-t border-[rgba(245,197,66,.22)] py-8 pb-5 text-[#b8ab8d] text-[13px] leading-loose mt-8">
           <b className="text-[#ffdf8a]">GECH CAR EQUB</b> · Bole, Addis Ababa · Live car draw · Ethiopia<br />
           18+ only. Play responsibly. Winner verified by phone + ID.<br />
-          telebirr · CBE Birr · COOPay · መኪናውን ዛሬ ሌሊት ያሸንፉ
+          telebirr · CBE Birr · COOPay · {soon ? 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል' : 'መኪናውን ዛሬ ሌሊት ያሸንፉ'}
         </footer>
       </main>
 
@@ -679,16 +704,18 @@ export default function Page() {
         const closes = lot.salesCloseAt ? new Date(lot.salesCloseAt).toLocaleString('en-GB', { timeZone: 'Africa/Addis_Ababa', hour: 'numeric', minute: '2-digit' }) + ' EAT' : null;
         const winner = winnersList.find(w => w.car === lot.name);
         const drawPast = lot.drawAt && new Date(lot.drawAt) <= new Date();
+        const lotOpen = lotSalesOpen(lot);
         return (
         <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur grid items-end md:place-items-center p-0 md:p-4" onClick={()=>setDraw(null)}>
           <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-[rgba(245,197,66,.55)] rounded-t-[32px] md:rounded-[30px] px-5 md:px-7 pt-4 pb-[calc(28px+env(safe-area-inset-bottom))] md:py-7 relative overflow-hidden max-h-[94dvh] overflow-y-auto"
             style={{ background: 'radial-gradient(500px 300px at 50% 0,rgba(245,197,66,.25),transparent),#12100a' }}>
             <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-3"/>
-            <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">● LIVE DRAW{lot.location ? ` · ${lot.location.toUpperCase()}` : ''}</p>
+            <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">{lotOpen ? '● LIVE DRAW' : `● ${t.nextDrawSoon.toUpperCase()}`}{lot.location ? ` · ${lot.location.toUpperCase()}` : ''}</p>
             <h2 className="text-[32px] md:text-[38px] uppercase tracking-tight font-black mt-1.5 leading-none">{lot.name}</h2>
-            <p className="text-[#b8ab8d] text-sm mt-1.5">{lot.spec}{lot.tag ? ` · ${lot.tag}` : ''}{lot.status ? ` · ${lot.status}` : ''}</p>
+            <p className="text-[#b8ab8d] text-sm mt-1.5">{lot.spec}{lotOpen && lot.tag ? ` · ${lot.tag}` : ''}{lotOpen && lot.status ? ` · ${lot.status}` : ` · ${t.salesOpeningSoon}`}</p>
 
-            <p className="text-[11px] tracking-[.28em] font-black text-[#8a7a5c] mt-5">{drawPast ? 'DRAW TIME' : 'COUNTDOWN TO THE DRAW'}</p>
+            <p className="text-[11px] tracking-[.28em] font-black text-[#8a7a5c] mt-5">{lotOpen ? 'COUNTDOWN TO THE DRAW' : t.nextDrawSoon.toUpperCase()}</p>
+            {lotOpen ? (
             <div className="flex gap-2 justify-center mt-2">
               {cd.map((v,i) => (
                 <div key={i} className="w-[68px] h-[64px] rounded-[20px] grid place-items-center bg-[#17130c] border border-[rgba(245,197,66,.55)]">
@@ -696,7 +723,10 @@ export default function Page() {
                 </div>
               ))}
             </div>
-            <p className="text-[#b8ab8d] text-sm mt-2">Draw: <b className="text-[#ffdf8a]">{when}</b>{closes && !drawPast ? <> · Sales close {closes}</> : null}</p>
+            ) : (
+              <p className="playful uppercase text-white text-[22px] leading-tight mt-2 px-2">{t.nextDrawSoon}</p>
+            )}
+            <p className="text-[#b8ab8d] text-sm mt-2">{lotOpen ? <>Draw: <b className="text-[#ffdf8a]">{when}</b>{closes ? <> · Sales close {closes}</> : null}</> : <>{t.salesOpeningSoon} — checkout is closed. Do not pay yet.</>}</p>
 
             <div className="grid grid-cols-4 gap-2 mt-4">
               {[[`ETB ${fmt(lot.price)}`,'Ticket'],[`${fmt(lot.sold)} / ${fmt(lot.total)}`,'Sold'],[fmt(remaining),'Remaining'],[fmt(lot.part),'Players']].map(([v,k])=>(
@@ -716,7 +746,7 @@ export default function Page() {
                 <div className="text-[9px] tracking-[.24em] text-[#8a7a5c] font-black mt-1">{winner ? 'WINNING NUMBER' : 'WINNING NUMBER'}</div>
               </div>
             </div>
-            <p className="text-[#b8ab8d] text-sm -mt-1">{winner ? `🏆 ${winner.n} won with #${pad(winner.no)}` : drawPast ? 'The winning number will appear here after the official draw.' : 'The winning number will appear here at the draw.'}</p>
+            <p className="text-[#b8ab8d] text-sm -mt-1">{winner ? `🏆 ${winner.n} won with #${pad(winner.no)}` : lotOpen ? 'The winning number will appear here at the draw.' : 'The winning number will appear here after the official draw.'}</p>
 
             <div className="text-left bg-white/[.03] border border-[rgba(245,197,66,.22)] rounded-3xl p-4 mt-4">
               <div className="flex items-center justify-between gap-2">
@@ -730,9 +760,9 @@ export default function Page() {
                 </div>
               ) : (
                 <div className="mt-2">
-                  <p className="text-[#b8ab8d] text-sm">You have no tickets yet for this draw.</p>
+                  <p className="text-[#b8ab8d] text-sm">{lotOpen ? 'You have no tickets yet for this draw.' : 'No tickets yet — sales have not opened.'}</p>
                   <div className="flex gap-2 flex-wrap mt-3">
-                    <button className={`${btn} !px-4 !py-3 text-sm flex-1`} onClick={() => { setDraw(null); openDetail(Math.max(0, lots.findIndex(x=>x.id===lot.id))); }}>Buy Ticket — ETB {fmt(lot.price)}</button>
+                    <button className={`${btn} !px-4 !py-3 text-sm flex-1`} onClick={() => { setDraw(null); openDetail(Math.max(0, lots.findIndex(x=>x.id===lot.id))); }}>{lotOpen ? `Buy Ticket — ETB ${fmt(lot.price)}` : t.viewCars}</button>
                     <button className={`${ghost} !px-4 !py-3 text-sm`} onClick={() => { setDraw(null); go('tickets'); }}>Find My Tickets</button>
                   </div>
                 </div>
@@ -740,7 +770,7 @@ export default function Page() {
             </div>
 
             <div className="mt-4 flex gap-2.5 justify-center flex-wrap">
-              {lot.streamUrl && <a className={btn} href={lot.streamUrl} target="_blank" rel="noreferrer">▶ Watch Stream</a>}
+              {lotOpen && lot.streamUrl && <a className={btn} href={lot.streamUrl} target="_blank" rel="noreferrer">▶ Watch Stream</a>}
               <button className={ghost} onClick={() => setDraw(null)}>Close</button>
             </div>
           </div>
