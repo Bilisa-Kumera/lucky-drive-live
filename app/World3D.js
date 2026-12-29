@@ -317,13 +317,13 @@ export default function World3D() {
     <div className="absolute inset-0">
       <div ref={mountRef} className="absolute inset-0" style={{ opacity: loaded ? 1 : 0, transition: 'opacity 1s ease' }} />
       {!loaded && !failed && (
-        <span className="absolute top-[42%] left-1/2 -translate-x-1/2 z-[3] whitespace-nowrap bg-black/70 backdrop-blur text-[#ffdf8a] border border-white/15 text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full pointer-events-none shadow">
+        <span className="absolute top-[42%] left-1/2 -translate-x-1/2 z-[3] whitespace-nowrap bg-black/70 backdrop-blur text-[#ffdf8a] border border-white/15 text-[11px] font-black tracking-[.14em] px-3 py-1.5 rounded-full pointer-events-none shadow">
           <span className="inline-block animate-spin mr-1.5">◐</span>BUILDING 3D WORLD…
         </span>
       )}
       {failed && (
         <button onClick={() => { setFailed(false); setLoaded(false); setAttempt(a => a + 1); }}
-          className="absolute top-4 left-4 z-[4] bg-white/90 text-[#7a5a00] text-[11px] font-black tracking-widest px-3 py-2 rounded-full shadow">
+          className="absolute top-4 left-4 z-[4] bg-white/90 text-[#7a5a00] text-[11px] font-black tracking-[.14em] px-3 py-2 rounded-full shadow">
           ◉ 3D UNAVAILABLE · TAP TO RETRY
         </button>
       )}
@@ -333,19 +333,19 @@ export default function World3D() {
         <div className="flex gap-2 pointer-events-auto">
           {[['left','◀'],['right','▶']].map(([k,icon]) => (
             <button key={k} aria-label={k} onPointerDown={press(k,true)} onPointerUp={press(k,false)} onPointerLeave={press(k,false)} onPointerCancel={press(k,false)} onContextMenu={e=>e.preventDefault()}
-              className="w-12 h-12 md:w-[64px] md:h-[64px] rounded-full bg-[#2b2118]/85 backdrop-blur text-[#ffd166] text-2xl font-black shadow-[0_6px_0_rgba(0,0,0,.45)] active:translate-y-1 active:shadow-none border-2 border-[#ffd166]/60" style={{touchAction:'none'}}>{icon}</button>
+              className="w-[52px] h-[52px] md:w-16 md:h-16 rounded-full bg-black/65 backdrop-blur text-[#ffd166] text-2xl font-bold shadow-xl active:scale-95 transition border border-white/25" style={{touchAction:'none'}}>{icon}</button>
           ))}
         </div>
         <div className="hidden sm:flex flex-col items-center gap-1 pointer-events-none">
-          <span ref={modeRef} className="bg-black/70 backdrop-blur text-white/80 border border-white/15 text-[11px] font-black tracking-widest px-3 py-1.5 rounded-full shadow">🤖 AUTO · grab controls!</span>
+          <span ref={modeRef} className="bg-black/70 backdrop-blur text-white/80 border border-white/15 text-[11px] font-black tracking-[.14em] px-3 py-1.5 rounded-full shadow">🤖 AUTO · grab controls!</span>
           <span ref={speedRef} className="bg-[#2b2118]/85 text-[#ffd166] text-xs font-black px-3 py-1 rounded-full tabular-nums">0 km/h</span>
-          <span className="text-white/60 text-[10px] font-black tracking-widest bg-black/50 border border-white/10 px-2 py-0.5 rounded-full">WASD / ARROWS · DRAG = STEER</span>
+          <span className="text-white/60 text-[10px] font-black tracking-[.14em] bg-black/50 border border-white/10 px-2 py-0.5 rounded-full">WASD / ARROWS · DRAG = STEER</span>
         </div>
         <div className="flex gap-2 items-end pointer-events-auto">
           <button aria-label="brake" onPointerDown={press('brake',true)} onPointerUp={press('brake',false)} onPointerLeave={press('brake',false)} onPointerCancel={press('brake',false)} onContextMenu={e=>e.preventDefault()}
-            className="w-12 h-12 md:w-[64px] md:h-[64px] rounded-full bg-[#c0392b]/90 backdrop-blur text-white text-[11px] font-black tracking-wider shadow-[0_6px_0_rgba(0,0,0,.45)] active:translate-y-1 active:shadow-none border-2 border-white/60" style={{touchAction:'none'}}>BRAKE</button>
+            className="w-[52px] h-[52px] md:w-16 md:h-16 rounded-full bg-[#b42318]/90 backdrop-blur text-white text-[10px] font-extrabold tracking-[.08em] shadow-xl active:scale-95 transition border border-white/30" style={{touchAction:'none'}}>BRAKE</button>
           <button aria-label="accelerate" onPointerDown={press('gas',true)} onPointerUp={press('gas',false)} onPointerLeave={press('gas',false)} onPointerCancel={press('gas',false)} onContextMenu={e=>e.preventDefault()}
-            className="w-[58px] h-[58px] md:w-[80px] md:h-[80px] rounded-full bg-gradient-to-br from-[#7be495] to-[#1e9e57] text-white text-[12px] font-black tracking-wider shadow-[0_7px_0_rgba(10,90,45,.55)] active:translate-y-1 active:shadow-none border-2 border-white/70" style={{touchAction:'none'}}>GAS ▲</button>
+            className="w-[60px] h-[60px] md:w-20 md:h-20 rounded-full bg-gradient-to-br from-[#32b67a] to-[#147a4d] text-white text-[11px] font-extrabold tracking-[.08em] shadow-xl active:scale-95 transition border border-white/30" style={{touchAction:'none'}}>GAS ▲</button>
         </div>
       </div>
     </div>

@@ -69,6 +69,7 @@ export default function Page() {
   const [busy, setBusy] = useState(false);
   const live = backend === 'live';
   const t = T[lang];
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const L = lots[cur] || lots[0] || EMPTY_LOT;
   const demoMode = config?.app?.demoMode === true;
   const paymentsOpen = live && payMethods.some(m => m.receiverAccount); // manual approval: receiver account is the gate
@@ -288,14 +289,14 @@ export default function Page() {
     } catch (e) { setDraw(d => d && d.lotteryId === lot.id ? { ...d, myLoading: false } : d); }
   }
 
-  const btn = 'min-h-[56px] touch-manipulation bg-gradient-to-br from-[#ffe89a] via-[#f5c542] to-[#c9930a] text-[#1c1300] font-black px-6 py-4 rounded-2xl shadow-[0_12px_34px_rgba(245,197,66,.28)] transition hover:-translate-y-0.5 active:scale-[.98] disabled:opacity-40 disabled:translate-y-0';
-  const ghost = 'min-h-[52px] touch-manipulation bg-transparent text-white border border-white/40 font-mono uppercase tracking-widest font-extrabold px-5 py-4 rounded-2xl transition hover:border-[#f5c542] active:translate-y-1 active:shadow-none';
-  const panel = 'bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl p-5';
-  const inp = 'w-full bg-[#0d0b07] border border-[rgba(245,197,66,.25)] rounded-xl px-4 py-3.5 outline-none focus:border-[#f5c542]';
-  const chip = on => `min-h-[44px] px-4 py-2.5 touch-manipulation rounded-full text-[13px] font-extrabold border transition ${on ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300] border-transparent' : 'bg-[#1a160e] text-[#b8ab8d] border-[rgba(245,197,66,.22)]'}`;
+  const btn = 'inline-flex items-center justify-center gap-2 min-h-[52px] touch-manipulation bg-gradient-to-br from-[#ffe89a] via-[#f5c542] to-[#d9a514] text-[#1c1300] text-[15px] leading-snug font-extrabold px-6 py-3.5 rounded-2xl shadow-[0_10px_28px_rgba(245,197,66,.22)] transition hover:-translate-y-0.5 active:scale-[.98] disabled:opacity-45 disabled:translate-y-0 text-center text-balance';
+  const ghost = 'inline-flex items-center justify-center gap-2 min-h-[52px] touch-manipulation bg-white/[.03] text-white border border-white/25 text-[15px] leading-snug font-bold px-5 py-3.5 rounded-2xl transition hover:border-[#f5c542] hover:bg-white/[.06] active:scale-[.98] text-center text-balance';
+  const panel = 'bg-gradient-to-b from-[#151310] to-[#0d0c0a] border border-white/10 rounded-3xl p-5 md:p-6 shadow-[0_18px_50px_rgba(0,0,0,.35)]';
+  const inp = 'w-full min-h-[52px] bg-[#0a0908] text-white placeholder:text-[#8f8a80] border border-white/15 rounded-2xl px-4 py-3.5 leading-relaxed outline-none transition focus:border-[#f5c542] focus:ring-2 focus:ring-[rgba(245,197,66,.25)]';
+  const chip = on => `inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 touch-manipulation rounded-full text-[13px] leading-snug font-bold border transition ${on ? 'bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#1c1300] border-transparent' : 'bg-white/[.03] text-[#c9c2b4] border-white/15 hover:border-[rgba(245,197,66,.55)]'}`;
 
   const Winner = ({ w, d=0 }) => (
-    <div style={{animationDelay:d+'ms'}} className="stagger flex gap-3.5 items-center p-4 border border-[rgba(245,197,66,.22)] rounded-2xl bg-white/[.03] mb-2.5">
+    <div style={{animationDelay:d+'ms'}} className="stagger flex gap-3.5 items-center p-4 border border-white/10 rounded-2xl bg-white/[.03] mb-2.5">
       <div className="w-[50px] h-[50px] rounded-full grid place-items-center bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#211600] font-black text-lg shrink-0">{w.n[0]}</div>
       <div><b>{w.n}</b> · {w.c}<small className="block text-[#b8ab8d] mt-0.5">{w.car} · {w.d} · {String(w.ph).includes('•') ? w.ph : mask(w.ph)}</small></div>
       <div className="ml-auto text-right"><b className="text-[#ffdf8a] text-lg">#{pad(w.no)}</b><small className="block text-[#b8ab8d]">WINNER 🏆</small></div>
@@ -324,13 +325,13 @@ export default function Page() {
   );
 
   return (
-    <div className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(245,197,66,.14),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(80,120,255,.10),transparent 60%),#050505' }}>
-      <div className="bg-gradient-to-r from-[#3a2a00] via-[#6b4e00] to-[#3a2a00] text-center text-xs font-extrabold tracking-widest py-2 text-[#ffe9a8] relative z-10">{backend === 'connecting' ? '◐ Connecting…' : !live ? '⚠ Connection problem — please refresh' : featuredOpen ? '● LIVE — Ticket sales open' : `● ${t.nextDrawSoon} — ${t.salesOpeningSoon}`}</div>
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-[rgba(245,197,66,.22)]">
-        <div className="max-w-[1240px] mx-auto px-4 py-3 flex items-center gap-3.5 relative z-[2]">
+    <div data-lang={lang} className="grain min-h-screen overflow-x-clip" style={{ background: 'radial-gradient(900px 520px at 85% 0,rgba(245,197,66,.14),transparent 60%),radial-gradient(800px 520px at 0 30%,rgba(80,120,255,.10),transparent 60%),#050505' }}>
+      <div className="bg-gradient-to-r from-[#2e2100] via-[#574000] to-[#2e2100] text-center text-[10px] sm:text-[11px] md:text-xs leading-snug font-bold tracking-[.02em] px-3 py-2.5 whitespace-nowrap overflow-hidden text-ellipsis text-[#ffe9a8] relative z-10 text-balance">{backend === 'connecting' ? '◐ Connecting…' : !live ? '⚠ Connection problem — please refresh' : featuredOpen ? '● LIVE — Ticket sales open' : `● ${t.nextDrawSoon} — ${t.salesOpeningSoon}`}</div>
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-[rgba(7,6,4,.82)] border-b border-white/10">
+        <div className="max-w-[1240px] mx-auto px-4 md:px-6 py-3.5 flex items-center gap-3 md:gap-4 relative z-[2]">
           <button onClick={() => go('home')} className="text-left">
-            <span className="foil font-black tracking-[.1em] text-[16px] md:text-[19px] whitespace-nowrap">GECH CAR EQUB</span>
-            <small className="block text-[9px] tracking-[.34em] text-[#b8ab8d] font-bold">መኪና እቁብ · LIVE CAR EQUB · ETHIOPIA</small>
+            <span className="foil font-extrabold tracking-[.08em] text-[16px] md:text-[19px] leading-none whitespace-nowrap">GECH CAR EQUB</span>
+            <small className="block mt-1 text-[9px] leading-none tracking-[.2em] text-[#b8ab8d] font-semibold whitespace-nowrap">መኪና እቁብ · LIVE CAR EQUB · ETHIOPIA</small>
           </button>
           <nav className="hidden md:flex gap-6 ml-7 text-[#b8ab8d] font-semibold text-sm">
             {[['home', t.home], ['tickets', t.myTickets], ['winners', t.winners]].map(([s, label]) => (
@@ -339,16 +340,16 @@ export default function Page() {
           </nav>
           <div className="flex-1" />
           {viewers != null && <div className="hidden md:flex items-center gap-2 border border-red-400/50 text-red-200 px-3 py-1.5 rounded-full text-xs font-extrabold"><span className="w-2 h-2 rounded-full bg-red-500" style={{ animation: 'pulseDot 1.2s infinite' }} />{fmt(viewers)} watching</div>}
-          <div className="flex bg-[#1a160e] border border-[rgba(245,197,66,.22)] rounded-full p-[3px]">
+          <div className="flex bg-white/[.03] border border-white/10 rounded-full p-[3px]">
             {[['en', 'EN'], ['am', 'አማ'], ['om', 'OM']].map(([l, label]) => (
               <button key={l} onClick={() => { setLang(l); showToast(l === 'am' ? 'አማርኛ ተመርጧል ✓' : l === 'om' ? 'Afaan Oromoo filatame ✓' : 'English selected ✓'); }}
-                className={`px-2.5 py-1.5 rounded-full font-extrabold text-xs ${lang === l ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1a1200]' : 'text-[#b8ab8d]'}`}>{label}</button>
+                className={`min-w-[42px] min-h-[36px] px-2.5 py-1.5 rounded-full font-bold text-xs leading-none transition ${lang === l ? 'bg-gradient-to-br from-[#ffe89a] to-[#d9a514] text-[#1a1200]' : 'text-[#c9c2b4] hover:text-white'}`}>{label}</button>
             ))}
           </div>
         </div>
       </header>
 
-      <main key={screen} className="page-in max-w-[1240px] mx-auto px-4 relative z-[2] pb-36 md:pb-0">
+      <main key={screen} className="page-in max-w-[1240px] mx-auto px-4 md:px-6 relative z-[2] pb-36 md:pb-0">
         {screen === 'home' && (
           <section className="anim-fade">
             <div className="relative left-1/2 -translate-x-1/2 w-screen h-[195vh] -mt-0">
@@ -356,27 +357,27 @@ export default function Page() {
                 style={{background:'radial-gradient(700px 420px at 50% 78%,rgba(245,197,66,.20),transparent 65%),linear-gradient(180deg,#0a0a0c 0%,#050505 55%,#0d0b07 100%)'}}>
                 <World3D />
                 {/* Huge playful typography overlay */}
-                <div className="absolute inset-x-0 top-0 z-[6] px-4 pt-3 md:pt-6 pb-8 text-center md:text-left md:pl-10 pointer-events-none bg-gradient-to-b from-black/85 via-black/55 to-transparent">
-                  <span className="sticker inline-block bg-transparent border border-white/30 text-white/80 font-mono tracking-[.3em] text-[10px] md:text-[11px] px-4 py-2 rounded-full">{soon ? `● ${t.nextDrawSoon.toUpperCase()} · BOLE, ADDIS ABABA` : '● LIVE DRAW · BOLE, ADDIS ABABA'}</span>
-                  <h1 className="playful uppercase leading-[.82] mt-3 text-white" style={{fontSize:'clamp(40px,8vw,104px)',letterSpacing:'-.03em',textShadow:'0 0 60px rgba(245,197,66,.25)'}}>
+                <div className="absolute inset-x-0 top-0 z-[6] px-4 md:px-10 pt-4 md:pt-8 pb-10 text-center md:text-left pointer-events-none bg-gradient-to-b from-black/85 via-black/55 to-transparent">
+                  <span className="sticker inline-block max-w-full bg-black/45 backdrop-blur border border-white/25 text-white/85 tracking-[.16em] leading-relaxed text-[10px] md:text-[11px] font-bold px-4 py-2 rounded-full text-balance">{soon ? `● ${t.nextDrawSoon.toUpperCase()}` : '● LIVE DRAW · BOLE, ADDIS ABABA'}</span>
+                  <h1 className="playful uppercase leading-[.95] mt-4 text-white text-balance" style={{fontSize:'clamp(42px,7.5vw,96px)',letterSpacing:'-.035em',textShadow:'0 0 60px rgba(245,197,66,.25)'}}>
                     {soon ? t.soonWin : t.win} <span className="foil-dark">{soon ? t.soonNight : t.night}</span>
                   </h1>
-                  <p className="mx-auto md:mx-0 mt-2 max-w-[430px] font-medium text-white/70 text-[14px] md:text-[15px] leading-snug bg-black/40 backdrop-blur px-4 py-2.5 rounded-2xl border border-white/10">
-                    {soon ? <><span className="text-[#b8860b] font-black">የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል።</span> <span className="hidden sm:inline">{t.soonSub}</span></> : <><span className="text-[#b8860b] font-black">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> <span className="hidden sm:inline">{t.sub}</span></>}
+                  <p className="mx-auto md:mx-0 mt-3 max-w-[460px] font-medium text-white/80 text-[14px] md:text-[15px] leading-relaxed bg-black/45 backdrop-blur px-4 py-3 rounded-2xl border border-white/10 text-balance">
+                    {soon ? t.soonSub : t.sub}
                   </p>
                 </div>
                 {/* Countdown + CTAs pinned bottom */}
-                <div className="absolute inset-x-3 md:inset-x-6 bottom-[88px] md:bottom-5 z-[6] px-3 py-3 flex flex-col items-center gap-2.5 pointer-events-none [&_button]:pointer-events-auto bg-black/85 backdrop-blur-xl border border-white/15 rounded-[26px] shadow-2xl">
+                <div className="absolute inset-x-3 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[min(880px,calc(100%-48px))] bottom-[88px] md:bottom-6 z-[6] px-4 py-4 md:px-6 md:py-5 flex flex-col items-center gap-3.5 pointer-events-none [&_button]:pointer-events-auto bg-black/85 backdrop-blur-xl border border-white/15 rounded-[24px] shadow-2xl">
                   {soon ? (
                     <div className="text-center px-2">
-                      <p className="playful uppercase text-white text-[20px] md:text-[26px] leading-tight">{t.nextDrawSoon}</p>
-                      <p className="text-[#ffdf8a] text-[12px] md:text-[13px] font-extrabold tracking-widest uppercase mt-1">{t.salesOpeningSoon}{featured.price ? ` · ${featured.name} · ETB ${fmt(featured.price)}` : ''}</p>
+                      <p className="playful uppercase text-white text-[20px] md:text-[26px] leading-tight text-balance">{t.nextDrawSoon}</p>
+                      <p className="text-[#ffdf8a] text-[12px] md:text-[13px] font-bold tracking-[.1em] uppercase mt-1.5 leading-relaxed text-balance">{t.salesOpeningSoon}{featured.price ? ` · ${featured.name} · ETB ${fmt(featured.price)}` : ''}</p>
                     </div>
                   ) : (
                   <div className="flex gap-2">
                     {cd.map((v, i) => (
-                      <div key={i} className="cd-orb w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] grid place-items-center bg-[#17130c] border border-[rgba(245,197,66,.55)] shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
-                        <div><b key={v} className="cd-num playful text-[26px] text-white block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#8a7a5c] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
+                      <div key={i} className="cd-orb w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] grid place-items-center bg-white/[.03] border border-[rgba(245,197,66,.55)] shadow-xl text-center" style={{transform:`rotate(${[-3,2,-2][i]}deg)`}}>
+                        <div><b key={v} className="cd-num playful text-[26px] text-white block leading-none">{v}</b><span className="text-[9px] tracking-[.2em] text-[#b3aa99] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
                       </div>
                     ))}
                     <div className="hidden sm:grid w-[52px] h-[52px] md:w-[60px] md:h-[60px] rounded-[22px] place-items-center bg-[#2b2118] shadow-xl text-center rotate-3">
@@ -384,75 +385,75 @@ export default function Page() {
                     </div>
                   </div>
                   )}
-                  <div className="flex gap-2 w-full justify-center">
-                    <button className={`${btn} playful flex-1 !text-[15px] md:!text-[17px] !px-3 !py-3.5 !rounded-full shadow-[0_8px_0_rgba(122,90,0,.55)] active:translate-y-1.5 active:shadow-none`} onClick={() => openDetail(0)} disabled={!lots.length}>{soon ? t.viewCars : `${t.buyBtn}${featured.price ? ` — ETB ${fmt(featured.price)}` : ''}`}</button>
-                    <button className={`${ghost} playful !rounded-full !px-3.5 !py-3.5 text-sm whitespace-nowrap`} onClick={openDrawInfo}>{soon ? t.drawInfo : t.watch}</button>
+                  <div className="flex gap-2.5 w-full justify-center items-stretch">
+                    <button className={`${btn} flex-1 min-w-0 md:!text-[16px] !px-4`} onClick={() => openDetail(0)} disabled={!lots.length}>{soon ? t.viewCars : `${t.buyBtn}${featured.price ? ` — ETB ${fmt(featured.price)}` : ''}`}</button>
+                    <button className={`${ghost} shrink-0 !px-4 text-sm whitespace-nowrap`} onClick={openDrawInfo}>{soon ? t.drawInfo : t.watch}</button>
                   </div>
                   <div className="hidden md:flex flex-wrap gap-2 justify-center">
                     {(soon ? ['◐ Coming soon','✓ Official draw','telebirr · CBE Birr · COOPay','📩 Ticket confirmation','18+'] : ['🔴 LIVE now','✓ Official draw','telebirr · CBE Birr · COOPay','📩 Ticket confirmation','18+']).map((b,i) => (
-                      <span key={b} className="sticker bg-black/50 backdrop-blur border border-white/15 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-widest text-white/70" style={{transform:`rotate(${i%2?1.5:-1.5}deg)`,animationDelay:(i*140)+'ms'}}>{b}</span>
+                      <span key={b} className="sticker bg-black/50 backdrop-blur border border-white/15 px-3.5 py-2 rounded-full text-[11px] font-semibold tracking-[.08em] uppercase text-white/75" style={{animationDelay:(i*140)+'ms'}}>{b}</span>
                     ))}
                   </div>
                 </div>
               </div>
             </div>
-            <div className="grid grid-cols-4 gap-2.5 my-5">
+            <div className="grid grid-cols-4 gap-2.5 md:gap-3 my-6">
               {[[soldLive, t.sold, ''], [Math.max(0, (lots[0]?.total || 0) - soldLive), t.left, ''], [lots[0]?.part || 0, t.players, ''], [lots[0]?.total ? Math.round(soldLive / lots[0].total * 100) : 0, t.filled, '%']].map(([v, k, suf],i) => (
-                <div key={k} className="stagger bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-2xl p-3 md:p-4 text-center" style={{animationDelay:(i*90)+"ms"}}>
-                  <b className="text-[clamp(17px,4.5vw,30px)] text-[#ffdf8a] block tabular-nums"><CountUp to={v} suffix={suf}/></b><span className="text-[11px] tracking-[.14em] text-[#b8ab8d] font-extrabold uppercase">{k}</span></div>
+                <div key={k} className="stagger bg-gradient-to-b from-[#151310] to-[#0d0c0a] border border-white/10 rounded-2xl px-2 py-4 md:p-5 text-center" style={{animationDelay:(i*90)+"ms"}}>
+                  <b className="text-[clamp(17px,4.5vw,30px)] text-[#ffdf8a] block tabular-nums"><CountUp to={v} suffix={suf}/></b><span className="block mt-1 text-[10px] md:text-[11px] leading-snug tracking-[.12em] text-[#b8ab8d] font-bold uppercase">{k}</span></div>
               ))}
             </div>
-            <div className="h-[13px] bg-[#26200f] rounded-full overflow-hidden border border-[rgba(245,197,66,.22)]">
+            <div className="h-2 bg-white/10 rounded-full overflow-hidden border border-white/10">
               <i className="bar-anim block h-full bg-gradient-to-r from-[#b8860b] via-[#f5c542] to-[#fff0b3] rounded-full transition-all duration-1000" style={{ width: (lots[0]?.total ? soldLive / lots[0].total * 100 : 0) + '%' }} />
             </div>
-            {winnersList.length > 0 && <div className="overflow-hidden border-y border-[rgba(245,197,66,.22)] py-3 my-7 bg-[rgba(245,197,66,.05)]">
+            {winnersList.length > 0 && <div className="overflow-hidden border-y border-white/10 py-3 my-7 bg-[rgba(245,197,66,.05)]">
               <div className="flex gap-9 whitespace-nowrap w-max font-extrabold text-[#e9dcbc]" style={{ animation: 'mq 26s linear infinite' }}>
                 {[0, 1].map(x => <span key={x}>{winnersList.map(w => `🏆 ${w.n} (${w.c}) won ${w.car} · #${pad(w.no)}   ✦   `).join('')}</span>)}
               </div>
             </div>}
-            <section className="py-6">
-              <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">{soon ? 'CARS · COMING SOON' : 'ACTIVE LOTTERIES'}</p>
-              <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black">{t.choose}</h2>
-              <p className="text-[#b8ab8d] my-2 mb-5">{soon ? `${t.nextDrawSoon}. ${t.salesOpeningSoon}. Every draw is live-streamed, winner verified by phone + ID, car handed over in Addis Ababa.` : 'Every draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.'}</p>
+            <section className="py-10 md:py-14">
+              <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">{soon ? 'CARS · COMING SOON' : 'ACTIVE LOTTERIES'}</p>
+              <h2 className="text-[clamp(32px,5.5vw,54px)] leading-[1.05] tracking-[-.03em] uppercase font-extrabold text-balance">{t.choose}</h2>
+              <p className="text-[#b8ab8d] leading-relaxed max-w-2xl mt-3 mb-7">{soon ? `${t.nextDrawSoon}. ${t.salesOpeningSoon}. Every draw is live-streamed, winner verified by phone + ID, car handed over in Addis Ababa.` : 'Every draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.'}</p>
               {!lots.length && <div className={`${panel} text-center`}>{backend === 'offline' ? 'Could not load lotteries. Please refresh.' : 'Loading lotteries…'}</div>}
-              <div className="swipe-row md:grid md:grid-cols-3 gap-4">
+              <div className="swipe-row md:grid md:grid-cols-3 md:gap-5">
                 {lots.map((x, i) => { const pct = x.total ? Math.round(x.sold / x.total * 100) : 0; return (
-                  <article key={x.name} style={{animationDelay:(i*130)+"ms"}} className="stagger snap-card bg-gradient-to-b from-[#1c1810] to-[#14110b] border border-[rgba(245,197,66,.22)] rounded-3xl overflow-hidden transition hover:-translate-y-1 hover:border-[rgba(245,197,66,.55)]">
+                  <article key={x.name} style={{animationDelay:(i*130)+"ms"}} className="stagger snap-card bg-gradient-to-b from-[#151310] to-[#0d0c0a] border border-white/10 rounded-3xl overflow-hidden transition hover:-translate-y-1 hover:border-[rgba(245,197,66,.55)]">
                     <div className="h-[210px] relative overflow-hidden" style={{ background: 'radial-gradient(340px 180px at 50% 82%,rgba(245,197,66,.25),transparent 65%),linear-gradient(180deg,#1a1409,#070604 75%)' }}>
                       <MiniCar3D color={x.color} label={x.name} speed={0.8 + i * 0.35} />
                       <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
-                      <span className={`absolute z-[4] left-3 top-3 text-[11px] font-black tracking-widest px-2.5 py-1.5 rounded-full ${i ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300]' : 'bg-red-500 text-white'}`}>● {lotSalesOpen(x) ? x.tag : 'COMING SOON'}</span>
+                      <span className={`absolute z-[4] left-3 top-3 text-[11px] font-black tracking-widest px-2.5 py-1.5 rounded-full ${i ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300]' : 'bg-[#d92d20] text-white'}`}>● {lotSalesOpen(x) ? x.tag : 'COMING SOON'}</span>
                       <button aria-label="favourite" onClick={() => { const f = new Set(favs); f.has(i) ? f.delete(i) : f.add(i); setFavs(f); localStorage.setItem('gce_favs', JSON.stringify([...f])); showToast(f.has(i) ? '♥ Saved to favourites' : 'Removed from favourites'); }}
-                        className={`absolute z-[4] top-3 right-3 w-10 h-10 rounded-full bg-black/55 border border-[rgba(245,197,66,.3)] text-lg ${favs.has(i) ? 'text-[#f5c542]' : 'text-white'}`}>{favs.has(i) ? '♥' : '♡'}</button>
+                        className={`absolute z-[4] top-3 right-3 w-11 h-11 rounded-full bg-black/60 backdrop-blur border border-white/20 text-lg ${favs.has(i) ? 'text-[#f5c542]' : 'text-white'}`}>{favs.has(i) ? '♥' : '♡'}</button>
                     </div>
-                    <div className="p-5"><h3 className="text-[23px] font-extrabold">{x.name}</h3>
-                      <p className="text-[#b8ab8d] text-[13px] mt-0.5">{x.spec}</p>
-                      <div className="flex justify-between text-[#b8ab8d] text-[13px] my-2.5"><span>🎟 <b className="text-[#ffdf8a]">ETB {fmt(x.price)}</b></span><span>{fmt(x.sold)} / {fmt(x.total)} sold</span><b className="text-[#ffdf8a]">{pct}%</b></div>
-                      <div className="h-[13px] bg-[#26200f] rounded-full overflow-hidden"><i className="block h-full bg-gradient-to-r from-[#b8860b] to-[#fff0b3]" style={{ width: pct + '%' }} /></div>
-                      <div className="flex justify-between text-[#b8ab8d] text-[13px] my-2.5"><span>👥 {fmt(x.part)} players</span><span>🕘 {lotSalesOpen(x) ? new Date(x.drawAt).toLocaleString('en-GB',{timeZone:'Africa/Addis_Ababa',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) + ' EAT' : t.nextDrawSoon}</span></div>
-                      <button className={`${btn} w-full`} onClick={() => openDetail(i)}>{lotSalesOpen(x) ? t.pick : t.viewCars}</button></div>
+                    <div className="p-5 md:p-6"><h3 className="text-[22px] leading-tight tracking-[-.02em] font-extrabold">{x.name}</h3>
+                      <p className="text-[#b8ab8d] text-sm leading-relaxed mt-1.5">{x.spec}</p>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 justify-between text-[#b8ab8d] text-[13px] leading-relaxed my-3"><span>🎟 <b className="text-[#ffdf8a]">ETB {fmt(x.price)}</b></span><span>{fmt(x.sold)} / {fmt(x.total)} sold</span><b className="text-[#ffdf8a]">{pct}%</b></div>
+                      <div className="h-2 bg-white/10 rounded-full overflow-hidden"><i className="block h-full bg-gradient-to-r from-[#b8860b] to-[#fff0b3]" style={{ width: pct + '%' }} /></div>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 justify-between text-[#b8ab8d] text-[13px] leading-relaxed my-3"><span>👥 {fmt(x.part)} players</span><span>🕘 {lotSalesOpen(x) ? new Date(x.drawAt).toLocaleString('en-GB',{timeZone:'Africa/Addis_Ababa',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) + ' EAT' : t.nextDrawSoon}</span></div>
+                      <button className={`${btn} w-full mt-1`} onClick={() => openDetail(i)}>{lotSalesOpen(x) ? t.pick : t.viewCars}</button></div>
                   </article>); })}
               </div>
             </section>
-            <section className="py-6">
-              <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">HOW IT WORKS</p>
-              <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black mb-5">Three steps to the keys</h2>
-              <div className="grid md:grid-cols-3 gap-3">
+            <section className="py-10 md:py-14">
+              <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">HOW IT WORKS</p>
+              <h2 className="text-[clamp(32px,5.5vw,54px)] leading-[1.05] tracking-[-.03em] uppercase font-extrabold text-balance mb-5">Three steps to the keys</h2>
+              <div className="grid md:grid-cols-3 gap-3 md:gap-5">
                 {(soon ? [['01', 'Pick your car', 'See the cars and ticket prices. Next draw date coming soon.'],
                   ['02', 'Sales opening soon', 'When sales open: pay with telebirr or CBE Birr, send your payment proof, and we approve it manually.'],
                   ['03', 'Watch it live', 'The draw will happen live at the announced time. Winner announced on the spot.']]
                 : [['01', 'Pick lucky numbers', 'Choose from the live number board, search your favourite, or let Quick Pick surprise you.'],
                   ['02', 'Pay in seconds', 'telebirr, CBE Birr or COOPay. Your ticket is confirmed here and saved in My Tickets.'],
                   ['03', 'Watch it live', 'The draw happens live at the scheduled time. Winner announced on the spot.']]).map(([n, h, p],i) => (
-                  <div key={n} style={{animationDelay:(i*120)+'ms'}} className="stagger p-5 border border-[rgba(245,197,66,.22)] rounded-3xl bg-white/[.03]">
+                  <div key={n} style={{animationDelay:(i*120)+'ms'}} className="stagger p-5 md:p-6 border border-white/10 rounded-3xl bg-white/[.03]">
                     <b className="text-4xl block text-transparent" style={{ WebkitTextStroke: '1.5px #f5c542' }}>{n}</b>
-                    <h3 className="font-extrabold mt-2">{h}</h3><p className="text-[#b8ab8d] leading-relaxed mt-1.5">{p}</p></div>
+                    <h3 className="text-[17px] font-bold mt-3">{h}</h3><p className="text-[#b8ab8d] leading-relaxed mt-2">{p}</p></div>
                 ))}
               </div>
             </section>
-            <section className="py-6">
-              <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🏆 RECENT WINNERS</p>
-              <h2 className="text-[clamp(30px,6vw,52px)] tracking-tight uppercase font-black mb-4">{soon ? 'First winner coming soon' : 'They drive tonight'}</h2>
+            <section className="py-10 md:py-14">
+              <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">🏆 RECENT WINNERS</p>
+              <h2 className="text-[clamp(32px,5.5vw,54px)] leading-[1.05] tracking-[-.03em] uppercase font-extrabold text-balance mb-4">{soon ? 'First winner coming soon' : 'They drive tonight'}</h2>
               {winnersList.length ? winnersList.slice(0, 3).map((w,i) => <Winner key={w.no} w={w} d={i*110} />) : <div className={`${panel} text-center text-[#b8ab8d]`}>No winners yet — the first winner will appear here after the official draw.</div>}
               {winnersList.length > 0 && <button className={`${ghost} mt-2`} onClick={() => go('winners')}>See all winners →</button>}
             </section>
@@ -461,8 +462,8 @@ export default function Page() {
 
         {screen === 'detail' && (
           <section className="anim-fade">
-            <div className="py-5"><button className={`${ghost} !px-4 !py-2.5 text-sm`} onClick={() => go('home')}>← {t.back}</button></div>
-            <div className="grid md:grid-cols-[1.25fr_.75fr] gap-5 items-start">
+            <div className="py-5 md:py-7"><button className={`${ghost} !min-h-[44px] !px-4 !py-2.5 text-sm`} onClick={() => go('home')}>← {t.back}</button></div>
+            <div className="grid md:grid-cols-[1.25fr_.75fr] gap-5 md:gap-6 items-start">
               <div>
                 <div className="relative rounded-[28px] overflow-hidden border border-[rgba(245,197,66,.25)] min-h-[340px] md:min-h-[420px] shine" style={{ background: 'radial-gradient(560px 300px at 50% 80%,rgba(245,197,66,.25),transparent 65%),linear-gradient(180deg,#1a1409,#070604 75%)' }}>
                   <MiniCar3D key={L.name} color={L.color} label={L.name} interactive speed={1} />
@@ -474,12 +475,12 @@ export default function Page() {
                 </div>
                 <div className="grid grid-cols-3 gap-2.5 my-4">
                   {[[fmt(L.sold), t.sold], [fmt(L.total - L.sold), t.left], [(L.total ? Math.round(L.sold / L.total * 100) : 0) + '%', t.filled]].map(([v, k]) => (
-                    <div key={k} className="bg-[#14110b] border border-[rgba(245,197,66,.22)] rounded-2xl p-4 text-center"><b className="text-2xl text-[#ffdf8a] block">{v}</b><span className="text-[11px] tracking-widest text-[#b8ab8d] font-extrabold uppercase">{k}</span></div>
+                    <div key={k} className="bg-[#100f0d] border border-white/10 rounded-2xl p-4 text-center"><b className="text-2xl text-[#ffdf8a] block">{v}</b><span className="text-[11px] tracking-widest text-[#b8ab8d] font-extrabold uppercase">{k}</span></div>
                   ))}
                 </div>
                 <div className={`${panel} mt-4`}>
                   {!currentOpen && <div className="mb-4 border border-[rgba(245,197,66,.5)] bg-[rgba(245,197,66,.08)] rounded-2xl px-4 py-3 text-sm"><b className="text-[#ffdf8a]">{t.nextDrawSoon}.</b> <span className="text-[#b8ab8d]">{t.salesOpeningSoon} — you can view the numbers, but checkout is closed. Do not pay yet.</span></div>}
-                  <h3 className="font-extrabold text-lg">🎲 Pick your lucky numbers</h3>
+                  <h3 className="text-[18px] leading-snug font-bold tracking-[-.01em]">🎲 Pick your lucky numbers</h3>
                   <div className="flex gap-3.5 flex-wrap text-xs text-[#b8ab8d] my-3">
                     {[['#1d190f', t.avail], ['linear-gradient(135deg,#ffe89a,#b8860b)', t.selected], ['#33270c', t.pending], ['#2a1414', t.sold], ['#0f2e1e', 'Mine']].map(([bg, k]) => (
                       <span key={k}><i className="w-[13px] h-[13px] rounded inline-block align-[-2px] mr-1.5 border border-[rgba(245,197,66,.4)]" style={{ background: bg }} />{k}</span>
@@ -487,9 +488,9 @@ export default function Page() {
                   </div>
                   <div className="flex gap-2 flex-wrap">
                     <input value={search} onChange={e => setSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && searchNum()} inputMode="numeric" placeholder="🔎 Number" className={`${inp} flex-1 min-w-[130px] !w-auto`} />
-                    <button className={`${ghost} !px-4 !py-3 text-sm`} onClick={searchNum}>{t.search}</button>
-                    <button className={`${ghost} !px-4 !py-3 text-sm`} onClick={quickPick}>🎲 {t.quick}</button>
-                    <button className={`${ghost} !px-4 !py-3 text-sm`} onClick={() => setSel(new Set())}>Clear</button>
+                    <button className={`${ghost} !min-h-[52px] !px-4 !py-3 text-sm`} onClick={searchNum}>{t.search}</button>
+                    <button className={`${ghost} !min-h-[52px] !px-4 !py-3 text-sm`} onClick={quickPick}>🎲 {t.quick}</button>
+                    <button className={`${ghost} !min-h-[52px] !px-4 !py-3 text-sm`} onClick={() => setSel(new Set())}>Clear</button>
                   </div>
                   <div className="flex gap-2 flex-wrap mt-3">
                     {[['all', t.all], ['available', t.avail], ['pending', t.pending], ['sold', t.sold]].map(([f, label]) => (
@@ -507,22 +508,22 @@ export default function Page() {
                           'bg-[#1d190f] text-[#e9dcbc] border-[rgba(245,197,66,.18)] hover:border-[#f5c542]'}`}>{pad(n)}</button>); })}
                   </div>
                   <div className="flex items-center justify-between gap-2.5 my-4 text-[#b8ab8d] text-[13px] font-bold">
-                    <button className={`${ghost} !px-4 !py-2.5 text-sm`} onClick={() => setPage(p => Math.max(0, p - 1))}>←</button>
+                    <button className={`${ghost} !min-h-[44px] !px-4 !py-2.5 text-sm`} onClick={() => setPage(p => Math.max(0, p - 1))}>←</button>
                     <span>Page {Math.min(page, pages - 1) + 1} / {pages} · {fmt(list.length)} numbers</span>
-                    <button className={`${ghost} !px-4 !py-2.5 text-sm`} onClick={() => setPage(p => Math.min(pages - 1, p + 1))}>→</button>
+                    <button className={`${ghost} !min-h-[44px] !px-4 !py-2.5 text-sm`} onClick={() => setPage(p => Math.min(pages - 1, p + 1))}>→</button>
                   </div>
                 </div>
               </div>
               <aside className={panel}>
-                <h3 className="font-extrabold text-lg">Your tickets</h3>
-                <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Quantity (Quick Pick)</label>
+                <h3 className="text-[18px] leading-snug font-bold tracking-[-.01em]">Your tickets</h3>
+                <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mt-4 mb-2">Quantity (Quick Pick)</label>
                 <div className="flex items-center gap-3">
                   <button className="w-[42px] h-[42px] rounded-xl bg-[#241d10] text-[#ffdf8a] text-xl border border-[rgba(245,197,66,.25)]" onClick={() => setQty(q => Math.max(1, q - 1))}>−</button>
                   <b className="text-xl min-w-[28px] text-center">{qty}</b>
                   <button className="w-[42px] h-[42px] rounded-xl bg-[#241d10] text-[#ffdf8a] text-xl border border-[rgba(245,197,66,.25)]" onClick={() => setQty(q => Math.min(20, q + 1))}>+</button>
-                  <button className={`${ghost} !px-4 !py-2.5 text-sm`} onClick={quickPick}>🔀 Shuffle</button>
+                  <button className={`${ghost} !min-h-[44px] !px-4 !py-2.5 text-sm`} onClick={quickPick}>🔀 Shuffle</button>
                 </div>
-                <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">{t.selected} numbers</label>
+                <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mt-4 mb-2">{t.selected} numbers</label>
                 <div className="flex gap-2 flex-wrap">{selArr.length ? selArr.map(n => <button key={n} className={chip(true)} onClick={() => toggleNum(n)}>#{pad(n)} ✕</button>) : <span className="text-[#b8ab8d] text-sm">None yet — tap a number</span>}</div>
                 <div className="mt-3"><Summary /></div>
                 <button className={`${btn} w-full mt-3`} disabled={!currentOpen || !selArr.length} onClick={() => { setStep(1); setErr(''); go('checkout'); }}>{currentOpen ? 'Continue to Checkout →' : t.salesSoon}</button>
@@ -541,18 +542,18 @@ export default function Page() {
 
         {screen === 'checkout' && (
           <section className="anim-fade">
-            <div className="py-5"><button className={`${ghost} !px-4 !py-2.5 text-sm`} onClick={() => go('detail')}>← {t.back}</button>
+            <div className="py-5"><button className={`${ghost} !min-h-[44px] !px-4 !py-2.5 text-sm`} onClick={() => go('detail')}>← {t.back}</button>
               <h2 className="text-[clamp(32px,7vw,54px)] uppercase tracking-tight font-black mt-3.5">Checkout</h2></div>
             <div className="flex gap-2 my-5">{['1 · Your Info', '2 · Payment', '3 · Confirm'].map((s, i) => (
-              <div key={s} className={`flex-1 text-center py-3 px-1 rounded-xl border text-xs font-extrabold ${step === i + 1 ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300] border-transparent' : step > i + 1 ? 'text-[#35e08a] border-[rgba(53,224,138,.5)] bg-[#17130c]' : 'bg-[#17130c] border-[rgba(245,197,66,.22)] text-[#b8ab8d]'}`}>{s}</div>
+              <div key={s} className={`flex-1 text-center py-3 px-1 rounded-xl border text-xs font-extrabold ${step === i + 1 ? 'bg-gradient-to-br from-[#ffdf8a] to-[#b8860b] text-[#1c1300] border-transparent' : step > i + 1 ? 'text-[#35e08a] border-[rgba(53,224,138,.5)] bg-white/[.03]' : 'bg-white/[.03] border-white/10 text-[#b8ab8d]'}`}>{s}</div>
             ))}</div>
             {!currentOpen && <div className="mb-4 border border-[rgba(245,197,66,.5)] bg-[rgba(245,197,66,.08)] rounded-2xl px-4 py-3 text-sm"><b className="text-[#ffdf8a]">{t.nextDrawSoon}.</b> <span className="text-[#b8ab8d]">{t.salesOpeningSoon} — checkout is closed. Do not pay yet.</span></div>}
-            <div className="grid md:grid-cols-[1.25fr_.75fr] gap-5 items-start">
+            <div className="grid md:grid-cols-[1.25fr_.75fr] gap-5 md:gap-6 items-start">
               <div key={step} className={`${panel} step-in`}>
-                {step === 1 && (<div><h3 className="font-extrabold text-lg">Who is playing?</h3>
-                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Full name</label>
+                {step === 1 && (<div><h3 className="text-[18px] leading-snug font-bold tracking-[-.01em]">Who is playing?</h3>
+                  <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mt-4 mb-2">Full name</label>
                   <input className={inp} value={name} onChange={e => setName(e.target.value)} placeholder="Full name" autoComplete="name" />
-                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Phone (ticket by SMS)</label>
+                  <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mt-4 mb-2">Phone (ticket by SMS)</label>
                   <input className={inp} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+251 9XX XXX XXX" inputMode="tel" autoComplete="tel" />
                   <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div>
                   <button className={`${btn} w-full`} onClick={() => {
@@ -560,27 +561,27 @@ export default function Page() {
                     if (!validPhone(phone)) return setErr('Enter a valid Ethiopian phone number.');
                     setErr(''); setStep(2);
                   }}>Continue to Payment →</button></div>)}
-                {step === 2 && (<div><h3 className="font-extrabold text-lg">Pay, then send proof</h3>
+                {step === 2 && (<div><h3 className="text-[18px] leading-snug font-bold tracking-[-.01em]">Pay, then send proof</h3>
                   <p className="text-[#b8ab8d] text-sm mt-2 leading-relaxed"><b className="text-[#ffdf8a]">1.</b> Pay <b className="text-[#ffdf8a]">ETB {fmt(L.price * selArr.length)}</b> with telebirr or CBE Birr to the receiver account below.<br/><b className="text-[#ffdf8a]">2.</b> Paste the payment SMS/message <i>or</i> upload a screenshot.<br/><b className="text-[#ffdf8a]">3.</b> We check it against our account and approve manually. Your ticket is confirmed only after approval.</p>
                   <div className="grid gap-2.5 mt-4">{payMethods.map(p => (
-                    <button key={p.id} onClick={() => setPay(p.id)} className={`flex gap-3.5 items-center text-left w-full p-4 rounded-2xl border ${pay === p.id ? 'border-[#f5c542] bg-[#241b08]' : 'bg-[#17130c] border-[rgba(245,197,66,.22)]'}`}>
+                    <button key={p.id} onClick={() => setPay(p.id)} className={`flex gap-3.5 items-center text-left w-full p-4 rounded-2xl border ${pay === p.id ? 'border-[#f5c542] bg-[#241b08]' : 'bg-white/[.03] border-white/10'}`}>
                       <span className="w-[46px] h-[46px] rounded-xl grid place-items-center font-black text-white shrink-0" style={{ background: p.c }}>{p.ic}</span>
                       <span className="min-w-0"><b>{p.label || p.id}</b><small className="block text-[#b8ab8d] break-all">{p.receiverAccount ? `Pay to: ${p.receiverAccount}` : 'Receiver account not set yet — admin must add it. Do not pay yet.'}</small></span>
                       <span className="ml-auto text-[#ffdf8a] font-black">{pay === p.id ? '●' : '○'}</span></button>
                   ))}</div>
                   {selectedPay?.receiverAccount && <button className={`${ghost} !px-4 !py-2.5 text-sm mt-3`} onClick={() => { navigator.clipboard?.writeText(selectedPay.receiverAccount); showToast('Receiver account copied'); }}>Copy receiver account</button>}
-                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-5 mb-2">Paste payment SMS / message</label>
+                  <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mt-5 mb-2">Paste payment SMS / message</label>
                   <textarea className={`${inp} min-h-[110px]`} value={evidenceText} onChange={e => setEvidenceText(e.target.value)} placeholder="Paste the telebirr / CBE payment confirmation message here…" />
-                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Or upload payment screenshot</label>
+                  <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mt-4 mb-2">Or upload payment screenshot</label>
                   <input type="file" accept="image/*" onChange={onEvidenceFile} className="w-full text-sm text-[#b8ab8d] file:mr-3 file:bg-[#241d10] file:text-[#ffdf8a] file:border file:border-[rgba(245,197,66,.4)] file:rounded-xl file:px-4 file:py-2.5 file:font-extrabold" />
                   {evidenceImg && <div className="mt-3 flex items-center gap-3"><img src={evidenceImg.dataUrl} alt="Payment screenshot preview" className="w-16 h-16 object-cover rounded-xl border border-[rgba(245,197,66,.4)]" /><span className="text-sm text-[#b8ab8d] break-all">{evidenceImg.name}</span><button className="text-[#ff5a5a] font-extrabold" onClick={() => setEvidenceImg(null)}>Remove</button></div>}
-                  <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Transaction reference (if you have it)</label>
+                  <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mt-4 mb-2">Transaction reference (if you have it)</label>
                   <input className={inp} value={txnRef} onChange={e => setTxnRef(e.target.value)} placeholder="Transaction reference" />
                   <div className="text-[#ff5a5a] text-sm mt-1.5 min-h-4">{err}</div>
                   <button className={`${btn} w-full mt-3`} disabled={!canSubmitPayment} onClick={() => { setErr(''); setStep(3); }}>{selectedPay?.receiverAccount ? 'Review & Submit for Approval →' : 'Receiver Account Not Set Yet'}</button>
                   {!selectedPay?.receiverAccount && <p className="text-[#ffdf8a] text-sm mt-2">Admin: set the receiver account for {selectedPay?.label || 'this method'} in the backend config to open manual payments.</p>}
                 </div>)}
-                {step === 3 && (<div><h3 className="font-extrabold text-lg">✅ Review before submitting</h3>
+                {step === 3 && (<div><h3 className="text-[18px] leading-snug font-bold tracking-[-.01em]">✅ Review before submitting</h3>
                   <div className="my-2.5"><Summary />
                     {[['Player', name], ['Phone', mask(phone)], ['Pay with', selectedPay?.label || pay], ['Receiver', selectedPay?.receiverAccount || 'Not set'], ['Proof', evidenceImg ? `Screenshot: ${evidenceImg.name}` : evidenceText.trim() ? 'Pasted payment message' : 'Transaction reference'], ['Reference', txnRef.trim() || 'From payment proof']].map(([k, v]) => (
                       <div key={k} className="flex justify-between gap-4 py-3 border-b border-dashed border-[rgba(245,197,66,.18)] text-[#b8ab8d]"><span>{k}</span><b className="text-[#fff8e7] text-right break-all">{v}</b></div>
@@ -600,17 +601,17 @@ export default function Page() {
                   <div className="flex gap-2.5 flex-wrap mt-5"><button className={btn} onClick={() => { setShown(null); go('tickets'); }}>View My Tickets</button>
                   <button className={ghost} onClick={() => go('home')}>Back Home</button></div></div>))}
               </div>
-              <aside className={panel}><h3 className="font-extrabold text-lg">Order summary</h3><div className="mt-2"><Summary /></div></aside>
+              <aside className={panel}><h3 className="text-[18px] leading-snug font-bold tracking-[-.01em]">Order summary</h3><div className="mt-2"><Summary /></div></aside>
             </div>
           </section>
         )}
 
         {screen === 'tickets' && (
-          <section className="anim-fade py-6">
-            <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🎟 {t.myTickets.toUpperCase()}</p>
+          <section className="anim-fade py-8 md:py-12">
+            <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">🎟 {t.myTickets.toUpperCase()}</p>
             <h2 className="text-[clamp(30px,6vw,52px)] uppercase tracking-tight font-black">Your luck, saved</h2>
             <div className={`${panel} my-4`}>
-              <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mb-2">Find tickets by phone</label>
+              <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mb-2">Find tickets by phone</label>
               <div className="flex gap-2 flex-wrap">
                 <input className={`${inp} flex-1 min-w-[180px] !w-auto`} value={lookup} onChange={e => setLookup(e.target.value)} placeholder="+251 9XX XXX XXX" inputMode="tel" />
                 <button className={btn} onClick={async () => {
@@ -640,26 +641,26 @@ export default function Page() {
         )}
 
         {screen === 'winners' && (
-          <section className="anim-fade py-6">
-            <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">🏆 {t.winners.toUpperCase()}</p>
+          <section className="anim-fade py-8 md:py-12">
+            <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">🏆 {t.winners.toUpperCase()}</p>
             <h2 className="text-[clamp(30px,6vw,52px)] uppercase tracking-tight font-black">Hall of fame</h2>
-            <p className="text-[#b8ab8d] my-2 mb-5">Phone numbers are masked for privacy. Every winner verified by phone + ID before handover.</p>
+            <p className="text-[#b8ab8d] leading-relaxed max-w-2xl mt-3 mb-7">Phone numbers are masked for privacy. Every winner verified by phone + ID before handover.</p>
             {winnersList.length ? winnersList.map((w,i) => <Winner key={w.no} w={w} d={i*90} />) : <div className={`${panel} text-center text-[#b8ab8d]`}>No winners yet — the first winner will appear here after the official draw.</div>}
             <button className={`${btn} mt-3`} onClick={openDrawInfo}>{soon ? t.drawInfo : t.watch}</button>
           </section>
         )}
 
         {screen === 'profile' && (
-          <section className="anim-fade py-6">
-            <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">👤 {t.profile.toUpperCase()}</p>
+          <section className="anim-fade py-8 md:py-12">
+            <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">👤 {t.profile.toUpperCase()}</p>
             <h2 className="text-[clamp(30px,6vw,52px)] uppercase tracking-tight font-black mb-4">Your account</h2>
             <div className="grid md:grid-cols-2 gap-5 items-start">
               <div className={panel}>
-                <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mb-2">Full name</label>
+                <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mb-2">Full name</label>
                 <input className={inp} value={name} onChange={e => setName(e.target.value)} placeholder="Full name" />
-                <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Phone</label>
+                <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mt-4 mb-2">Phone</label>
                 <input className={inp} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+251 9XX XXX XXX" inputMode="tel" />
-                <label className="text-xs font-extrabold tracking-widest text-[#b8ab8d] uppercase block mt-4 mb-2">Language</label>
+                <label className="text-[11px] font-bold tracking-[.14em] text-[#b8ab8d] uppercase leading-relaxed block mt-4 mb-2">Language</label>
                 <select className={inp} value={lang} onChange={e => setLang(e.target.value)}>
                   <option value="en">English</option><option value="am">አማርኛ</option><option value="om">Afaan Oromoo</option>
                 </select>
@@ -681,7 +682,7 @@ export default function Page() {
           </section>
         )}
 
-        <footer className="border-t border-[rgba(245,197,66,.22)] py-8 pb-5 text-[#b8ab8d] text-[13px] leading-loose mt-8">
+        <footer className="border-t border-white/10 py-10 pb-6 text-[#b8ab8d] text-sm leading-relaxed mt-4 space-y-1">
           <b className="text-[#ffdf8a]">GECH CAR EQUB</b> · Bole, Addis Ababa · Live car draw · Ethiopia<br />
           18+ only. Play responsibly. Winner verified by phone + ID.<br />
           telebirr · CBE Birr · COOPay · {soon ? 'የሚቀጥለው እጣ ቀን በቅርቡ ይገለጻል' : 'መኪናውን ዛሬ ሌሊት ያሸንፉ'}
@@ -691,8 +692,8 @@ export default function Page() {
       <nav className="md:hidden fixed left-3 right-3 z-[60] bg-[rgba(18,15,9,.96)] backdrop-blur-xl border border-[rgba(245,197,66,.3)] rounded-[26px] grid grid-cols-5 p-1.5 shadow-2xl" style={{bottom:"calc(10px + env(safe-area-inset-bottom))"}}>
         {[['home', '⌂', t.home], ['detail', '🎟', t.buy], ['tickets', '🎫', t.tickets], ['winners', '🏆', t.winners], ['profile', '👤', t.profile]].map(([s, ic, label]) => (
           <button key={s} onClick={() => s === 'detail' ? openDetail(cur) : go(s)}
-            className={`nav-btn min-h-[58px] text-[11px] font-extrabold py-2 px-0.5 rounded-[20px] touch-manipulation active:scale-95 transition ${screen === s || (s === 'detail' && screen === 'checkout') ? 'bg-[rgba(245,197,66,.22)] text-[#ffdf8a]' : 'text-[#b8ab8d]'}`}>
-            <span className="block text-xl mb-0.5">{ic}</span>{label}</button>
+            className={`nav-btn min-h-[58px] text-[11px] leading-tight font-bold py-2 px-0.5 rounded-[20px] touch-manipulation active:scale-95 transition ${screen === s || (s === 'detail' && screen === 'checkout') ? 'bg-[rgba(245,197,66,.22)] text-[#ffdf8a]' : 'text-[#b8ab8d]'}`}>
+            <span className="block text-xl leading-none mb-1">{ic}</span>{label}</button>
         ))}
       </nav>
 
@@ -707,51 +708,51 @@ export default function Page() {
         const lotOpen = lotSalesOpen(lot);
         return (
         <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur grid items-end md:place-items-center p-0 md:p-4" onClick={()=>setDraw(null)}>
-          <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-[rgba(245,197,66,.55)] rounded-t-[32px] md:rounded-[30px] px-5 md:px-7 pt-4 pb-[calc(28px+env(safe-area-inset-bottom))] md:py-7 relative overflow-hidden max-h-[94dvh] overflow-y-auto"
+          <div onClick={e=>e.stopPropagation()} className="sheet-in max-w-[560px] w-full mx-auto text-center border border-white/15 rounded-t-[28px] md:rounded-[28px] px-5 md:px-7 pt-4 pb-[calc(28px+env(safe-area-inset-bottom))] md:py-8 relative overflow-hidden max-h-[94dvh] overflow-y-auto"
             style={{ background: 'radial-gradient(500px 300px at 50% 0,rgba(245,197,66,.25),transparent),#12100a' }}>
             <div className="md:hidden w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-3"/>
-            <p className="text-[#f5c542] tracking-[.32em] text-[11px] font-black">{lotOpen ? '● LIVE DRAW' : `● ${t.nextDrawSoon.toUpperCase()}`}{lot.location ? ` · ${lot.location.toUpperCase()}` : ''}</p>
+            <p className="text-[#f5c542] tracking-[.22em] text-[11px] leading-relaxed font-bold">{lotOpen ? '● LIVE DRAW' : `● ${t.nextDrawSoon.toUpperCase()}`}{lot.location ? ` · ${lot.location.toUpperCase()}` : ''}</p>
             <h2 className="text-[32px] md:text-[38px] uppercase tracking-tight font-black mt-1.5 leading-none">{lot.name}</h2>
             <p className="text-[#b8ab8d] text-sm mt-1.5">{lot.spec}{lotOpen && lot.tag ? ` · ${lot.tag}` : ''}{lotOpen && lot.status ? ` · ${lot.status}` : ` · ${t.salesOpeningSoon}`}</p>
 
-            <p className="text-[11px] tracking-[.28em] font-black text-[#8a7a5c] mt-5">{lotOpen ? 'COUNTDOWN TO THE DRAW' : t.nextDrawSoon.toUpperCase()}</p>
+            {lotOpen && <p className="text-[11px] tracking-[.22em] font-bold text-[#b3aa99] mt-6">COUNTDOWN TO THE DRAW</p>}
             {lotOpen ? (
             <div className="flex gap-2 justify-center mt-2">
               {cd.map((v,i) => (
-                <div key={i} className="w-[68px] h-[64px] rounded-[20px] grid place-items-center bg-[#17130c] border border-[rgba(245,197,66,.55)]">
-                  <div><b key={v} className="cd-num text-[28px] text-white block leading-none tabular-nums">{v}</b><span className="text-[9px] tracking-[.2em] text-[#8a7a5c] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
+                <div key={i} className="w-[68px] h-[64px] rounded-[20px] grid place-items-center bg-white/[.03] border border-[rgba(245,197,66,.55)]">
+                  <div><b key={v} className="cd-num text-[28px] text-white block leading-none tabular-nums">{v}</b><span className="text-[9px] tracking-[.2em] text-[#b3aa99] font-black">{['HOURS','MINS','SECS'][i]}</span></div>
                 </div>
               ))}
             </div>
             ) : (
-              <p className="playful uppercase text-white text-[22px] leading-tight mt-2 px-2">{t.nextDrawSoon}</p>
+              <p className="playful uppercase text-white text-[22px] leading-tight mt-6 px-2 text-balance">{t.nextDrawSoon}</p>
             )}
             <p className="text-[#b8ab8d] text-sm mt-2">{lotOpen ? <>Draw: <b className="text-[#ffdf8a]">{when}</b>{closes ? <> · Sales close {closes}</> : null}</> : <>{t.salesOpeningSoon} — checkout is closed. Do not pay yet.</>}</p>
 
             <div className="grid grid-cols-4 gap-2 mt-4">
               {[[`ETB ${fmt(lot.price)}`,'Ticket'],[`${fmt(lot.sold)} / ${fmt(lot.total)}`,'Sold'],[fmt(remaining),'Remaining'],[fmt(lot.part),'Players']].map(([v,k])=>(
-                <div key={k} className="bg-white/[.03] border border-[rgba(245,197,66,.22)] rounded-2xl px-1 py-3">
+                <div key={k} className="bg-white/[.03] border border-white/10 rounded-2xl px-1 py-3">
                   <b className="text-[#ffdf8a] text-[13px] md:text-[15px] block tabular-nums">{v}</b>
                   <span className="text-[10px] tracking-widest text-[#b8ab8d] font-extrabold uppercase">{k}</span>
                 </div>
               ))}
             </div>
             <div className="h-[9px] bg-[#26200f] rounded-full overflow-hidden mt-2.5"><i className="block h-full bg-gradient-to-r from-[#b8860b] to-[#fff0b3] transition-all duration-1000" style={{width:pct+'%'}}/></div>
-            <p className="text-[#8a7a5c] text-xs mt-1">{pct}% filled</p>
+            <p className="text-[#b3aa99] text-xs mt-1">{pct}% filled</p>
 
-            <div className="w-[148px] h-[148px] mx-auto my-4 rounded-full border-2 border-[rgba(245,197,66,.4)] grid place-items-center relative" style={{ animation: 'spinSlow 14s linear infinite' }}>
+            <div className="w-[132px] h-[132px] mx-auto my-5 rounded-full border-2 border-[rgba(245,197,66,.4)] grid place-items-center relative" style={{ animation: 'spinSlow 14s linear infinite' }}>
               <div className="absolute inset-2.5 rounded-full border border-dashed border-[rgba(245,197,66,.6)]" />
               <div className="text-center" style={{ animation: 'spinSlow 14s linear infinite reverse' }}>
                 <div className="text-[38px] font-black tracking-widest text-[#ffdf8a] leading-none">{winner ? pad(winner.no) : '····'}</div>
-                <div className="text-[9px] tracking-[.24em] text-[#8a7a5c] font-black mt-1">{winner ? 'WINNING NUMBER' : 'WINNING NUMBER'}</div>
+                <div className="text-[9px] tracking-[.24em] text-[#b3aa99] font-black mt-1">{winner ? 'WINNING NUMBER' : 'WINNING NUMBER'}</div>
               </div>
             </div>
             <p className="text-[#b8ab8d] text-sm -mt-1">{winner ? `🏆 ${winner.n} won with #${pad(winner.no)}` : lotOpen ? 'The winning number will appear here at the draw.' : 'The winning number will appear here after the official draw.'}</p>
 
-            <div className="text-left bg-white/[.03] border border-[rgba(245,197,66,.22)] rounded-3xl p-4 mt-4">
+            <div className="text-left bg-white/[.03] border border-white/10 rounded-3xl p-4 mt-4">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-extrabold">🎟 My numbers</h3>
-                <span className="text-[#8a7a5c] text-xs font-bold">{draw.myNumbers?.length ? `${draw.myNumbers.length} ticket${draw.myNumbers.length>1?'s':''} · ETB ${fmt(lot.price * draw.myNumbers.length)}` : ''}</span>
+                <span className="text-[#b3aa99] text-xs font-bold">{draw.myNumbers?.length ? `${draw.myNumbers.length} ticket${draw.myNumbers.length>1?'s':''} · ETB ${fmt(lot.price * draw.myNumbers.length)}` : ''}</span>
               </div>
               {draw.myLoading ? <p className="text-[#b8ab8d] text-sm mt-2">Loading your numbers…</p>
               : draw.myNumbers?.length ? (
@@ -763,7 +764,7 @@ export default function Page() {
                   <p className="text-[#b8ab8d] text-sm">{lotOpen ? 'You have no tickets yet for this draw.' : 'No tickets yet — sales have not opened.'}</p>
                   <div className="flex gap-2 flex-wrap mt-3">
                     <button className={`${btn} !px-4 !py-3 text-sm flex-1`} onClick={() => { setDraw(null); openDetail(Math.max(0, lots.findIndex(x=>x.id===lot.id))); }}>{lotOpen ? `Buy Ticket — ETB ${fmt(lot.price)}` : t.viewCars}</button>
-                    <button className={`${ghost} !px-4 !py-3 text-sm`} onClick={() => { setDraw(null); go('tickets'); }}>Find My Tickets</button>
+                    <button className={`${ghost} !min-h-[52px] !px-4 !py-3 text-sm`} onClick={() => { setDraw(null); go('tickets'); }}>Find My Tickets</button>
                   </div>
                 </div>
               )}

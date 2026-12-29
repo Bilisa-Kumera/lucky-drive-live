@@ -100,3 +100,50 @@ main>section,main section{border-top:1px solid rgba(255,255,255,.08)}
 button{transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .3s,border-color .3s,background .3s}
 @media(hover:hover){button:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){button:hover{transform:none}}
+
+/* ── Modern polish pass (29 Dec 2026): one spacing/type/colour system ──
+   4px spacing scale via Tailwind; radii 16 controls / 24 cards / 28 sheets;
+   Inter for Latin, Noto Sans Ethiopic for Amharic; charcoal + gold only. */
+:root{
+  --bg:#050505; --surface:#100f0d; --surface-2:#151310;
+  --ink:#f7f4ec; --muted:#b8b2a4; --faint:#a39c8d;
+  --gold:#f5c542; --gold-soft:#ffdf8a; --line:rgba(255,255,255,.10);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg)!important;color:var(--ink)!important;
+  font-family:Inter,"Noto Sans Ethiopic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;
+  font-size:16px;line-height:1.6;letter-spacing:-.011em;
+  font-feature-settings:"ss01","cv11";text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+.playful,h1,h2,h3{font-family:Inter,"Noto Sans Ethiopic",system-ui,sans-serif!important}
+h1,h2{font-weight:800;letter-spacing:-.035em}
+h3{font-weight:700;letter-spacing:-.02em;line-height:1.3}
+p{text-wrap:pretty}
+b,strong{font-weight:700}
+small{line-height:1.55}
+/* Ethiopic: no uppercase/tracking squeeze, taller line-height */
+[data-lang="am"]{line-height:1.75}
+[data-lang="am"] h1,[data-lang="am"] h2{text-transform:none;letter-spacing:-.01em;line-height:1.25}
+[data-lang="am"] p,[data-lang="am"] button,[data-lang="am"] small{letter-spacing:0;line-height:1.7}
+[data-lang="om"] button{text-wrap:balance}
+/* Contrast: lift legacy muted/gold text classes on charcoal */
+.text-\[\#b8ab8d\]{color:var(--muted)!important}
+.text-\[\#e9dcbc\]{color:#e8e2d2!important}
+footer{color:var(--muted)!important;border-color:var(--line)!important}
+/* Surfaces */
+article{border-radius:24px!important;background:linear-gradient(180deg,var(--surface-2),#0d0c0a)!important;border-color:var(--line)!important}
+article:hover{transform:translateY(-4px);border-color:rgba(245,197,66,.5)!important;box-shadow:0 28px 70px rgba(0,0,0,.65)}
+main>section,main section{border-top-color:rgba(255,255,255,.06)}
+/* Focus + touch */
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+button{-webkit-tap-highlight-color:transparent}
+@media(hover:hover){button:hover{transform:translateY(-1px)}}
+button:active{transform:scale(.98)}
+input,select,textarea{font:inherit;color:var(--ink)}
+::placeholder{color:#8f8a80;opacity:1}
+::selection{background:var(--gold);color:#1c1300}
+.grain:before{opacity:.04}
+.foil-dark{background:linear-gradient(100deg,#c9930a,#f5c542 35%,#ffe89a 55%,#f5c542 75%,#c9930a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:reduce){article:hover,button:hover{transform:none}}
